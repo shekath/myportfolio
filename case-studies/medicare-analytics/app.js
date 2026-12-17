@@ -176,9 +176,9 @@
       items: ['How might we statements per journey stage', 'Four design principles', 'Sitemap and navigation model', 'Low-fidelity wireframes of key flows'],
       art: 'Artifacts: HMW board, sitemap, wireframes' },
     { n: 'iv', lbl: 'Design', sub: 'UI and data viz', title: 'A chart system with a job each',
-      body: 'Each chart type got one job: stars for ratings, rulers for cut points, deltas for competitors, heatmaps for regions.',
-      items: ['High-fidelity screens in Figma', 'Chart and color rules for data viz', 'Conversational assistant flows', 'Interactive prototype for review'],
-      art: 'Artifacts: Figma screens, chart guidelines, prototype' },
+      body: 'Each chart type got one job: stars for ratings, a cut-off bar for distance to the next star, maps for geography, trend lines for history.',
+      items: ['High-fidelity screens in Figma, inside the HIP One shell', 'Reusable components: contracts table, sunburst, filters', 'Chart rules: stars, cut-off bars, trends against national average', 'Chatbot entry point on every screen'],
+      art: 'Artifacts: Figma screens, component library, style guide' },
     { n: 'v', lbl: 'Validate', sub: 'Test and iterate', title: 'Test against the success criteria',
       body: 'The PRD release criteria (CMS validation, data accuracy, UAT, performance, security) became the checklist for each design review.',
       items: ['Design reviews with product and data teams', 'Validation of calculations against CMS data', 'User acceptance testing', 'Iteration on findings'],
@@ -217,11 +217,11 @@
 
   /* ---------- journey ---------- */
   var stages = [
-    { t: 'Initial assessment', q: 'Where do we stand?', doing: 'Opens the Star Ratings dashboard and scans every contract and measure.', feel: 'Fine at first glance, but a single number hides which contracts are at risk.', resp: 'Star Rating Dashboard: verdict first, low performers flagged.', go: 's-dashboard' },
-    { t: 'Data analysis', q: 'What changed?', doing: 'Digs into trends and each quality measure, looking for patterns and gaps.', feel: 'Overloaded. Dozens of measures, two parts, moving cut points.', resp: 'Measures and Domains: measures grouped by star level, against cut points.', go: 's-measures' },
-    { t: 'Root cause', q: 'Why did it drop?', doing: 'Looks for the underlying factors behind weak measures.', feel: 'Lowest point. Needs an analyst to answer "why", and competitors are a black box.', resp: 'Competitor Benchmarking and Measure drill-down with regional heatmaps.', go: 's-competitors' },
-    { t: 'Strategic planning', q: 'What do we fix first?', doing: 'Sets goals and action steps for each measure.', feel: 'Regaining control once priorities are clear and evidence is in hand.', resp: 'Member Satisfaction with ranked areas of improvement.', go: 's-members' },
-    { t: 'Implementation', q: 'How do I rally the team?', doing: 'Works with stakeholders on targeted interventions.', feel: 'Confident, if the numbers can be explained to anyone, on demand.', resp: 'AI Assistant: answers with sources, links to proof.', go: 's-assistant' }
+    { t: 'Initial assessment', q: 'Where do we stand?', doing: 'Opens Medicare Analytics from HIP One and scans every contract on the overview.', feel: 'Fine at first glance, but one number hides which contracts are at risk.', resp: 'Overall Star Rating: KPI cards, enrollment map and contracts table.', go: 's-dashboard' },
+    { t: 'Data analysis', q: 'Where is it happening?', doing: 'Narrows down by state, month and enrollment to find patterns.', feel: 'Overloaded. Fifty states, dozens of contracts, years of data.', resp: 'State-wise Contracts and Enrollment, with filters and history.', go: 's-statewise' },
+    { t: 'Root cause', q: 'Why did it drop?', doing: 'Opens one contract, then one measure, to find what pulls the rating down.', feel: 'Lowest point. Measures, cut points and CAI are hard to read in raw CMS files.', resp: 'Contract Details and Measure Details, against national averages and cut-offs.', go: 's-contract' },
+    { t: 'Strategic planning', q: 'What do we fix first?', doing: 'Sets goals per measure and checks what CMS will rate next.', feel: 'Regaining control once the gap to the next star is visible.', resp: 'Cut point trends and Display Measures (HEDIS and HPMS).', go: 's-display' },
+    { t: 'Implementation', q: 'How do I rally the team?', doing: 'Works with stakeholders on targeted interventions.', feel: 'Confident, if the numbers can be explained to anyone, on demand.', resp: 'The chatbot, one tap away on every screen.', go: 's-assistant' }
   ];
   var stagesEl = document.getElementById('stages');
   var detail = document.getElementById('journeyDetail');
@@ -248,6 +248,20 @@
     b.addEventListener('click', function () {
       Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       iaTree.setAttribute('data-show', b.getAttribute('data-show'));
+    });
+  });
+
+  /* ---------- screen state tabs (measure trends, HEDIS/HPMS) ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.screen-tabs'), function (group) {
+    var slide = group.closest('.slide');
+    var img = slide.querySelector('.shot img');
+    var cap = slide.querySelector('.tab-caption');
+    Array.prototype.forEach.call(group.querySelectorAll('.screen-tab'), function (b) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(group.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        img.src = b.getAttribute('data-src');
+        if (cap) cap.textContent = b.getAttribute('data-caption');
+      });
     });
   });
 
@@ -301,15 +315,15 @@
 
   /* ---------- scripted assistant demo ---------- */
   var qa = [
-    { q: 'Which measures dropped below 3 stars this year?',
-      a: 'For contract H0002, three measures fell below 3 stars in 2025: Medication adherence for diabetes (2\u2605), Members choosing to leave the plan (2\u2605) and Call center hold times (2\u2605).',
-      src: 'Source: CMS Star Ratings 2025, measure stars (sample data)', link: 's-measures', linkText: 'Open Measures and Domains' },
-    { q: 'How far is H0002 from 4 stars?',
-      a: 'H0002 is at 3.5 stars. Raising the two Part D adherence measures by one star each would move the Part D summary up, which is the most likely path to 4.0.',
-      src: 'Source: measure stars and weights (sample data)', link: 's-dashboard', linkText: 'Open Star Rating Dashboard' },
-    { q: 'Where do we lose to Competitor A?',
-      a: 'You trail Competitor A by 2 stars in Chronic conditions and Drug safety. You lead in Customer service by 2 stars.',
-      src: 'Source: domain stars, 2025 (sample data)', link: 's-competitors', linkText: 'Open Competitor Benchmarking' }
+    { q: 'How many contracts are low performing this year?',
+      a: '82 of 254 contracts are low performing in 2024, and 172 are high performing.',
+      src: 'Source: Overall Star Rating, 2024 (design sample data)', link: 's-dashboard', linkText: 'Open Overall Star Rating' },
+    { q: 'Why do members leave H0251?',
+      a: 'The top reason is problems with coverage of doctors and hospitals (31%), then financial reasons (21%) and prescription drug benefits (17%).',
+      src: 'Source: Contract Details, disenrollment reasons (design sample data)', link: 's-contract', linkText: 'Open Contract Details' },
+    { q: 'How is H0251 doing on C10 Diabetes Care?',
+      a: 'Measure star is 3.0 against a national average of 3.5. The score is 75%, inside the 68% to 85% cut-off band, compared with a 70% national average.',
+      src: 'Source: Measure Details, 2023 (design sample data)', link: 's-measures', linkText: 'Open Measure Details' }
   ];
   var log = document.getElementById('chatLog');
   var sugg = document.getElementById('chatSugg');

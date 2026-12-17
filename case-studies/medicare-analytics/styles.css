@@ -473,3 +473,17 @@ body.on-dark .star-meter .st .fgw svg { fill: var(--gold); }
   .pin-hint { display: none; } /* "tap the pins" hint has no pins on phones */
   .curve text { display: none; }
 }
+
+/* real Figma screens: scroll inside the frame, pins ride along with the image */
+.frame-body.scroll { max-height: min(72vh, 640px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.frame-body.scroll:focus-visible { outline-offset: -3px; }
+.shot { position: relative; }
+.shot img { width: 100%; height: auto; display: block; background: #f6f7f9; }
+.screen-tabs { margin-top: 6px; }
+.dark .seg { border-color: var(--paper); }
+.dark .seg button { color: var(--paper); }
+.dark .seg button[aria-pressed="true"] { background: var(--paper); color: var(--night); }
+.tab-caption { font-size: 14px; color: var(--ink-3); margin: 10px 0 0; min-height: 2.6em; }
+.dark .tab-caption { color: #aeb8c6; }
+.frame-bar .sample { white-space: nowrap; }
+@media (max-width: 680px) { .frame-body.scroll { max-height: 70vh; } }
