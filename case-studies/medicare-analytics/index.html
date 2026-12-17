@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicare Analytics: UX Case Study</title>
+<meta name="description" content="UX case study: designing a Medicare Star Ratings analytics product that helps health plan Quality Managers find, understand and act on low-performing measures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#s-cover">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></symbol>
+</svg>
+
+<header class="topbar">
+  <span class="title">Medicare Analytics</span>
+  <span class="chapter" id="chapter" aria-live="polite">Cover</span>
+  <span class="spacer"></span>
+  <div class="star-meter" id="meter" role="img" aria-label="Story progress"></div>
+  <span class="star-meter-label" id="meterLabel">1/17</span>
+  <button class="btn btn-present" id="presentBtn" type="button" aria-pressed="false">Present</button>
+</header>
+
+<main id="main">
+
+<!-- 01 COVER -->
+<section class="slide cover dark" id="s-cover" data-chapter="Cover">
+  <div class="wrap cover-grid">
+    <div>
+      <p class="kicker rv"><span class="num">UX case study</span> Healthcare analytics, B2B web app</p>
+      <h1>
+        <span class="mask-line"><span>From a 3.5 star</span></span>
+        <span class="mask-line"><span style="--d:1">guess to a</span></span>
+        <span class="mask-line"><span style="--d:2"><em class="gold">4 star plan.</em></span></span>
+      </h1>
+      <p class="lede rv" style="--d:3">Designing an analytics product that helps health plan Quality Managers see where their Medicare Star Rating is slipping, why, and what to fix first.</p>
+      <dl class="meta rv" style="--d:4">
+        <div><dt>My role</dt><dd><span class="placeholder">[Your role, e.g. Lead UX Designer]</span></dd></div>
+        <div><dt>Timeline</dt><dd><span class="placeholder">[REAL DATA: duration]</span></dd></div>
+        <div><dt>Team</dt><dd>Product, Data Engineering, AI</dd></div>
+        <div><dt>Platform</dt><dd>Responsive web</dd></div>
+      </dl>
+    </div>
+    <div class="rv" style="--d:2">
+      <div class="big-stars" id="coverStars" aria-hidden="true"></div>
+      <div class="rating-readout">
+        <div class="val" id="coverVal">3.5</div>
+        <div class="cap">Illustrative plan rating. Press the button to see the goal.</div>
+      </div>
+      <div class="cover-hint">
+        <button class="btn" type="button" id="coverPlay">Raise the rating</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 STAKES -->
+<section class="slide tint" id="s-stakes" data-chapter="01 · Why stars matter">
+  <div class="wrap">
+    <p class="kicker rv"><span class="num">01</span> Context</p>
+    <h2 class="rv" style="--d:1">Half a star is the difference between a bonus and no bonus.</h2>
+    <div class="stakes-grid">
+      <div class="rv" style="--d:2">
+        <p class="lede" style="margin-top:0">Every year CMS rates Medicare Advantage and Part D plans from 1 to 5 stars, in half-star steps, across dozens of quality measures. Plans rated 4 stars or higher qualify for Quality Bonus Payments. 5-star plans can also enroll members all year round.</p>
+        <p class="lede">So for a health plan, a star rating is not a badge. It is revenue, and it is set by measures most teams only see once a year in a spreadsheet.</p>
+        <p class="fineprint">Source: CMS Medicare Advantage and Part D Star Ratings program rules.</p>
+      </div>
+      <div class="slider-card rv" style="--d:3">
+        <label for="starSlider">Drag to set a plan's overall rating</label>
+        <div class="slider-row">
+          <input type="range" id="starSlider" min="1" max="5" step="0.5" value="3.5" aria-describedby="verdict">
+          <span class="slider-val" id="sliderVal">3.5</span>
+        </div>
+        <div class="tier" id="tier" aria-hidden="true"></div>
+        <div class="verdict" id="verdict" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PROBLEM -->
+<section class="slide" id="s-problem" data-chapter="02 · The problem">
+  <div class="wrap problem-grid">
+    <div>
+      <p class="kicker rv"><span class="num">02</span> The problem</p>
+      <blockquote class="quote-block rv" style="--d:1">A plan's lower star rating directly hits its earnings. Plans below 4 stars need help to <mark>find what to fix, and prove it worked.</mark></blockquote>
+      <p class="source rv" style="--d:2">Paraphrased from the product requirement document.</p>
+    </div>
+    <ol class="friction">
+      <li class="rv" style="--d:2"><b>1</b><span><strong>Data lives in CMS spreadsheets.</strong> Yearly Excel downloads, dozens of measures, multiple contracts. Nobody reads them end to end.</span></li>
+      <li class="rv" style="--d:3"><b>2</b><span><strong>Ratings without reasons.</strong> A score says "3.5". It does not say which measures pulled it down or by how much.</span></li>
+      <li class="rv" style="--d:4"><b>3</b><span><strong>No sense of the field.</strong> Is 3.5 bad in this region? How do competitors score on the same measure?</span></li>
+      <li class="rv" style="--d:5"><b>4</b><span><strong>Analysis is slow.</strong> Turning raw measures into a plan of action takes analyst time that quality teams rarely have.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 04 PERSONA -->
+<section class="slide tint" id="s-user" data-chapter="03 · Who we designed for">
+  <div class="wrap">
+    <p class="kicker rv"><span class="num">03</span> The user</p>
+    <h2 class="rv" style="--d:1">One person owns the rating. Everyone else owns a piece of it.</h2>
+    <div class="persona">
+      <div class="persona-card rv" style="--d:2">
+        <div class="avatar" aria-hidden="true">QM</div>
+        <h3>The Quality Manager</h3>
+        <p>Proto-persona built from the PRD user journey and stakeholder input. Accountable for the plan's Star Rating, works with clinical, pharmacy, member services and compliance teams.</p>
+      </div>
+      <div class="persona-cols">
+        <div class="rv" style="--d:3">
+          <h4>Goals</h4>
+          <ul>
+            <li>Know the current rating of every contract at a glance</li>
+            <li>Find the measures pulling the rating down</li>
+            <li>Benchmark against competitors and national cut points</li>
+            <li>Turn findings into a plan stakeholders will act on</li>
+          </ul>
+        </div>
+        <div class="rv" style="--d:4">
+          <h4>Frustrations</h4>
+          <ul>
+            <li>Raw CMS files, no visual story</li>
+            <li>Cut points shift every year, so "good" keeps moving</li>
+            <li>Root cause work depends on analysts</li>
+            <li>Hard to explain to leadership why a measure matters</li>
+          </ul>
+        </div>
+        <blockquote class="persona-quote rv" style="--d:5">Job to be done: "Show me which measures to fix before the next measurement year, and give me the evidence to get my teams moving."</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PROCESS -->
+<section class="slide dark" id="s-process" data-chapter="04 · How I worked">
+  <div class="wrap">
+    <p class="kicker rv"><span class="num">04</span> Process</p>
+    <h2 class="rv" style="--d:1">Five phases, and a lot of looping between them.</h2>
+    <div class="track rv" style="--d:2">
+      <div class="track-line" aria-hidden="true"></div>
+      <div class="track-fill" id="trackFill" aria-hidden="true"></div>
+      <div class="track-steps" role="tablist" aria-label="Design process phases" id="trackSteps"></div>
+    </div>
+    <div class="track-panel" id="trackPanel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 06 JOURNEY -->
+<section class="slide tint" id="s-journey" data-chapter="05 · The journey">
+  <div class="wrap">
+    <p class="kicker rv"><span class="num">05</span> User journey</p>
+    <h2 class="rv" style="--d:1">The rating drops where the questions get harder.</h2>
+    <p class="lede rv" style="--d:2">The PRD describes five stages. Mapping what the Quality Manager feels at each one showed where the product had to work hardest. Select a stage.</p>
+    <div class="journey">
+      <svg class="curve" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">
+        <path class="area" d="M100 60 C 200 60, 220 95, 300 95 S 420 130, 500 130 S 620 70, 700 70 S 820 30, 900 30 L 900 150 L 100 150 Z"/>
+        <path class="emo" d="M100 60 C 200 60, 220 95, 300 95 S 420 130, 500 130 S 620 70, 700 70 S 820 30, 900 30"/>
+        <circle cx="100" cy="60" r="7"/><circle cx="300" cy="95" r="7"/><circle class="low" cx="500" cy="130" r="7"/><circle cx="700" cy="70" r="7"/><circle cx="900" cy="30" r="7"/>
+        <text x="0" y="22">Confident</text><text x="0" y="146">Stuck</text>
+      </svg>
+      <div class="stages" id="stages"></div>
+      <div class="journey-detail" id="journeyDetail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 PRINCIPLES -->
+<section class="slide" id="s-principles" data-chapter="06 · Design principles">
+  <div class="wrap">
+    <p class="kicker rv"><span class="num">06</span> From insight to principle</p>
+    <h2 class="rv" style="--d:1">Four rules every screen had to pass.</h2>
+    <div class="principles">
+      <article class="principle rv" style="--d:2">
+        <p class="hmw">How might we tell a Quality Manager where they stand in five seconds?</p>
+        <h3>Lead with the verdict.</h3>
+        <p>Overall rating, high and low performers, and enrollment sit above the fold. Detail comes after the answer, not before it.</p>
+      </article>
+      <article class="principle rv" style="--d:3">
+        <p class="hmw">How might we make a score mean something?</p>
+        <h3>No number without a neighbor.</h3>
+        <p>Every metric is shown next to a cut point, last year, or a competitor.</p>
+      </article>
+      <article class="principle rv" style="--d:4">
+        <p class="hmw">How might we get from "what" to "why" without an analyst?</p>
+        <h3>Every chart is a door.</h3>
+        <p>Contract, then domain, then measure, then region. Every visual drills down; none are dead ends.</p>
+      </article>
+      <article class="principle rv" style="--d:5">
+        <p class="hmw">How might we answer the question that is not on any dashboard?</p>
+        <h3>Ask instead of hunt.</h3>
+        <p>A conversational assistant answers questions over the same CMS data, and links back to the screen that proves the answer.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 08 IA -->
+<section class="slide tint" id="s-ia" data-chapter="07 · Information architecture">
+  <div class="wrap">
+    <div class="ia-head">
+      <div>
+        <p class="kicker rv"><span class="num">07</span> Information architecture</p>
+        <h2 class="rv" style="--d:1">One intent per dashboard.</h2>
+      </div>
+      <div class="seg rv" style="--d:2" role="group" aria-label="Filter by release">
+        <button type="button" data-show="all" aria-pressed="true">All</button>
+        <button type="button" data-show="p1" aria-pressed="false">Phase 1</button>
+        <button type="button" data-show="next" aria-pressed="false">Later phases</button>
+      </div>
+    </div>
+    <p class="lede rv" style="--d:2">The PRD lists the Quality Manager's intents. I mapped each intent to exactly one dashboard so the navigation reads like the questions users already ask.</p>
+    <div class="ia-tree rv" style="--d:3" id="iaTree" data-show="all">
+      <div class="ia-root">Medicare Analytics<small>CMS data ingested monthly or yearly</small></div>
+      <div class="ia-nodes">
+        <div class="ia-node p1"><span class="tag">Phase 1</span><strong>Overall Star Rating</strong><span>Where do we stand?</span></div>
+        <div class="ia-node p1"><span class="tag">Phase 1</span><strong>Competitor Comparison</strong><span>How do we compare?</span></div>
+        <div class="ia-node p1"><span class="tag">Phase 1</span><strong>Measure Performance</strong><span>Which measures need work?</span></div>
+        <div class="ia-node p1"><span class="tag">Phase 1</span><strong>Member Satisfaction</strong><span>What are members telling us?</span></div>
+        <div class="ia-node p1"><span class="tag">Phase 1</span><strong>AI Assistant</strong><span>Ask anything about the data</span></div>
+        <div class="ia-node next"><span class="tag">Later</span><strong>Improvement Progress</strong><span>Are our initiatives working?</span></div>
+        <div class="ia-node next"><span class="tag">Later</span><strong>Financial Implications</strong><span>What is a star worth?</span></div>
+        <div class="ia-node next"><span class="tag">Later</span><strong>Health Outcomes</strong><span>Is care getting better?</span></div>
+        <div class="ia-node next"><span class="tag">Later</span><strong>Compliance Monitoring</strong><span>Are we on track with CMS?</span></div>
+        <div class="ia-node next"><span class="tag">Later</span><strong>HEDIS and HPMS Display Measures</strong><span>What is coming next year?</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 SCREEN: STAR DASHBOARD -->
+<section class="slide screen-slide" id="s-dashboard" data-chapter="08 · Stage 1: Initial assessment">
+  <div class="wrap">
+    <div class="story">
+      <p class="kicker rv"><span class="num">08</span> Initial assessment</p>
+      <h2 class="rv" style="--d:1">Star Rating Dashboard</h2>
+      <p class="q rv" style="--d:2">"Where do we stand, across every contract, right now?"</p>
+      <p class="rv pin-hint" style="--d:3">Tap the numbered pins to walk through the decisions.</p>
+      <div class="notes-out" aria-live="polite" data-notes-for="dash"><strong>Lead with the verdict.</strong>This screen answers the first question before the user asks a second one.</div>
+    </div>
+    <figure class="frame" style="margin:0">
+      <div class="frame-bar"><i></i><i></i><i></i><span class="url">medicare-analytics / star-ratings</span><span class="sample">Sample data</span></div>
+      <div class="frame-body" data-screen="01-star-rating-dashboard" data-img="" data-notes="dash">
+        <div class="mock" aria-label="Mockup of the Star Rating dashboard" role="img">
+          <div class="side"><div class="logo">Medicare Analytics</div><div class="it on">Star Ratings</div><div class="it">Measures</div><div class="it">Competitors</div><div class="it">Members</div><div class="it">Assistant</div></div>
+          <div class="main">
+            <div class="hd"><b>Star Rating Overview</b><div class="filters"><span>Year: 2025</span><span>All contracts</span></div></div>
+            <div class="kpis">
+              <div class="card kpi"><div class="l">Overall contracts</div><div class="v">48</div></div>
+              <div class="card kpi"><div class="l">High performing (4+)</div><div class="v">29</div></div>
+              <div class="card kpi"><div class="l">Low performing (&lt;3)</div><div class="v warn">7</div></div>
+              <div class="card kpi"><div class="l">Total enrollment</div><div class="v">1.2M</div></div>
+            </div>
+            <div class="row2">
+              <div class="card">
+                <div class="ttl">Contracts</div>
+                <table>
+                  <thead><tr><th>Contract</th><th>Overall</th><th>Part C</th><th>Part D</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>H0001</td><td class="s">★★★★<span class="o">★</span></td><td>4.0</td><td>4.5</td><td><span class="chip hi">High</span></td></tr>
+                    <tr><td>H0002</td><td class="s">★★★<span class="o">★★</span></td><td>3.0</td><td>3.5</td><td><span class="chip lo">Watch</span></td></tr>
+                    <tr><td>H0003</td><td class="s">★★★★★</td><td>5.0</td><td>4.5</td><td><span class="chip hi">High</span></td></tr>
+                    <tr><td>H0004</td><td class="s">★★<span class="o">★★★</span></td><td>2.5</td><td>3.0</td><td><span class="chip lo">Low</span></td></tr>
+                    <tr><td>H0005</td><td class="s">★★★★<span class="o">★</span></td><td>4.0</td><td>4.0</td><td><span class="chip hi">High</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card">
+                <div class="ttl">Overall rating trend, H0002</div>
+                <svg viewBox="0 0 220 130" aria-hidden="true">
+                  <line x1="10" y1="40" x2="215" y2="40" stroke="#c98a1b" stroke-dasharray="4 4"/><text x="12" y="34" font-size="9" fill="#7a520c">4 star bonus line</text>
+                  <polyline class="draw" fill="none" stroke="#1f6f6b" stroke-width="3" points="15,70 55,60 95,52 135,75 175,88 210,82"/>
+                  <g font-size="9" fill="#5f6b7a"><text x="8" y="124">2020</text><text x="88" y="124">2022</text><text x="190" y="124">2025</text></g>
+                </svg>
+                <div class="ttl" style="margin-top:6px">Disenrollment reasons</div>
+                <div class="hbar"><span>Cost</span><span class="track2"><i class="bar-grow-x" style="width:72%;--d:1"></i></span><span>38%</span></div>
+                <div class="hbar"><span>Network</span><span class="track2"><i class="bar-grow-x" style="width:48%;--d:2"></i></span><span>25%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="pin" type="button" style="left:65%;top:24%;--d:0" data-title="Verdict first" data-note="Four KPI cards answer 'how many contracts are at risk?' before anything else. The low performing count is the only red number on the page, so the eye lands there.">1</button>
+        <button class="pin" type="button" style="left:39.5%;top:44.5%;--d:1" data-title="Stars, not decimals" data-note="Ratings render as stars because that is how CMS, leadership and members talk about them. Part C and Part D sit beside the overall so a split is visible at a glance.">2</button>
+        <button class="pin" type="button" style="left:93%;top:39%;--d:2" data-title="A trend with a line to beat" data-note="The trend chart draws the 4 star bonus threshold. A drop is not just a drop: it shows how far the plan is from the money line.">3</button>
+        <button class="pin" type="button" style="left:75%;top:7%;--d:3" data-title="One filter bar for the whole app" data-note="Year and contract filters persist as the user moves between dashboards, so drilling down never resets context.">4</button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 10 SCREEN: MEASURES -->
+<section class="slide screen-slide flip tint" id="s-measures" data-chapter="09 · Stage 2: Data analysis">
+  <div class="wrap">
+    <div class="story">
+      <p class="kicker rv"><span class="num">09</span> Data analysis</p>
+      <h2 class="rv" style="--d:1">Measures and Domains</h2>
+      <p class="q rv" style="--d:2">"Which part of the rating is pulling us down: Part C or Part D?"</p>
+      <p class="rv pin-hint" style="--d:3">Tap the pins.</p>
+      <div class="notes-out" aria-live="polite" data-notes-for="meas"><strong>No number without a neighbor.</strong>Each measure is shown against this year's cut points, so the score has meaning.</div>
+    </div>
+    <figure class="frame" style="margin:0">
+      <div class="frame-bar"><i></i><i></i><i></i><span class="url">medicare-analytics / measures</span><span class="sample">Sample data</span></div>
+      <div class="frame-body" data-screen="02-measures-domains" data-img="" data-notes="meas">
+        <div class="mock" role="img" aria-label="Mockup of the Measures and Domains breakdown">
+          <div class="side"><div class="logo">Medicare Analytics</div><div class="it">Star Ratings</div><div class="it on">Measures</div><div class="it">Competitors</div><div class="it">Members</div><div class="it">Assistant</div></div>
+          <div class="main">
+            <div class="hd"><b>H0002 · Measures and Domains</b><div class="filters"><span>Part C</span><span>Part D</span></div></div>
+            <div class="row2">
+              <div class="card">
+                <div class="ttl">Measures by star level</div>
+                <svg viewBox="0 0 200 150" aria-hidden="true" style="max-width:260px;margin:0 auto">
+                  <g transform="translate(75 75) rotate(-90)">
+                    <circle r="50" fill="none" stroke="#eef1f4" stroke-width="22"/>
+                    <circle r="50" fill="none" stroke="#1f6f6b" stroke-width="22" stroke-dasharray="160 314" />
+                    <circle r="50" fill="none" stroke="#c98a1b" stroke-width="22" stroke-dasharray="90 314" stroke-dashoffset="-160" style="stroke-dashoffset:-160"/>
+                    <circle r="50" fill="none" stroke="#a23b2a" stroke-width="22" stroke-dasharray="64 314" stroke-dashoffset="-250"/>
+                  </g>
+                  <text x="75" y="72" text-anchor="middle" font-size="18" font-weight="700" fill="#1b2430">40</text>
+                  <text x="75" y="88" text-anchor="middle" font-size="9" fill="#5f6b7a">measures</text>
+                  <g font-size="10" fill="#1b2430"><rect x="140" y="45" width="9" height="9" fill="#1f6f6b"/><text x="153" y="53">4-5★</text><rect x="140" y="65" width="9" height="9" fill="#c98a1b"/><text x="153" y="73">3★</text><rect x="140" y="85" width="9" height="9" fill="#a23b2a"/><text x="153" y="93">1-2★</text></g>
+                </svg>
+              </div>
+              <div class="card">
+                <div class="ttl">Selected: Medication adherence (diabetes)</div>
+                <div style="font-size:11px;color:#5f6b7a;margin-bottom:6px">Your score vs 2025 cut points</div>
+                <svg viewBox="0 0 220 60" aria-hidden="true">
+                  <g><rect x="0" y="20" width="44" height="14" fill="#f0d6d0"/><rect x="44" y="20" width="44" height="14" fill="#f3e2c8"/><rect x="88" y="20" width="44" height="14" fill="#f5ecd6"/><rect x="132" y="20" width="44" height="14" fill="#d8e9e6"/><rect x="176" y="20" width="44" height="14" fill="#b9dad5"/></g>
+                  <g font-size="8" fill="#5f6b7a"><text x="16" y="48">1★</text><text x="60" y="48">2★</text><text x="104" y="48">3★</text><text x="148" y="48">4★</text><text x="192" y="48">5★</text></g>
+                  <line x1="78" y1="12" x2="78" y2="40" stroke="#1b2430" stroke-width="2.5"/><text x="66" y="9" font-size="9" font-weight="700" fill="#1b2430">You</text>
+                </svg>
+                <div class="ttl" style="margin-top:8px">Cut point trend (4★ threshold)</div>
+                <svg viewBox="0 0 220 70" aria-hidden="true"><polyline class="draw" fill="none" stroke="#c98a1b" stroke-width="2.5" points="5,50 50,44 95,40 140,30 185,26 215,20"/><g font-size="8" fill="#5f6b7a"><text x="0" y="66">2020</text><text x="190" y="66">2025</text></g></svg>
+              </div>
+            </div>
+            <div class="card" style="margin-top:8px">
+              <table>
+                <thead><tr><th>Measure</th><th>Part</th><th>Stars</th><th>Change</th></tr></thead>
+                <tbody>
+                  <tr><td>Medication adherence (diabetes)</td><td>D</td><td class="s">★★<span class="o">★★★</span></td><td style="color:#a23b2a">▼ 1</td></tr>
+                  <tr><td>Members choosing to leave the plan</td><td>C</td><td class="s">★★<span class="o">★★★</span></td><td style="color:#a23b2a">▼ 1</td></tr>
+                  <tr><td>Breast cancer screening</td><td>C</td><td class="s">★★★★<span class="o">★</span></td><td style="color:#1f6f6b">▲ 1</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <button class="pin" type="button" style="left:30%;top:28%;--d:0" data-title="Shape of the problem" data-note="The donut groups all measures by star level. One glance shows how many measures sit at 1-2 stars, and clicking a slice filters the table below.">1</button>
+        <button class="pin" type="button" style="left:66.7%;top:24%;--d:1" data-title="Cut points as a ruler" data-note="Instead of a raw percentage, the measure sits on a ruler of this year's CMS cut points. The user sees how close they are to the next star.">2</button>
+        <button class="pin" type="button" style="left:94%;top:47%;--d:2" data-title="The goalposts move" data-note="Cut points rise over the years. Showing the trend explains why a steady score can still lose a star.">3</button>
+        <button class="pin" type="button" style="left:97%;top:80%;--d:3" data-title="Change, sorted by damage" data-note="The measure list is sorted by star loss, so the first rows are the ones to fix.">4</button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 11 SCREEN: COMPETITORS -->
+<section class="slide screen-slide" id="s-competitors" data-chapter="10 · Stage 3: Root cause">
+  <div class="wrap">
+    <div class="story">
+      <p class="kicker rv"><span class="num">10</span> Root cause, outside in</p>
+      <h2 class="rv" style="--d:1">Competitor Benchmarking</h2>
+      <p class="q rv" style="--d:2">"Is this a market problem, or is it our problem?"</p>
+      <p class="rv pin-hint" style="--d:3">Tap the pins.</p>
+      <div class="notes-out" aria-live="polite" data-notes-for="comp"><strong>Side by side, not tab by tab.</strong>Comparison only works when both plans share one axis.</div>
+    </div>
+    <figure class="frame" style="margin:0">
+      <div class="frame-bar"><i></i><i></i><i></i><span class="url">medicare-analytics / competitors</span><span class="sample">Sample data</span></div>
+      <div class="frame-body" data-screen="03-competitor-benchmarking" data-img="" data-notes="comp">
+        <div class="mock" role="img" aria-label="Mockup of the Competitor benchmarking dashboard">
+          <div class="side"><div class="logo">Medicare Analytics</div><div class="it">Star Ratings</div><div class="it">Measures</div><div class="it on">Competitors</div><div class="it">Members</div><div class="it">Assistant</div></div>
+          <div class="main">
+            <div class="hd"><b>H0002 vs Competitor A</b><div class="filters"><span>+ Add competitor</span><span>2021 to 2025</span></div></div>
+            <div class="kpis" style="grid-template-columns:1fr 1fr">
+              <div class="card kpi"><div class="l">Your overall</div><div class="v">3.5 <span class="s" style="font-size:14px">★★★<span class="o">★★</span></span></div></div>
+              <div class="card kpi"><div class="l">Competitor A overall</div><div class="v">4.0 <span class="s" style="font-size:14px">★★★★<span class="o">★</span></span></div></div>
+            </div>
+            <div class="card">
+              <div class="ttl">Domain stars: where you lead and lag</div>
+              <svg viewBox="0 0 420 190" aria-hidden="true">
+                <g font-size="8" fill="#1b2430">
+                  <text x="0" y="22">Staying healthy</text><text x="0" y="57">Chronic conditions</text><text x="0" y="92">Member experience</text><text x="0" y="127">Drug safety</text><text x="0" y="162">Customer service</text>
+                </g>
+                <g>
+                  <rect class="bar-grow-x" style="--d:0" x="120" y="10" width="200" height="9" fill="#1f6f6b"/><rect class="bar-grow-x" style="--d:1" x="120" y="21" width="160" height="9" fill="#9aa5b3"/>
+                  <rect class="bar-grow-x" style="--d:2" x="120" y="45" width="120" height="9" fill="#1f6f6b"/><rect class="bar-grow-x" style="--d:3" x="120" y="56" width="200" height="9" fill="#9aa5b3"/>
+                  <rect class="bar-grow-x" style="--d:4" x="120" y="80" width="160" height="9" fill="#1f6f6b"/><rect class="bar-grow-x" style="--d:5" x="120" y="91" width="160" height="9" fill="#9aa5b3"/>
+                  <rect class="bar-grow-x" style="--d:6" x="120" y="115" width="120" height="9" fill="#1f6f6b"/><rect class="bar-grow-x" style="--d:7" x="120" y="126" width="200" height="9" fill="#9aa5b3"/>
+                  <rect class="bar-grow-x" style="--d:8" x="120" y="150" width="240" height="9" fill="#1f6f6b"/><rect class="bar-grow-x" style="--d:9" x="120" y="161" width="160" height="9" fill="#9aa5b3"/>
+                </g>
+                <g font-size="8" font-weight="700"><text x="385" y="25" fill="#1f6f6b">+1</text><text x="385" y="60" fill="#a23b2a">−2</text><text x="385" y="95" fill="#5f6b7a">0</text><text x="385" y="130" fill="#a23b2a">−2</text><text x="385" y="165" fill="#1f6f6b">+2</text></g>
+              </svg>
+              <div class="legend"><span><i style="background:#1f6f6b"></i>Your plan</span><span><i style="background:#9aa5b3"></i>Competitor A</span></div>
+            </div>
+          </div>
+        </div>
+        <button class="pin" type="button" style="left:62%;top:9%;--d:0" data-title="Pick your rival" data-note="Users choose competitors themselves: a regional plan cares about the plan across the street, not the national average.">1</button>
+        <button class="pin" type="button" style="left:50%;top:24%;--d:1" data-title="Headline gap" data-note="The overall gap comes first: half a star behind. It frames everything below it.">2</button>
+        <button class="pin" type="button" style="left:91%;top:62%;--d:2" data-title="Delta column" data-note="A signed delta per domain turns the chart into a to-do list: the red numbers are where the plan loses to the competitor.">3</button>
+        <button class="pin" type="button" style="left:30%;top:88%;--d:3" data-title="Neutral competitor color" data-note="The competitor is grey on purpose. Color is reserved for 'your plan' so the user never has to check the legend twice.">4</button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 12 SCREEN: DRILL-DOWN -->
+<section class="slide screen-slide flip dark" id="s-drill" data-chapter="11 · Stage 3: Root cause, inside out">
+  <div class="wrap">
+    <div class="story">
+      <p class="kicker rv"><span class="num">11</span> Root cause, inside out</p>
+      <h2 class="rv" style="--d:1">Measure-level Performance</h2>
+      <p class="q rv" style="--d:2">"Where exactly is this measure failing, and since when?"</p>
+      <p class="rv pin-hint" style="--d:3">Tap the pins.</p>
+      <div class="notes-out" aria-live="polite" data-notes-for="drill"><strong>Every chart is a door.</strong>From one measure to its trend, its benchmark and its regions, without leaving the page.</div>
+    </div>
+    <figure class="frame" style="margin:0">
+      <div class="frame-bar"><i></i><i></i><i></i><span class="url">medicare-analytics / measures / adherence-diabetes</span><span class="sample">Sample data</span></div>
+      <div class="frame-body" data-screen="04-measure-drilldown" data-img="" data-notes="drill">
+        <div class="mock" role="img" aria-label="Mockup of the measure drill-down with trend line and regional heatmap">
+          <div class="side"><div class="logo">Medicare Analytics</div><div class="it">Star Ratings</div><div class="it on">Measures</div><div class="it">Competitors</div><div class="it">Members</div><div class="it">Assistant</div></div>
+          <div class="main">
+            <div class="hd"><b>Medication adherence (diabetes)</b><div class="filters"><span>Region: All</span><span>Export CSV</span></div></div>
+            <div class="card">
+              <div class="ttl">Year over year vs national average</div>
+              <svg viewBox="0 0 420 120" aria-hidden="true">
+                <polyline class="draw" fill="none" stroke="#9aa5b3" stroke-width="2" stroke-dasharray="5 4" points="10,60 110,56 210,52 310,48 410,44"/>
+                <polyline class="draw" fill="none" stroke="#1f6f6b" stroke-width="3" points="10,50 110,46 210,58 310,74 410,82"/>
+                <circle cx="410" cy="82" r="5" fill="#a23b2a"/>
+                <g font-size="7" fill="#5f6b7a"><text x="2" y="115">2021</text><text x="200" y="115">2023</text><text x="390" y="115">2025</text><text x="330" y="38">National avg</text></g>
+              </svg>
+            </div>
+            <div class="card" style="margin-top:8px">
+              <div class="ttl">Performance by region</div>
+              <div class="heat" aria-hidden="true">
+                <div class="h"></div><div class="h">2020</div><div class="h">2021</div><div class="h">2022</div><div class="h">2023</div><div class="h">2024</div><div class="h">2025</div>
+                <div class="h">North</div><div style="background:#b9dad5">4</div><div style="background:#b9dad5">4</div><div style="background:#d8e9e6">4</div><div style="background:#d8e9e6">4</div><div style="background:#f5ecd6">3</div><div style="background:#f5ecd6">3</div>
+                <div class="h">South</div><div style="background:#d8e9e6">4</div><div style="background:#f5ecd6">3</div><div style="background:#f3e2c8">3</div><div style="background:#f0d6d0">2</div><div style="background:#f0d6d0">2</div><div style="background:#e6b8ad">1</div>
+                <div class="h">East</div><div style="background:#b9dad5">5</div><div style="background:#b9dad5">5</div><div style="background:#b9dad5">5</div><div style="background:#d8e9e6">4</div><div style="background:#d8e9e6">4</div><div style="background:#d8e9e6">4</div>
+                <div class="h">West</div><div style="background:#f5ecd6">3</div><div style="background:#f5ecd6">3</div><div style="background:#d8e9e6">4</div><div style="background:#d8e9e6">4</div><div style="background:#f5ecd6">3</div><div style="background:#f5ecd6">3</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="pin" type="button" style="left:97%;top:38%;--d:0" data-title="The moment it broke" data-note="The trend crosses below the national average in 2023. Marking the latest point in red points the user to when, not just what.">1</button>
+        <button class="pin" type="button" style="left:28%;top:80%;--d:1" data-title="Heatmap finds the 'where'" data-note="Region by year shows the drop is concentrated in one region. That turns a plan-wide problem into a targeted intervention.">2</button>
+        <button class="pin" type="button" style="left:97%;top:14%;--d:2" data-title="Export for the team" data-note="Filtered data exports to CSV, because the fix happens in other teams' tools. The PRD asked for export so data can move into external tools and reports.">3</button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 13 SCREEN: MEMBERS -->
+<section class="slide screen-slide" id="s-members" data-chapter="12 · Stage 4: Strategic planning">
+  <div class="wrap">
+    <div class="story">
+      <p class="kicker rv"><span class="num">12</span> Strategic planning</p>
+      <h2 class="rv" style="--d:1">Member Satisfaction</h2>
+      <p class="q rv" style="--d:2">"What are members telling us, and what should we fix first?"</p>
+      <p class="rv pin-hint" style="--d:3">Tap the pins.</p>
+      <div class="notes-out" aria-live="polite" data-notes-for="mem"><strong>From feedback to focus.</strong>Member responses are grouped into categories that map to measures the plan can act on.</div>
+    </div>
+    <figure class="frame" style="margin:0">
+      <div class="frame-bar"><i></i><i></i><i></i><span class="url">medicare-analytics / members</span><span class="sample">Sample data</span></div>
+      <div class="frame-body" data-screen="05-member-satisfaction" data-img="" data-notes="mem">
+        <div class="mock" role="img" aria-label="Mockup of the Member satisfaction dashboard">
+          <div class="side"><div class="logo">Medicare Analytics</div><div class="it">Star Ratings</div><div class="it">Measures</div><div class="it">Competitors</div><div class="it on">Members</div><div class="it">Assistant</div></div>
+          <div class="main">
+            <div class="hd"><b>Member Experience</b><div class="filters"><span>H0002</span><span>2025</span></div></div>
+            <div class="row2">
+              <div class="card" style="text-align:center">
+                <div class="ttl" style="text-align:left">Member satisfaction score</div>
+                <svg viewBox="0 0 160 100" aria-hidden="true" style="max-width:220px;margin:0 auto">
+                  <path d="M15 85 A65 65 0 0 1 145 85" fill="none" stroke="#eef1f4" stroke-width="16"/>
+                  <path class="gauge" d="M15 85 A65 65 0 0 1 145 85" fill="none" stroke="#c98a1b" stroke-width="16"/>
+                  <text x="80" y="78" text-anchor="middle" font-size="24" font-weight="700" fill="#1b2430">3.1</text>
+                  <text x="80" y="95" text-anchor="middle" font-size="9" fill="#a23b2a">▼ 0.3 vs last year</text>
+                </svg>
+              </div>
+              <div class="card">
+                <div class="ttl">Feedback by category</div>
+                <div class="hbar"><span>Customer service</span><span class="track2"><i class="bar-grow-x" style="width:82%;background:#a23b2a;--d:0"></i></span><span>41%</span></div>
+                <div class="hbar"><span>Claims processing</span><span class="track2"><i class="bar-grow-x" style="width:56%;--d:1"></i></span><span>28%</span></div>
+                <div class="hbar"><span>Getting care quickly</span><span class="track2"><i class="bar-grow-x" style="width:36%;--d:2"></i></span><span>18%</span></div>
+                <div class="hbar"><span>Preventive care</span><span class="track2"><i class="bar-grow-x" style="width:26%;--d:3"></i></span><span>13%</span></div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:8px">
+              <div class="ttl">Suggested areas of improvement</div>
+              <table><tbody>
+                <tr><td>1. Call center hold times</td><td>Customer service measures</td><td><span class="chip lo">High impact</span></td></tr>
+                <tr><td>2. Claims turnaround</td><td>Appeals and claims measures</td><td><span class="chip lo">High impact</span></td></tr>
+                <tr><td>3. Appointment access</td><td>Getting needed care</td><td><span class="chip hi">Medium</span></td></tr>
+              </tbody></table>
+            </div>
+          </div>
+        </div>
+        <button class="pin" type="button" style="left:42%;top:22%;--d:0" data-title="Score you can click" data-note="The PRD asked for the satisfaction score 'prominently', with drill-down. The gauge opens a breakdown by measure, segment and time period.">1</button>
+        <button class="pin" type="button" style="left:94%;top:30%;--d:1" data-title="Categories members recognize" data-note="Feedback is grouped by the words members use (customer service, claims) and each category links to the CMS measures it affects.">2</button>
+        <button class="pin" type="button" style="left:95%;top:78%;--d:2" data-title="A ranked plan, not a list" data-note="Improvements are ranked by impact on the rating. This is the hand-off into strategic planning: the top three become the plan.">3</button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 14 SCREEN: AI ASSISTANT -->
+<section class="slide screen-slide flip tint" id="s-assistant" data-chapter="13 · Stage 5: Implementation">
+  <div class="wrap">
+    <div class="story">
+      <p class="kicker rv"><span class="num">13</span> Implementation</p>
+      <h2 class="rv" style="--d:1">The AI Assistant</h2>
+      <p class="q rv" style="--d:2">"Our CFO just asked me a question that's not on any dashboard."</p>
+      <p class="rv" style="--d:3">Try it: pick a question in the chat. Answers are scripted for this demo.</p>
+      <ul class="decisions rv" style="--d:4">
+        <li><b>1</b>Suggested questions teach what the assistant can answer.</li>
+        <li><b>2</b>Every answer cites its source, so it can be trusted in a meeting.</li>
+        <li><b>3</b>Answers link back to the dashboard that proves them.</li>
+      </ul>
+    </div>
+    <figure class="frame" style="margin:0">
+      <div class="frame-bar"><i></i><i></i><i></i><span class="url">medicare-analytics / assistant</span><span class="sample">Sample data</span></div>
+      <div class="frame-body" data-screen="06-ai-assistant" data-img="">
+        <div class="chat mock-chat">
+          <div class="ch-hd">Star Ratings Assistant</div>
+          <div class="log" id="chatLog" aria-live="polite">
+            <p class="empty" id="chatEmpty">No questions yet. Choose one below to see how the assistant answers.</p>
+          </div>
+          <div class="sugg" id="chatSugg"></div>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 15 VALIDATION -->
+<section class="slide dark" id="s-results" data-chapter="14 · Did it work?">
+  <div class="wrap">
+    <p class="kicker rv"><span class="num">14</span> Validation and outcomes</p>
+    <h2 class="rv" style="--d:1">We defined success before we designed it.</h2>
+    <div class="outcome-grid">
+      <ul class="criteria">
+        <li class="rv" style="--d:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="chk" d="M3 12l6 6L21 5"/></svg><div><strong>Accuracy and reliability</strong><span>Star calculations match CMS methodology, validated against published ratings.</span></div></li>
+        <li class="rv" style="--d:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="chk" style="--d:1" d="M3 12l6 6L21 5"/></svg><div><strong>Performance improvement</strong><span>The product names the measures to improve, and why.</span></div></li>
+        <li class="rv" style="--d:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="chk" style="--d:2" d="M3 12l6 6L21 5"/></svg><div><strong>User-friendly interface</strong><span>Quality Managers reach answers without technical help.</span></div></li>
+        <li class="rv" style="--d:4"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="chk" style="--d:3" d="M3 12l6 6L21 5"/></svg><div><strong>Visualization and reporting</strong><span>Clear charts plus exportable reports for stakeholders.</span></div></li>
+      </ul>
+      <div>
+        <p class="rv" style="--d:2;color:#c9d1dc;margin-top:0">Success criteria from the PRD, measured through UAT. Replace the placeholders below with your real results.</p>
+        <div class="metrics">
+          <div class="metric rv" style="--d:3"><div class="v"><span class="placeholder">[REAL DATA]</span></div><div class="l">Time to identify low-performing measures, before vs after</div></div>
+          <div class="metric rv" style="--d:4"><div class="v"><span class="placeholder">[REAL DATA]</span></div><div class="l">UAT task success rate</div></div>
+          <div class="metric rv" style="--d:5"><div class="v"><span class="placeholder">[REAL DATA]</span></div><div class="l">Usability or satisfaction score (e.g. SUS)</div></div>
+          <div class="metric rv" style="--d:6"><div class="v"><span class="placeholder">[REAL DATA]</span></div><div class="l">Contracts or users onboarded</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 LEARNINGS -->
+<section class="slide" id="s-learnings" data-chapter="15 · What I learned">
+  <div class="wrap">
+    <p class="kicker rv"><span class="num">15</span> Reflection</p>
+    <h2 class="rv" style="--d:1">What I'd tell myself on day one.</h2>
+    <div class="learn">
+      <div class="rv" style="--d:2"><h3>Learn the domain first.</h3><p>Cut points, domains, Part C and Part D. Until I could explain why a steady score loses a star, I could not design the screen that shows it.</p></div>
+      <div class="rv" style="--d:3"><h3>Comparison is the feature.</h3><p>Almost every insight came from putting two numbers side by side: this year and last, us and them, score and cut point.</p></div>
+      <div class="rv" style="--d:4"><h3>AI earns trust with sources.</h3><p>The assistant is only useful in a leadership meeting if every answer says where it came from and links to proof.</p></div>
+    </div>
+    <details class="next rv" style="--d:5">
+      <summary>What's next: later phases from the roadmap</summary>
+      <ul>
+        <li>Improvement Progress: track initiatives from planning to evaluation</li>
+        <li>Financial Implications: forecast the revenue impact of a star</li>
+        <li>Health Outcomes: link clinical results to ratings</li>
+        <li>Compliance Monitoring: alerts for CMS deadlines and audits</li>
+        <li>HEDIS and HPMS display measures: prepare for next year's measures</li>
+        <li>Collaboration tools for the teams who own each measure</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- 17 END -->
+<section class="slide dark end" id="s-end" data-chapter="Thank you">
+  <div class="wrap">
+    <div class="big-stars rv" id="endStars" aria-hidden="true"></div>
+    <h2 class="rv" style="--d:1;margin-top:28px">Thank you. Questions?</h2>
+    <p class="lede rv" style="--d:2;margin-left:auto;margin-right:auto">Medicare Analytics, a UX case study.</p>
+    <div class="actions rv" style="--d:3">
+      <a class="btn" href="#s-cover">Back to the start</a>
+      <a class="btn" href="#s-dashboard">Jump to the screens</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">Product screens shown with sample data. Medicare Analytics case study.</footer>
+
+<nav class="deck-nav" aria-label="Slide navigation">
+  <button type="button" id="prevBtn" aria-label="Previous slide">↑</button>
+  <button type="button" id="nextBtn" aria-label="Next slide">↓</button>
+</nav>
+
+<script src="app.js" defer></script>
+</body>
+</html>
