@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock D: Portfolio with WebGL hero</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--a:#8b5cff;--a2:#c4b0ff;--a3:#5a03ee;--noir:#080808;--noir2:#111113;--on:#efefed;--on2:#a2a2aa;--on3:#6f6f78;--hair:#232327;--paper:#f6f6f4;--ink:#111114;--ink2:#3d3d44;--ink3:#6b6b74;--line:#e2e2de;--pad:clamp(20px,5.5vw,96px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:400 17px/1.65 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;background:var(--noir);color:var(--on);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:36px;padding:28px var(--pad);font-size:15px}
+.nav .mark{font-weight:500;letter-spacing:.01em}.nav .sp{flex:1}.nav .l{color:var(--on2)}.nav .l:first-of-type{color:var(--on)}
+.nav .cta{border:1px solid #34343a;border-radius:999px;padding:9px 18px;color:var(--on)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;padding:0 0 0 var(--pad);overflow:hidden;isolation:isolate}
+.lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.lines path{fill:none;stroke:#fff;stroke-width:1}
+.glow{position:absolute;right:6%;top:8%;width:62vw;height:62vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.075),rgba(255,255,255,0));z-index:-1}
+.copy{padding:150px 0 120px;max-width:640px}
+.label{font-size:14px;color:var(--on2);letter-spacing:.01em}
+h1{font-size:clamp(40px,4.4vw,68px);line-height:1.05;letter-spacing:-.035em;font-weight:500;margin:22px 0 0}
+h1 em{font-style:normal;color:var(--on2)}
+.intro{font-size:clamp(17px,1.25vw,19px);color:var(--on2);margin:28px 0 0;max-width:52ch}
+.intro b{color:var(--on);font-weight:500}
+.links{display:flex;gap:28px;align-items:center;margin-top:40px;font-size:15px;flex-wrap:wrap}
+.links .p{background:var(--on);color:var(--noir);border-radius:999px;padding:13px 22px;font-weight:500}
+.links .u{border-bottom:1px solid #4a4a52;padding-bottom:3px;color:var(--on)}
+.meta{display:flex;gap:32px;margin-top:64px;font-size:14px;color:var(--on3);flex-wrap:wrap}
+.meta span{display:flex;align-items:center;gap:10px}
+.meta span::before{content:"";width:16px;height:1px;background:#4a4a52}
+.portrait{position:relative;align-self:end;justify-self:end;height:100vh;max-height:980px}
+.portrait img{height:100%;width:auto;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,transparent 0,#000 16%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,transparent 0,#000 16%);mask-composite:intersect}
+
+/* practice */
+.practice{padding:120px var(--pad);border-top:1px solid var(--hair);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(40px,6vw,120px)}
+.k{font-size:14px;color:var(--on3)}
+.practice h2{font-size:clamp(30px,2.8vw,42px);line-height:1.12;letter-spacing:-.03em;font-weight:500;margin:14px 0 0}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--hair)}
+.areas div{padding:28px 28px 0 0}.areas div+div{padding-left:28px;border-left:1px solid var(--hair)}
+.areas h3{font-size:19px;font-weight:500;margin:0;letter-spacing:-.01em}
+.areas p{color:var(--on2);font-size:15.5px;margin:12px 0 0}
+.areas small{display:block;margin-top:18px;color:var(--on3);font-size:13px}
+
+/* work (light) */
+.work{background:var(--paper);color:var(--ink);padding:120px var(--pad) 128px;position:relative;overflow:hidden}
+.work .head{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-bottom:22px;border-bottom:1px solid var(--ink)}
+.work h2{font-size:clamp(34px,3.6vw,54px);letter-spacing:-.035em;line-height:1;margin:0;font-weight:500}
+.work .head p{margin:0;color:var(--ink3);font-size:15px;max-width:40ch;text-align:right}
+.case{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(32px,4vw,72px);align-items:center;padding:56px 0;border-bottom:1px solid var(--line)}
+.shot{background:#111113;border-radius:14px;padding:36px 0 0 36px;height:520px;overflow:hidden;position:relative;isolation:isolate}
+.shot .ln{position:absolute;inset:0;z-index:-1;opacity:.9}
+.shot img{width:120%;border-radius:8px 0 0 0;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.cmeta .n{font-size:14px;color:var(--ink3)}
+.cmeta h3{font-size:clamp(28px,2.6vw,40px);letter-spacing:-.03em;line-height:1.08;font-weight:500;margin:14px 0 0}
+.cmeta p{color:var(--ink2);margin:16px 0 0}
+.cmeta dl{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
+.cmeta dt{color:var(--ink3);font-size:13px}.cmeta dd{margin:2px 0 0;font-weight:500}
+.cmeta .go{display:inline-block;margin-top:32px;font-weight:500;border-bottom:1.5px solid var(--ink);padding-bottom:4px}
+.soon{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.slot{position:relative;border-radius:14px;background:#111113;color:#efefed;padding:32px;height:240px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.slot svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.slot .n{font-size:13px;color:#8d8d96}.slot h4{margin:6px 0 0;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.slot p{margin:4px 0 0;color:#8d8d96;font-size:14px}
+
+/* approach */
+.approach{padding:120px var(--pad);position:relative;overflow:hidden;isolation:isolate}
+.approach .top{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(40px,6vw,120px)}
+.approach h2{font-size:clamp(30px,2.8vw,42px);line-height:1.12;letter-spacing:-.03em;font-weight:500;margin:14px 0 0}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.steps li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--hair)}
+.steps b{font-weight:500}.steps span{color:var(--on2);font-size:15.5px}
+
+/* contact */
+.contact{padding:140px var(--pad) 72px;border-top:1px solid var(--hair);position:relative;overflow:hidden;isolation:isolate}
+.contact h2{font-size:clamp(40px,4.6vw,72px);letter-spacing:-.04em;line-height:1.02;font-weight:500;margin:14px 0 0;max-width:16ch}
+.contact .row{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap}
+.btn{border:1px solid #3a3a40;border-radius:999px;padding:13px 22px;font-size:15px}
+.btn.p{background:var(--on);color:var(--noir);border-color:var(--on);font-weight:500}
+.foot{display:flex;justify-content:space-between;margin-top:120px;padding-top:24px;border-top:1px solid var(--hair);font-size:13px;color:var(--on3)}
+.cursor{position:absolute;left:44%;top:46%;background:#fff;color:#111;font-size:14px;font-weight:500;padding:11px 18px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+
+@media(max-width:820px){
+ .nav{padding:20px}.nav .l{display:none}
+ .hero{grid-template-columns:1fr;padding:0}
+ .portrait{order:-1;height:64vh;width:100%;justify-self:stretch;overflow:hidden}
+ .portrait img{width:100%;object-fit:cover;object-position:center 22%;-webkit-mask-image:linear-gradient(180deg,#000 68%,transparent);mask-image:linear-gradient(180deg,#000 68%,transparent)}
+ .copy{padding:0 20px 72px;margin-top:-56px;position:relative}
+ .practice,.approach .top{grid-template-columns:1fr;padding-left:20px;padding-right:20px}
+ .areas{grid-template-columns:1fr}.areas div,.areas div+div{padding:22px 0 0;border-left:0}
+ .work{padding:88px 20px}.work .head{flex-direction:column;align-items:start}.work .head p{text-align:left}
+ .case{grid-template-columns:1fr}.shot{height:300px;padding:20px 0 0 20px}.cursor{display:none}
+ .soon{grid-template-columns:1fr}.steps li{grid-template-columns:1fr;gap:4px}
+ .contact,.approach{padding:88px 20px 48px}.foot{flex-direction:column;gap:8px}
+}
+.note{display:none}
+
+body.t-violet{--a:#8b5cff;--a2:#cbb8ff;--a3:#5a03ee}
+body.t-copper{--a:#e07a4a;--a2:#f4c2a4;--a3:#b44a1c}
+body.t-teal{--a:#2cc5b0;--a2:#a6efe3;--a3:#0d8b79}
+/* headline weight as in the first mock */
+h1,.practice h2,.work h2,.cmeta h3,.approach h2,.contact h2{font-weight:600;letter-spacing:-.04em}
+h1 em{color:var(--on2)}
+.label,.k{color:var(--a2)}
+.links .u{border-color:var(--a)}
+.meta span::before{background:var(--a)}
+.cmeta .go{border-color:var(--a3)}
+.cmeta .n{color:var(--a3)}
+.btn.p,.links .p{background:var(--on)}
+.glow{background:radial-gradient(closest-side,color-mix(in srgb,var(--a) 22%,transparent),transparent)}
+.swoosh{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.slot{background:#0f0f12}
+.steps b{color:var(--a2)}
+
+.areas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.areas div,.areas div+div{padding:28px 32px 30px 0;border-left:0;border-bottom:1px solid var(--hair)}
+.areas div:nth-child(even){padding-left:32px;border-left:1px solid var(--hair)}
+@media(max-width:820px){.areas{grid-template-columns:1fr}.areas div:nth-child(even){padding-left:0;border-left:0}}
+
+.portrait{pointer-events:none}
+.hero .copy{position:relative;z-index:2}
+</style>
+</head>
+<body class="t-violet">
+<header class="nav"><a class="mark" href="#">Shekath Ali</a><span class="sp"></span><a class="l" href="#work">Work</a><a class="l" href="#about">About</a><a class="l" href="#approach">Approach</a><a class="cta" href="#contact">Contact</a></header>
+
+<section class="hero">
+  <svg class="swoosh" data-mode="hero" id="heroSvg" aria-hidden="true"></svg>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="copy">
+    <span class="label">Senior UX and Product Designer</span>
+    <h1>I turn complex systems into <em>decisions people can trust.</em></h1>
+    <p class="intro">For five years I have worked where design decisions carry real consequences: <b>healthcare analytics, clinical review workflows, banking products, enterprise platforms and AI interfaces.</b> I start with the system, not the screen. I map the people involved, audit how work really happens, and find where friction does the most damage. Then I design the smallest change that brings the most clarity.</p>
+    <div class="links"><a class="p" href="#work">See selected work</a><a class="u" href="#contact">shekath.sk@gmail.com</a></div>
+    <div class="meta"><span>Hyderabad, India</span><span>Remote friendly</span><span>Healthcare · Banking · Enterprise · AI</span></div>
+  </div>
+  <div class="portrait"><img src="img/profile.jpg" alt="Portrait of Shaik Shekath Ali"></div>
+</section>
+
+<section class="practice" id="about">
+  <div><span class="k">What I work on</span><h2>Products people rely on to make decisions.</h2></div>
+  <div class="areas">
+    <div><h3>Healthcare and AI</h3><p>Interfaces where people stay accountable: AI suggests, people decide, and the evidence is always in view.</p><small>Clinical review · Star Ratings · Compliance</small></div>
+    <div><h3>Banking</h3><p>In-house core banking products: clear, reversible account views, guided updates and the microservices behind them.</p><small>Agent apps · Policy flows · Microservices</small></div>
+    <div><h3>Enterprise platforms</h3><p>Dense, data-heavy tools made legible: dashboards, queues and multi-step flows for teams who use them all day.</p><small>Analytics · Workflows · IA</small></div>
+    <div><h3>Design systems</h3><p>Tokens, components and governance that keep large products consistent as they grow.</p><small>Tokens · Components · WCAG 2.1</small></div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="head"><h2>Selected work</h2><p>Each project opens a full case study: the problem, the process and the screens.</p></div>
+  <a class="case" href="#">
+    <div class="shot"><svg class="swoosh" data-mode="card" aria-hidden="true"></svg><img src="img/01-overall-star-rating.webp" alt="Medicare Analytics overall star rating screen"><span class="cursor">Open case study</span></div>
+    <div class="cmeta">
+      <span class="n">01 · Healthcare analytics</span>
+      <h3>Medicare Analytics: turning Star Ratings into decisions</h3>
+      <p>A module for health plan Quality Managers to see where their CMS Star Rating is slipping, understand why, and decide what to fix first.</p>
+      <dl><div><dt>Role</dt><dd>Sr UX Designer</dd></div><div><dt>Timeline</dt><dd>7 months</dd></div><div><dt>Platform</dt><dd>HIP One, B2B web</dd></div><div><dt>Scope</dt><dd>Research to high fidelity</dd></div></dl>
+      <span class="go">Read the case study</span>
+    </div>
+  </a>
+  <div class="soon">
+    <div class="slot"><svg class="swoosh" data-mode="slot" aria-hidden="true"></svg><span class="n">02 · Case study</span><h4>Coming soon</h4><p>Being written up now</p></div>
+    <div class="slot"><svg class="swoosh" data-mode="slot2" aria-hidden="true"></svg><span class="n">03 · Case study</span><h4>Coming soon</h4><p>Being written up now</p></div>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <svg class="swoosh" data-mode="faint" aria-hidden="true"></svg>
+  <div class="top">
+    <div><span class="k">How I work</span><h2>Understand the system before touching the interface.</h2></div>
+    <ol class="steps">
+      <li><b>Discover</b><span>Stakeholder interviews, shadowing real work, auditing the tools people already use.</span></li>
+      <li><b>Define</b><span>Synthesis, personas, journey maps and the measures that will show success.</span></li>
+      <li><b>Design</b><span>Information architecture, wireframes, high fidelity and the system behind it.</span></li>
+      <li><b>Validate</b><span>Usability testing, walkthroughs with domain experts, design QA.</span></li>
+      <li><b>Deliver</b><span>Developer handoff, implementation reviews and watching what happens after launch.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <svg class="swoosh" data-mode="soft" aria-hidden="true"></svg>
+  <div class="glow" aria-hidden="true" style="right:-10%;top:-20%"></div>
+  <span class="k">Contact</span>
+  <h2>Have a complex product that needs clarity?</h2>
+  <div class="row"><a class="btn p" href="#">shekath.sk@gmail.com</a><a class="btn" href="#">LinkedIn</a></div>
+  <div class="foot"><span>Shaik Shekath Ali · UX and Product Designer</span><span>Hyderabad, India</span></div>
+</section>
+
+<script>
+// Swooshes: bundles of fine curves that sweep across and twist like a ribbon, fading at both ends.
+function swoosh(svg, k){
+  var r=svg.getBoundingClientRect(), W=Math.max(r.width,300), H=Math.max(r.height,200), m=svg.dataset.mode;
+  var cfg={hero:[{y0:1.2,y1:-.02,c1:[.62,1.12],c2:[.76,.30],n:64,tw:200,op:.42,w:1},{y0:.98,y1:.62,c1:[.75,1.05],c2:[.9,.75],n:30,tw:90,op:.22,w:1}],
+           card:[{y0:1.1,y1:.1,c1:[.45,1.0],c2:[.7,.2],n:40,tw:140,op:.5,w:1}],
+           slot:[{y0:1.1,y1:.05,c1:[.45,1.0],c2:[.7,.1],n:40,tw:120,op:.6,w:1}],
+           slot2:[{y0:-.1,y1:.95,c1:[.45,0],c2:[.7,.9],n:40,tw:120,op:.6,w:1}],
+           faint:[{y0:1.15,y1:.75,c1:[.45,1.15],c2:[.8,.85],n:34,tw:120,op:.18,w:1}],
+           soft:[{y0:1.1,y1:.2,c1:[.5,1.05],c2:[.75,.2],n:40,tw:150,op:.3,w:1}]}[m];
+  var id='g'+k, defs='<defs><linearGradient id="'+id+'" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="var(--a)" stop-opacity="0"/><stop offset=".35" stop-color="var(--a)" stop-opacity="1"/><stop offset=".7" stop-color="var(--a2)" stop-opacity=".9"/><stop offset="1" stop-color="var(--a2)" stop-opacity="0"/></linearGradient>'
+    +'<filter id="b'+k+'" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter></defs>', out='';
+  cfg.forEach(function(c,ci){
+    var mid=function(t){return t;}, body='';
+    for(var i=0;i<c.n;i++){
+      var t=i/(c.n-1), s=Math.sin(t*Math.PI); // twist: spread widest in the middle of the bundle
+      var o1=(t-.5)*c.tw, o2=-(t-.5)*c.tw*.8;
+      var d='M '+(-.05*W)+' '+(c.y0*H+o1*.3)+' C '+(c.c1[0]*W)+' '+(c.c1[1]*H+o1)+', '+(c.c2[0]*W)+' '+(c.c2[1]*H+o2)+', '+(1.05*W)+' '+(c.y1*H-o1*.2);
+      body+='<path d="'+d+'" stroke-opacity="'+(c.op*(.35+.65*s)).toFixed(3)+'"/>';
+    }
+    out+='<g fill="none" stroke="url(#'+id+')" stroke-width="'+c.w+'">'+body+'</g>';
+    if(ci===0){ // soft glowing core under the bundle
+      var d0='M '+(-.05*W)+' '+(c.y0*H)+' C '+(c.c1[0]*W)+' '+(c.c1[1]*H)+', '+(c.c2[0]*W)+' '+(c.c2[1]*H)+', '+(1.05*W)+' '+(c.y1*H);
+      out='<path d="'+d0+'" fill="none" stroke="url(#'+id+')" stroke-width="'+(c.tw*.7)+'" stroke-opacity="'+(c.op*.22)+'" filter="url(#b'+k+')"/>'+out;
+    }
+  });
+  svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('preserveAspectRatio','none'); svg.innerHTML=defs+out;
+}
+var p=new URLSearchParams(location.search).get('t'); if(p) document.body.className='t-'+p;
+document.querySelectorAll('svg.swoosh').forEach(swoosh);
+</script>
+
+<script type="text/plain" data-removed="webgl">
+{
+const gl = null;
+if (gl) {
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision highp float;
+uniform vec2 res;uniform float t;uniform vec2 m;uniform float mi;uniform vec3 c1;uniform vec3 c2;uniform float isMobile;
+void main(){
+  vec2 uv=gl_FragCoord.xy/res; float x=uv.x; float asp=res.x/res.y;
+  // the sweep: low under the copy on the left, rising behind the portrait on the right
+  float base=mix(-0.16,1.04,pow(smoothstep(0.22,1.08,x),1.35));
+  if(isMobile>.5) base=mix(0.6,1.04,smoothstep(-0.1,1.1,x));
+  float acc=0.; float glow=0.;
+  for(int i=0;i<56;i++){
+    float k=float(i)/55.; float s=sin(k*3.14159);
+    float spread=(k-.5)*0.26*sin(x*3.4+t*.22+k*1.3);
+    float wave=0.022*sin(x*7.+t*.55+k*5.)+0.012*sin(x*13.-t*.4+k*9.);
+    float y=base+spread+wave;
+    vec2 d=vec2((x-m.x)*asp,y-m.y);
+    float g=exp(-dot(d,d)*22.)*mi;
+    y+=g*0.11*sign(y-m.y+1e-4);
+    float px=abs(uv.y-y)*res.y;
+    float w=.55+s*.65;
+    acc+=(.18+.82*s)*(1.-smoothstep(w,w+1.2,px));
+    glow+=s*exp(-px*.045);
+  }
+  float fade=smoothstep(0.02,0.3,x)*(1.-smoothstep(0.86,1.02,x));
+  vec3 col=mix(c1,c2,smoothstep(.3,.95,x));
+  float a=clamp(acc*.42+glow*.006,0.,1.)*fade;
+  gl_FragColor=vec4(col*a,a);
+}`;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+    gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = n => gl.getUniformLocation(pr, n);
+    const uRes = U('res'), uT = U('t'), uM = U('m'), uMi = U('mi'), uC1 = U('c1'), uC2 = U('c2'), uMob = U('isMobile');
+    const hex = h => { h = h.trim().replace('#', ''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) / 255); };
+    const cs = getComputedStyle(document.body);
+    gl.uniform3fv(uC1, hex(cs.getPropertyValue('--a') || '#8b5cff')); gl.uniform3fv(uC2, hex(cs.getPropertyValue('--a2') || '#cbb8ff'));
+    let W = 0, H = 0;
+    const face = () => { const im = document.querySelector('.portrait img'), r = hero.getBoundingClientRect(); if (!im) return; const b = im.getBoundingClientRect(); if (!b.width) return;
+      cv.style.setProperty('--fx', (b.left - r.left + b.width * .5) + 'px'); cv.style.setProperty('--fy', (b.top - r.top + b.height * .36) + 'px');
+      cv.style.setProperty('--frx', (b.width * .34) + 'px'); cv.style.setProperty('--fry', (b.height * .34) + 'px'); };
+    const size = () => { face(); const r = hero.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 1.5); W = Math.round(r.width * dpr); H = Math.round(r.height * dpr); cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); gl.uniform2f(uRes, W, H); gl.uniform1f(uMob, r.width < 820 ? 1 : 0); };
+    const heroRO = new ResizeObserver(size); heroRO.observe(hero); size(); const pimg = document.querySelector('.portrait img'); if (pimg && !pimg.complete) pimg.addEventListener('load', face, { once: true });
+    let mx = .5, my = .3, tx = .5, ty = .3, mi = 0, ti = 0, time = 12, last = 0, running = !reduce, visible = true;
+    hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = 1 - (e.clientY - r.top) / r.height; ti = 1; });
+    hero.addEventListener('pointerleave', () => { ti = 0; });
+    const heroIO = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); heroIO.observe(hero);
+    const q = new URLSearchParams(location.search); if (q.has('mx')) { tx = mx = +q.get('mx'); ty = my = +q.get('my'); ti = mi = 1; }
+    const draw = () => { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(uT, time); gl.uniform2f(uM, mx, my); gl.uniform1f(uMi, mi); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+    const loop = now => {
+      const dt = last ? Math.min(now - last, 50) / 1000 : 0; last = now;
+      if (running && visible) { time += dt; }
+      mx += (tx - mx) * .08; my += (ty - my) * .08; mi += (ti - mi) * .05;
+      if (visible) draw();
+      requestAnimationFrame(loop);
+    };
+    draw(); hero.classList.add('webgl'); requestAnimationFrame(() => cv.classList.add('on'));
+    requestAnimationFrame(loop);
+    if (reduce) { btn.hidden = true; }
+    btn.addEventListener('click', () => { running = !running; btn.setAttribute('aria-pressed', String(!running)); btn.textContent = running ? 'Pause animation' : 'Play animation'; });
+  } else { btn.hidden = true; }
+} else { btn.hidden = true; }
+}
+</script>
+</body>
+</html>
