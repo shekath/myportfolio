@@ -420,3 +420,7 @@ a.node:hover, a.node:focus-visible { border-color: var(--accent); box-shadow: 0 
 .node { padding: 11px 14px; }
 .ia-foot { grid-template-columns: minmax(0, .9fr) minmax(0, 1.7fr) minmax(0, 1fr); margin-top: 28px; }
 .roadmap span { font-size: 12.5px; padding: 3px 9px; }
+/* link back to the portfolio home */
+.back { font-size: 14px; color: var(--ink-3); text-decoration: none; padding-right: 14px; margin-right: 2px; border-right: 1px solid var(--line); white-space: nowrap; }
+.back:hover { color: var(--ink); }
+@media (max-width: 640px) { .back { border-right: 0; padding-right: 0; } .brand { display: none; } }

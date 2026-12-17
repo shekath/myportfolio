@@ -3,21 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio: case studies</title>
-<style>
-  body { margin: 0; font: 17px/1.5 "Segoe UI", system-ui, sans-serif; background: #f5f1e8; color: #14202e; }
-  main { max-width: 720px; margin: 0 auto; padding: 72px 24px; }
-  h1 { font: 600 40px/1.1 Georgia, serif; margin: 0 0 32px; }
-  a { display: block; padding: 20px 0; border-top: 1px solid #d6cfbd; color: inherit; text-decoration: none; min-height: 44px; }
-  a:hover strong, a:focus-visible strong { text-decoration: underline; }
-  a:focus-visible { outline: 3px solid #c98a1b; outline-offset: 3px; }
-  span { color: #5a6472; display: block; }
-</style>
+<title>Shaik Shekath Ali · Senior UX and Product Designer</title>
+<meta name="claude:search" content="Personal portfolio of a Senior UX and Product Designer: a dark, editorial home page with a black-and-white portrait framed by violet-to-blue swoosh ribbons, a short introduction, focus areas, a featured healthcare analytics case study that opens a full case study deck, a process list and contact links.">
+<meta name="description" content="Shaik Shekath Ali, Senior UX and Product Designer. Five years designing healthcare analytics, clinical review workflows, enterprise platforms and AI interfaces.">
+<meta property="og:title" content="Shaik Shekath Ali · Senior UX and Product Designer">
+<meta property="og:description" content="I design clarity into complex, high-stakes products.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/portrait.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-<main>
-  <h1>Case studies</h1>
-  <a href="case-studies/medicare-analytics/"><strong>Medicare Analytics</strong><span>Helping health plan Quality Managers find and fix what drags down their Medicare Star Rating.</span></a>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="mark" href="#top">Shekath Ali</a>
+  <nav class="links" id="navLinks" aria-label="Primary">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#approach">Approach</a>
+    <a class="cta" href="#contact">Contact</a>
+  </nav>
+  <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="copy">
+      <p class="label rv">Senior UX and Product Designer</p>
+      <h1 class="rv" style="--d:1">I design clarity into complex, <span>high-stakes products.</span></h1>
+      <p class="intro rv" style="--d:2">For five years I have worked where design decisions carry real consequences: <strong>healthcare analytics, clinical review workflows, enterprise platforms and AI interfaces.</strong> I start with the system, not the screen. I map the people involved, audit how work really happens, and find where friction does the most damage. Then I design the smallest change that brings the most clarity.</p>
+      <div class="actions rv" style="--d:3">
+        <a class="btn solid" href="#work">See selected work</a>
+        <a class="u" href="mailto:shekath.sk@gmail.com">shekath.sk@gmail.com</a>
+      </div>
+      <ul class="facts rv" style="--d:4">
+        <li>Hyderabad, India</li>
+        <li>Remote friendly</li>
+        <li>Healthcare · Enterprise · AI</li>
+      </ul>
+    </div>
+    <div class="stage" id="stage">
+      <div class="halo" aria-hidden="true"></div>
+      <svg class="swoosh" data-set="hero" aria-hidden="true"></svg>
+      <img class="portrait" src="assets/img/portrait.webp" width="796" height="1024" alt="Portrait of Shaik Shekath Ali" fetchpriority="high">
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="practice" id="about">
+    <svg class="swoosh" data-set="practice" aria-hidden="true"></svg>
+    <div class="intro-col">
+      <p class="label rv">What I work on</p>
+      <h2 class="rv" style="--d:1">Products people rely on to make decisions.</h2>
+    </div>
+    <div class="areas">
+      <article class="rv" style="--d:1"><h3>Healthcare and AI</h3><p>Interfaces where people stay accountable: AI suggests, people decide, and the evidence is always in view.</p><small>Clinical review · Star Ratings · Compliance</small></article>
+      <article class="rv" style="--d:2"><h3>Enterprise platforms</h3><p>Dense, data-heavy tools made legible: dashboards, queues and multi-step flows for teams who use them all day.</p><small>Analytics · Workflows · Information architecture</small></article>
+      <article class="rv" style="--d:3"><h3>Design systems</h3><p>Tokens, components and governance that keep large products consistent as they grow.</p><small>Tokens · Components · WCAG 2.1</small></article>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="head">
+      <h2 class="rv">Selected work</h2>
+      <p class="rv" style="--d:1">Each project opens a full case study: the problem, the process and the screens.</p>
+    </div>
+
+    <a class="case rv" href="case-studies/medicare-analytics/index.html" id="case1">
+      <div class="shot">
+        <svg class="swoosh" data-set="card" aria-hidden="true"></svg>
+        <div class="frames">
+          <img class="on" src="case-studies/medicare-analytics/assets/screens/01-overall-star-rating.webp" width="1440" height="1146" alt="Medicare Analytics, Overall Star Rating screen" loading="lazy">
+          <img src="case-studies/medicare-analytics/assets/screens/04-contract-details.webp" width="1440" height="1608" alt="" loading="lazy">
+          <img src="case-studies/medicare-analytics/assets/screens/05-measure-details-cutpoints.webp" width="1440" height="1283" alt="" loading="lazy">
+        </div>
+        <span class="follow" aria-hidden="true">Open case study</span>
+      </div>
+      <div class="meta">
+        <span class="n">01 · Healthcare analytics</span>
+        <h3>Medicare Analytics: turning Star Ratings into decisions</h3>
+        <p>A module for health plan Quality Managers to see where their CMS Star Rating is slipping, understand why, and decide what to fix first.</p>
+        <dl>
+          <div><dt>Role</dt><dd>Sr UX Designer</dd></div>
+          <div><dt>Timeline</dt><dd>7 months</dd></div>
+          <div><dt>Platform</dt><dd>HIP One, B2B web</dd></div>
+          <div><dt>Scope</dt><dd>Research to high fidelity</dd></div>
+        </dl>
+        <span class="go">Read the case study</span>
+      </div>
+    </a>
+
+    <div class="soon">
+      <div class="slot rv" style="--d:1"><svg class="swoosh" data-set="slotA" aria-hidden="true"></svg><span class="n">02 · Case study</span><h3>Coming soon</h3><p>Being written up now</p></div>
+      <div class="slot rv" style="--d:2"><svg class="swoosh" data-set="slotB" aria-hidden="true"></svg><span class="n">03 · Case study</span><h3>Coming soon</h3><p>Being written up now</p></div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="approach" id="approach">
+    <svg class="swoosh" data-set="approach" aria-hidden="true"></svg>
+    <div class="intro-col">
+      <p class="label rv">How I work</p>
+      <h2 class="rv" style="--d:1">Understand the system before touching the interface.</h2>
+    </div>
+    <ol class="steps">
+      <li class="rv" style="--d:1"><b>Discover</b><span>Stakeholder interviews, shadowing real work, auditing the tools people already use.</span></li>
+      <li class="rv" style="--d:2"><b>Define</b><span>Synthesis, personas, journey maps and the measures that will show success.</span></li>
+      <li class="rv" style="--d:3"><b>Design</b><span>Information architecture, wireframes, high fidelity and the system behind it.</span></li>
+      <li class="rv" style="--d:4"><b>Validate</b><span>Usability testing, walkthroughs with domain experts, design QA.</span></li>
+      <li class="rv" style="--d:5"><b>Deliver</b><span>Developer handoff, implementation reviews and watching what happens after launch.</span></li>
+    </ol>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <svg class="swoosh" data-set="contact" aria-hidden="true"></svg>
+    <p class="label rv">Contact</p>
+    <h2 class="rv" style="--d:1">Have a complex product that needs clarity?</h2>
+    <p class="body rv" style="--d:2">Tell me about the product, the people who use it and what is at stake.</p>
+    <div class="actions rv" style="--d:3">
+      <button class="btn solid" type="button" id="copyEmail" data-email="shekath.sk@gmail.com">Copy email</button>
+      <a class="btn" href="mailto:shekath.sk@gmail.com">shekath.sk@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/shaik-shekath-ali-b8a45352/" rel="noopener">LinkedIn</a>
+      <span class="toast" id="toast" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
 </main>
+
+<footer class="foot">
+  <span>Shaik Shekath Ali · Senior UX and Product Designer</span>
+  <span>Case study screens use sample data</span>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>
