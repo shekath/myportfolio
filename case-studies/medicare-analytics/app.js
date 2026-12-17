@@ -121,7 +121,7 @@
       art: 'Artifacts: HMW board, sitemap, wireframes' },
     { lbl: 'Design', sub: 'UI and data viz', title: 'A chart system with a job each',
       body: 'Each chart type got one job: stars for ratings, a cut-off bar for distance to the next star, maps for geography, lines for history.',
-      items: ['High-fidelity screens inside the HIP One shell', 'Reusable contracts table, sunburst and filters', 'Chart rules: stars, cut-off bars, national average lines', 'Chatbot entry point on every screen'],
+      items: ['High-fidelity screens inside the HIP One shell', 'Reusable contracts table, sunburst and filters', 'Chart rules: stars, cut-off bars, national average lines', 'Chatbot entry point on the main analytics screens'],
       art: 'Artifacts: Figma screens, component library, style guide' },
     { lbl: 'Validate', sub: 'Test and iterate', title: 'Test against the success criteria',
       body: 'The PRD release criteria (CMS validation, data accuracy, UAT, performance, security) became the checklist for every review.',
@@ -160,7 +160,7 @@
     { t: 'Data analysis', q: 'Where is it happening?', doing: 'Narrows down by state, month and enrollment to find patterns.', feel: 'Overloaded. Fifty states, dozens of contracts, years of data.', resp: 'State-wise Contracts and Enrollment, with filters and history.', go: 's-statewise' },
     { t: 'Root cause', q: 'Why did it drop?', doing: 'Opens one contract, then one measure, to find what pulls the rating down.', feel: 'Lowest point. Measures, cut points and CAI are hard to read in raw CMS files.', resp: 'Contract Details and Measure Details, against national averages and cut-offs.', go: 's-contract', low: true },
     { t: 'Strategic planning', q: 'What do we fix first?', doing: 'Sets goals per measure and checks what CMS will rate next.', feel: 'Regaining control once the gap to the next star is visible.', resp: 'Cut point trends and Display Measures (HEDIS and HPMS).', go: 's-display' },
-    { t: 'Implementation', q: 'How do I rally the team?', doing: 'Works with stakeholders on targeted interventions.', feel: 'Confident, if the numbers can be explained to anyone, on demand.', resp: 'The chatbot, one tap away on every screen.', go: 's-assistant' }
+    { t: 'Implementation', q: 'How do I rally the team?', doing: 'Works with stakeholders on targeted interventions.', feel: 'Confident, if the numbers can be explained to anyone, on demand.', resp: 'The chatbot, one tap away on the main analytics screens.', go: 's-assistant' }
   ];
   var stagesEl = $('#stages'), detail = $('#journeyDetail');
   stages.forEach(function (s, i) {
