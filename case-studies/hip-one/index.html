@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIP One: UX Case Study</title>
+<meta name="claude:search" content="A UX case study presentation for HIP One, an AI-assisted medical review platform. Viewers scroll or present slide by slide through competitive research, problem, research methods, personas, principles, information architecture and annotated product screens such as the reviewer dashboard, document intake, decision support with explainable answers and the copilot. Clean editorial layout on white and graphite with a violet accent; a portfolio case study deck.">
+<meta name="description" content="UX case study: designing HIP One, an AI-assisted medical review platform where AI suggests and reviewers decide, with evidence and audit built in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="hip.css">
+</head>
+<body>
+<a class="skip" href="#s-cover">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="#s-cover">HIP One</a>
+  <span class="chapter" id="chapter" aria-live="polite">Overview</span>
+  <span class="spacer"></span>
+  <span class="count" id="count" aria-label="Slide position">01</span>
+  <button class="btn btn-present" id="presentBtn" type="button" aria-pressed="false">Present</button>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+</header>
+
+<main id="main">
+
+<!-- COVER -->
+<section class="slide cover" id="s-cover" data-chapter="Overview">
+  <div class="wrap cover-grid">
+    <div class="cover-copy">
+      <p class="label rv">UX case study · Healthcare AI · Enterprise SaaS</p>
+      <h1 class="rv" style="--d:1">HIP One</h1>
+      <p class="lede rv" style="--d:2">Designing an AI-assisted medical review platform where AI suggests, reviewers decide, and every decision carries its evidence.</p>
+      <dl class="meta rv" style="--d:3">
+        <div><dt>Company</dt><dd>Genzeon</dd></div>
+        <div><dt>Role</dt><dd>UX Designer</dd></div>
+        <div><dt>Platform</dt><dd>Web application</dd></div>
+        <div><dt>Domain</dt><dd>Healthcare AI</dd></div>
+      </dl>
+    </div>
+    <figure class="cover-shot rv" style="--d:2">
+      <img src="assets/screens/05-decision-support.webp" width="1440" height="1312" alt="HIP One decision support screen" fetchpriority="high">
+    </figure>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="slide" id="s-summary-exec" data-chapter="Executive summary">
+  <div class="wrap">
+    <p class="label rv">Executive summary</p>
+    <h2 class="rv" style="--d:1">Unifying healthcare review in one intelligent platform.</h2>
+    <p class="body rv" style="--d:2">HIP One is an AI-powered healthcare intelligence platform that replaces fragmented tools across clinical review, prior authorization and document digitization. It helps organisations cut manual review effort, improve turnaround and accuracy, and make AI-assisted decisions that stay compliant.</p>
+    <div class="bigstats">
+      <div class="rv" style="--d:3"><b>30–50%</b><span>Productivity improvement across clinical review workflows</span></div>
+      <div class="rv" style="--d:4"><b>5+</b><span>Fragmented systems unified into one platform</span></div>
+      <div class="rv" style="--d:5"><b>100%</b><span>Compliance-ready, with audit trail and transparency</span></div>
+    </div>
+    <div class="caps rv" style="--d:6">
+      <div><h3>Clinical review automation</h3><p>AI-assisted medical record review, with transparency.</p></div>
+      <div><h3>Document digitization</h3><p>Intelligent extraction from PDFs, faxes and scanned records.</p></div>
+      <div><h3>Compliance and audit</h3><p>Role-based access and decision traceability.</p></div>
+    </div>
+    <p class="source rv" style="--d:7">Figures as reported in the HIP One case study.</p>
+  </div>
+</section>
+
+<!-- COMPETITIVE -->
+<section class="slide soft" id="s-competition" data-chapter="Competitive research">
+  <div class="wrap">
+    <p class="label rv">Market analysis</p>
+    <h2 class="rv" style="--d:1">Competitors solved extraction. Nobody solved the decision.</h2>
+    <p class="statement small rv" style="--d:2">Healthcare organisations don't fail because of OCR accuracy. They fail because <u>extracted data doesn't turn into confident, compliant decisions.</u></p>
+    <div class="tabset rv" style="--d:3"><div class="seg" role="tablist" aria-label="Competitors"><button type="button" role="tab" aria-selected="true" data-t="0">Hyperscience</button><button type="button" role="tab" aria-selected="false" data-t="1">Rossum</button><button type="button" role="tab" aria-selected="false" data-t="2">Nanonets</button></div><div class="tp" data-p="0" >
+        <div class="tp-head"><div><h4>Core strength</h4><p>High-accuracy document extraction</p></div><div><h4>Core gap</h4><p>Weak decision workflows</p></div></div>
+        <div class="tp-cols"><div><h4>What users like</h4><ul><li>High OCR accuracy</li><li>Good handwriting recognition</li></ul></div>
+        <div><h4>What users said</h4><ul class="quotes"><li>"It gives me data, but not decisions"</li><li>"We still need multiple systems"</li><li>"Compliance workflows are manual"</li></ul></div>
+        <div><h4>UX gaps</h4><ul class="gaps"><li>No native clinical decision support</li><li>No reviewer-centric UX</li><li>Limited explainability for audits</li></ul></div></div></div><div class="tp" data-p="1" hidden>
+        <div class="tp-head"><div><h4>Core strength</h4><p>Automated invoice and form processing</p></div><div><h4>Core gap</h4><p>Not healthcare-native</p></div></div>
+        <div class="tp-cols"><div><h4>What users like</h4><ul><li>Automated field extraction</li><li>Minimal setup</li></ul></div>
+        <div><h4>What users said</h4><ul class="quotes"><li>"Feels built for finance, not healthcare"</li><li>"Healthcare documents are messier"</li><li>"No clinical context"</li></ul></div>
+        <div><h4>UX gaps</h4><ul class="gaps"><li>Weak healthcare domain modeling</li><li>No regulatory-first UX</li><li>Poor fit for unstructured clinical data</li></ul></div></div></div><div class="tp" data-p="2" hidden>
+        <div class="tp-head"><div><h4>Core strength</h4><p>Flexible ML-based OCR</p></div><div><h4>Core gap</h4><p>Limited compliance UX</p></div></div>
+        <div class="tp-cols"><div><h4>What users like</h4><ul><li>Custom ML models</li><li>Flexible APIs</li></ul></div>
+        <div><h4>What users said</h4><ul class="quotes"><li>"Too technical for business users"</li><li>"Compliance is on us"</li><li>"No review accountability"</li></ul></div>
+        <div><h4>UX gaps</h4><ul class="gaps"><li>Developer-first, not reviewer-first</li><li>No audit or role-based UX</li><li>High setup cost in healthcare</li></ul></div></div></div></div>
+    <p class="source rv" style="--d:4">Synthesised from users who had worked with competing platforms. Research question: what do healthcare users need beyond document extraction?</p>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="slide" id="s-problem" data-chapter="Problem">
+  <div class="wrap">
+    <p class="label rv">The challenge</p>
+    <h2 class="rv" style="--d:1">Fragmented, manual review led to delays, errors and distrust.</h2>
+    <div class="grid6">
+      <div class="rv" style="--d:2"><h3>Manual document reviews</h3><p>Hours spent on PDFs, faxes and scanned records with no automation support.</p></div>
+      <div class="rv" style="--d:2"><h3>Disconnected systems</h3><p>Separate tools for review, analytics and compliance created silos and duplicate work.</p></div>
+      <div class="rv" style="--d:3"><h3>Limited AI transparency</h3><p>Reviewers couldn't trust AI outputs without explanations or confidence scores.</p></div>
+      <div class="rv" style="--d:3"><h3>High cognitive load</h3><p>Overwhelming workloads with no prioritisation or progress tracking.</p></div>
+      <div class="rv" style="--d:4"><h3>Compliance burden</h3><p>Heavy requirements disrupted work instead of being built into it.</p></div>
+      <div class="rv" style="--d:4"><h3>No unified visibility</h3><p>Leadership had no single source of truth for operational performance.</p></div>
+    </div>
+    <div class="impact rv" style="--d:5">
+      <span><b>Delays</b> Longer turnaround for critical clinical decisions</span>
+      <span><b>Errors</b> More mistakes from manual entry and review fatigue</span>
+      <span><b>Burnout</b> Exhaustion from repetitive, high-stakes work</span>
+    </div>
+    <p class="challenge rv" style="--d:6"><span>UX challenge</span>Design one system that supports high-stakes decisions, AI transparency and enterprise scale, without overwhelming the people using it.</p>
+  </div>
+</section>
+
+<!-- RESEARCH FRAME -->
+<section class="slide ink" id="s-research" data-chapter="Research">
+  <div class="wrap">
+    <p class="label rv">UX research and discovery</p>
+    <h2 class="rv" style="--d:1">Risk-reduction research, not idea validation.</h2>
+    <div class="split2">
+      <div class="rv" style="--d:2">
+        <h4>Three questions that guided the research</h4>
+        <ol class="qs">
+          <li>How do clinical and operational teams perform medical review and prior authorization today?</li>
+          <li>Where do manual effort, errors and delays occur?</li>
+          <li>What would make users trust AI assistance in a regulated environment?</li>
+        </ol>
+      </div>
+      <div class="rv" style="--d:3">
+        <h4>Constraints we designed around</h4>
+        <ul class="cons">
+          <li><b>Limited clinician access</b>Clinicians' time is scarce</li>
+          <li><b>High confidentiality</b>PHI and compliance restrictions</li>
+          <li><b>Embedded legacy workflows</b>Deeply ingrained routines</li>
+          <li><b>AI scepticism</b>Distrust of automation in high-stakes work</li>
+        </ul>
+        <p class="impl">Research had to be focused, efficient and grounded in real tasks, not hypothetical scenarios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODS -->
+<section class="slide ink" id="s-methods" data-chapter="Research methods">
+  <div class="wrap">
+    <p class="label rv">Research methodology</p>
+    <h2 class="rv" style="--d:1">Six methods, each answering a different risk.</h2>
+    <div class="track rv" style="--d:2">
+      <div class="track-line" aria-hidden="true"><i id="trackFill"></i></div>
+      <div class="track-steps six" role="tablist" aria-label="Research methods" id="trackSteps"></div>
+    </div>
+    <div class="track-panel" id="trackPanel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- USERS -->
+<section class="slide soft" id="s-users" data-chapter="Users">
+  <div class="wrap">
+    <p class="label rv">Users</p>
+    <h2 class="rv" style="--d:1">One platform, very different jobs.</h2>
+    <p class="body rv" style="--d:2">Medical reviewers, operations teams, quality and compliance analysts, and leadership all work in HIP One. Three personas carried the design.</p>
+    <div class="tabset rv" style="--d:3"><div class="seg" role="tablist" aria-label="Personas"><button type="button" role="tab" aria-selected="true" data-t="0">Clinical Reviewer</button><button type="button" role="tab" aria-selected="false" data-t="1">Operations Manager</button><button type="button" role="tab" aria-selected="false" data-t="2">Quality Analyst</button></div><div class="tp" data-p="0" ><div class="persona2">
+        <div class="pid"><div class="mono" aria-hidden="true">CR</div><h3>Clinical Reviewer</h3><p>Medical reviewers: nurses, clinicians, clinical analysts</p></div>
+        <dl><div><dt>Goal</dt><dd>Accurate, fast decisions</dd></div><div><dt>Pain</dt><dd>Manual reviews, cognitive fatigue</dd></div><div><dt>Motivation</dt><dd>Confidence and accountability</dd></div></dl>
+        <p class="jtbd2"><span>Job to be done</span>"When reviewing a case, I need to quickly understand patient context and risks, so I can make a defensible decision without missing critical details."</p></div></div><div class="tp" data-p="1" hidden><div class="persona2">
+        <div class="pid"><div class="mono" aria-hidden="true">OM</div><h3>Operations Manager</h3><p>Intake, routing and SLA ownership</p></div>
+        <dl><div><dt>Goal</dt><dd>Throughput and SLA compliance</dd></div><div><dt>Pain</dt><dd>Lack of visibility</dd></div><div><dt>Motivation</dt><dd>Predictability</dd></div></dl>
+        <p class="jtbd2"><span>Job to be done</span>"When managing workloads, I need visibility into task status and bottlenecks, so I can meet SLAs and avoid escalations."</p></div></div><div class="tp" data-p="2" hidden><div class="persona2">
+        <div class="pid"><div class="mono" aria-hidden="true">QA</div><h3>Quality Analyst</h3><p>Quality and compliance teams, audit readiness</p></div>
+        <dl><div><dt>Goal</dt><dd>Maintain and improve ratings</dd></div><div><dt>Pain</dt><dd>Reactive reporting</dd></div><div><dt>Motivation</dt><dd>Proactive insight</dd></div></dl>
+        <p class="jtbd2"><span>Job to be done</span>"When monitoring quality, I need early signals of risk, so we can intervene before performance drops."</p></div></div></div>
+  </div>
+</section>
+
+<!-- INSIGHT -->
+<section class="slide" id="s-insight" data-chapter="Insight">
+  <div class="wrap">
+    <p class="label rv">Key insight</p>
+    <p class="statement big rv" style="--d:1">Speed is meaningless <u>without confidence.</u></p>
+    <div class="pr">
+      <div class="rv" style="--d:2"><h3>Cognitive overload</h3><p>Too much information at once, no clear priority.</p><span>Progressive disclosure, summaries first</span></div>
+      <div class="rv" style="--d:3"><h3>Fragmented workflow</h3><p>Different tools for intake, review and analytics, with repeated entry.</p><span>One platform with a shared IA</span></div>
+      <div class="rv" style="--d:4"><h3>Low AI trust</h3><p>"Black box" answers with no visible evidence.</p><span>Explainable AI and confidence indicators</span></div>
+      <div class="rv" style="--d:5"><h3>Compliance anxiety</h3><p>Fear of missing documentation at audit time.</p><span>Built-in confirmations and audit trails</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LAWS -->
+<section class="slide soft" id="s-mapping" data-chapter="Research to principles">
+  <div class="wrap">
+    <p class="label rv">Research to UX principles</p>
+    <h2 class="rv" style="--d:1">Each insight became a rule we could check.</h2>
+    <div class="jmap-scroll rv" style="--d:2" tabindex="0" aria-label="Research to principle mapping">
+      <table class="jmap laws">
+        <thead><tr><th scope="col">Research insight</th><th scope="col">UX principle</th><th scope="col">Applied to</th></tr></thead>
+        <tbody>
+          <tr><td>Users scan more than read</td><td><b>Gestalt: similarity, proximity</b></td><td>Dashboard</td></tr>
+          <tr><td>Too many choices slow decisions</td><td><b>Hick's Law</b></td><td>Review list</td></tr>
+          <tr><td>Large datasets overwhelm users</td><td><b>Miller's Law</b></td><td>Medical review</td></tr>
+          <tr><td>Users distrust opaque AI</td><td><b>Visibility of system status</b></td><td>Summary view</td></tr>
+          <tr><td>Errors are costly</td><td><b>Error prevention</b></td><td>Intake and confirmations</td></tr>
+          <tr><td>Familiar workflows increase trust</td><td><b>Jakob's Law</b></td><td>All features</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="slide" id="s-principles" data-chapter="Design principles">
+  <div class="wrap">
+    <p class="label rv">UX strategy</p>
+    <h2 class="rv" style="--d:1">Five principles behind every screen.</h2>
+    <div class="principles five">
+      <article class="rv" style="--d:2"><h3>AI as an assistant, not an authority.</h3><p>AI suggests, humans decide. Always provide transparency and control.</p></article>
+      <article class="rv" style="--d:3"><h3>Progressive disclosure.</h3><p>Show what matters now, and hide complexity until it is needed.</p></article>
+      <article class="rv" style="--d:4"><h3>Evidence-backed decisions.</h3><p>Every AI output shows its confidence and its source.</p></article>
+      <article class="rv" style="--d:5"><h3>Status-driven workflows.</h3><p>Clear signals for progress, priority and the next action.</p></article>
+      <article class="rv" style="--d:6"><h3>Compliance-first, but invisible.</h3><p>Security and audit trails work in the background without blocking productivity.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- IA -->
+<section class="slide" id="s-ia" data-chapter="Information architecture">
+  <div class="wrap">
+    <p class="label rv">Information architecture</p>
+    <h2 class="rv" style="--d:1">One navigation for every role.</h2>
+    <p class="body rv" style="--d:2">A single system replaced five or more tools. Users only see what their role needs, and navigation follows the order of real review work.</p>
+    <div class="sitemap rv" style="--d:3" id="sitemap" data-edges="login>modules,modules>dash,dash>upload,dash>list,upload>list,list>examine,examine>decision,examine>summary,dash>ops">
+      <svg class="links" aria-hidden="true"></svg>
+      <div class="col"><h4>Entry</h4>
+        <div class="node entry" data-id="login"><strong>Login</strong><span>HIP One sign-in</span></div>
+        <a class="node entry" data-id="modules" href="#s-entry"><strong>Module picker</strong><span>Operations, Clinical, Connect</span><em class="from">From Login</em></a>
+      </div>
+      <div class="col"><h4>Overview</h4>
+        <a class="node" data-id="dash" href="#s-dashboard"><strong>Dashboard</strong><span>What is on my plate?</span><em class="from">From HIP Clinical</em></a>
+        <a class="node" data-id="ops" href="#s-nurse"><strong>Activity and batches</strong><span>How are we tracking?</span><em class="from">From the dashboard</em></a>
+      </div>
+      <div class="col"><h4>Work</h4>
+        <a class="node" data-id="upload" href="#s-upload"><strong>Document management</strong><span>Upload, classify, digitize</span><em class="from">From New Task</em></a>
+        <a class="node" data-id="list" href="#s-list"><strong>Review list</strong><span>Assigned, in progress, completed</span><em class="from">From the dashboard</em></a>
+      </div>
+      <div class="col"><h4>Review</h4>
+        <a class="node" data-id="examine" href="#s-examine"><strong>Examine and update</strong><span>Source and data side by side</span><em class="from">From a review card</em></a>
+        <a class="node" data-id="decision" href="#s-decision"><strong>Decision support</strong><span>Questions, answers, evidence</span><em class="from">Tab in the review</em></a>
+        <a class="node" data-id="summary" href="#s-summary"><strong>Summary view</strong><span>The case at a glance</span><em class="from">Tab in the review</em></a>
+      </div>
+    </div>
+    <div class="ia-foot rv" style="--d:4">
+      <div><h4>Everywhere</h4><p>HIP Copilot, breadcrumbs, notifications, role-based access.</p></div>
+      <div><h4>Navigation philosophy</h4><p class="roadmap"><span>Role-based</span><span>Task-oriented</span><span>Unified</span></p></div>
+      <div><h4>Admin</h4><p>Admin and compliance settings for client configuration.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide screen-slide" id="s-entry" data-chapter="Entry point">
+  <div class="wrap">
+    <figure class="stage-shot">
+      <div class="screen" data-notes="s-entry" tabindex="0" aria-label="One platform, three modules screen. Scroll to see all of it.">
+        <div class="shot">
+          <img src="assets/screens/00-modules.webp" width="1440" height="703" alt="HIP One module picker with HIP Operations, HIP Clinical and HIP Connect" loading="lazy" decoding="async">
+          <button class="pin" type="button" style="left:55.6%;top:51%" data-i="0" aria-label="Note 1: One launch per module">1</button><button class="pin" type="button" style="left:66.7%;top:24.9%" data-i="1" aria-label="Note 2: Platform promise up front">2</button>
+        </div>
+      </div>
+    </figure>
+    <div class="notes">
+      <p class="label rv">Entry point</p>
+      <h2 class="rv" style="--d:1">One platform, three modules</h2>
+      <p class="q rv" style="--d:2">"Which part of HIP One do I need today?"</p>
+      <p class="body rv" style="--d:3"><strong>Start with the job.</strong> HIP One brings Operations, Clinical and Connect under one sign-in. Medical review lives in HIP Clinical.</p>
+      <ol class="annots rv" style="--d:4"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>One launch per module.</strong> Each module has one plain sentence and one Launch button, so users pick by job, not by product name.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Platform promise up front.</strong> A short paragraph explains what the platform does before asking the user to choose.</span></button></li></ol>
+    </div>
+  </div>
+</section>
+<section class="slide screen-slide" id="s-dashboard" data-chapter="Reviewer dashboard">
+  <div class="wrap">
+    <figure class="stage-shot">
+      <div class="screen" data-notes="s-dashboard" tabindex="0" aria-label="Reviewer Dashboard screen. Scroll to see all of it.">
+        <div class="shot">
+          <img src="assets/screens/01-dashboard.webp" width="1440" height="947" alt="Reviewer dashboard with assigned, in-progress and completed review cards, priority counts, progress gauge and recent files" loading="lazy" decoding="async">
+          <button class="pin" type="button" style="left:70%;top:20.8%" data-i="0" aria-label="Note 1: High-contrast status cards">1</button><button class="pin" type="button" style="left:27.8%;top:52.1%" data-i="1" aria-label="Note 2: Priority first">2</button><button class="pin" type="button" style="left:56.7%;top:70.4%" data-i="2" aria-label="Note 3: Progress as motivation">3</button><button class="pin" type="button" style="left:89.1%;top:12.7%" data-i="3" aria-label="Note 4: Resume where you left off">4</button><button class="pin" type="button" style="left:70.6%;top:15%" data-i="4" aria-label="Note 5: One primary action">5</button>
+        </div>
+      </div>
+    </figure>
+    <div class="notes">
+      <p class="label rv">Landing experience</p>
+      <h2 class="rv" style="--d:1">Reviewer Dashboard</h2>
+      <p class="q rv" style="--d:2">"What is on my plate today, and what comes first?"</p>
+      <p class="body rv" style="--d:3"><strong>Instant clarity.</strong> Workload, priorities and progress are readable in one glance at the start of the day.</p>
+      <ol class="annots rv" style="--d:4"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>High-contrast status cards.</strong> Assigned, In Progress and Completed sit side by side with large counts and distinct colours.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Priority first.</strong> High-priority reviews are flagged in red with a direct &quot;View all&quot; route.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Progress as motivation.</strong> A 72% completion gauge with &quot;4 claims to go&quot; encourages finishing without a manager stepping in.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Resume where you left off.</strong> Recently viewed files make it fast to pick a task back up.</span></button></li><li><button type="button" class="annot" data-i="4"><b>5</b><span><strong>One primary action.</strong> &quot;New Task&quot; is the only filled button, so intake is always one click away.</span></button></li></ol>
+    </div>
+  </div>
+</section>
+<section class="slide screen-slide" id="s-upload" data-chapter="Document intake">
+  <div class="wrap">
+    <figure class="stage-shot">
+      <div class="screen" data-notes="s-upload" tabindex="0" aria-label="Document Upload and Task Creation screen. Scroll to see all of it.">
+        <div class="shot">
+          <img src="assets/screens/02-upload.webp" width="1440" height="947" alt="Upload New Task dialog with review type, unique ID, priority and per-file upload progress" loading="lazy" decoding="async">
+          <button class="pin" type="button" style="left:39.4%;top:24.8%" data-i="0" aria-label="Note 1: Mandatory metadata, minimal fields">1</button><button class="pin" type="button" style="left:77.1%;top:22.9%" data-i="1" aria-label="Note 2: Per-file progress">2</button><button class="pin" type="button" style="left:22%;top:46.1%" data-i="2" aria-label="Note 3: Add to an existing claim">3</button><button class="pin" type="button" style="left:69.4%;top:54.2%" data-i="3" aria-label="Note 4: Formats stated up front">4</button>
+        </div>
+      </div>
+    </figure>
+    <div class="notes">
+      <p class="label rv">Intake process</p>
+      <h2 class="rv" style="--d:1">Document Upload and Task Creation</h2>
+      <p class="q rv" style="--d:2">"How do I get these records into review without back-and-forth?"</p>
+      <p class="body rv" style="--d:3"><strong>Right the first time.</strong> Required metadata is captured at upload, so incomplete tasks never reach a reviewer.</p>
+      <ol class="annots rv" style="--d:4"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Mandatory metadata, minimal fields.</strong> Review type, unique ID and priority are the only required inputs.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Per-file progress.</strong> Each file shows size, progress and status, with a one-click remove.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Add to an existing claim.</strong> A clear path to attach files to a claim that is already in review.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Formats stated up front.</strong> Supported formats and the 10 MB limit are visible before anything fails.</span></button></li></ol>
+    </div>
+  </div>
+</section>
+<section class="slide screen-slide" id="s-list" data-chapter="Review list">
+  <div class="wrap">
+    <figure class="stage-shot">
+      <div class="screen" data-notes="s-list" tabindex="0" aria-label="Review List and Task Management screen. Scroll to see all of it.">
+        <div class="shot">
+          <img src="assets/screens/03-review-list.webp" width="1440" height="1435" alt="Review list with filters for view, priority, review type, status and amount, and task cards with status chips and actions" loading="lazy" decoding="async">
+          <button class="pin" type="button" style="left:17.4%;top:8.7%" data-i="0" aria-label="Note 1: Left-aligned filters">1</button><button class="pin" type="button" style="left:49.8%;top:30%" data-i="1" aria-label="Note 2: New work stands out">2</button><button class="pin" type="button" style="left:46.3%;top:38.3%" data-i="2" aria-label="Note 3: Status chips">3</button><button class="pin" type="button" style="left:58.7%;top:39.2%" data-i="3" aria-label="Note 4: Clear primary action">4</button><button class="pin" type="button" style="left:97.8%;top:29%" data-i="4" aria-label="Note 5: Audit on every card">5</button>
+        </div>
+      </div>
+    </figure>
+    <div class="notes">
+      <p class="label rv">Workflow management</p>
+      <h2 class="rv" style="--d:1">Review List and Task Management</h2>
+      <p class="q rv" style="--d:2">"How do I work through hundreds of reviews without losing track?"</p>
+      <p class="body rv" style="--d:3"><strong>Scan, filter, act.</strong> Every card carries the same metadata in the same place, so large lists read quickly.</p>
+      <ol class="annots rv" style="--d:4"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Left-aligned filters.</strong> Priority, review type, status and claim amount narrow the list fast.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>New work stands out.</strong> &quot;NEW&quot; tags and an &quot;Add more tasks&quot; link keep intake and review connected.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Status chips.</strong> Review status and Examine &amp; Update state are colour-coded chips, readable without opening the card.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Clear primary action.</strong> Recommendations, Examine &amp; Update and the filled Review Actions button follow the review order.</span></button></li><li><button type="button" class="annot" data-i="4"><b>5</b><span><strong>Audit on every card.</strong> An audit icon opens the full history of that task.</span></button></li></ol>
+    </div>
+  </div>
+</section>
+<section class="slide screen-slide" id="s-examine" data-chapter="Examine and update">
+  <div class="wrap">
+    <figure class="stage-shot">
+      <div class="screen" data-notes="s-examine" tabindex="0" aria-label="Examine and Update screen. Scroll to see all of it.">
+        <div class="shot">
+          <img src="assets/screens/04-examine-update.webp" width="1440" height="1004" alt="Examine and Update screen with page thumbnails, document viewer and extracted fields grouped by document" loading="lazy" decoding="async">
+          <button class="pin" type="button" style="left:11%;top:13.6%" data-i="0" aria-label="Note 1: Page thumbnails with status">1</button><button class="pin" type="button" style="left:42.4%;top:11.6%" data-i="1" aria-label="Note 2: Split layout">2</button><button class="pin" type="button" style="left:64.8%;top:25.4%" data-i="2" aria-label="Note 3: Confidence legend">3</button><button class="pin" type="button" style="left:64.4%;top:34%" data-i="3" aria-label="Note 4: Fields grouped by document">4</button><button class="pin" type="button" style="left:58.6%;top:11.6%" data-i="4" aria-label="Note 5: One review, four views">5</button>
+        </div>
+      </div>
+    </figure>
+    <div class="notes">
+      <p class="label rv">AI-driven medical review</p>
+      <h2 class="rv" style="--d:1">Examine and Update</h2>
+      <p class="q rv" style="--d:2">"Is what the AI extracted actually in the document?"</p>
+      <p class="body rv" style="--d:3"><strong>Source and data side by side.</strong> The document viewer and the extracted fields share one screen, so nobody switches tabs to verify.</p>
+      <ol class="annots rv" style="--d:4"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Page thumbnails with status.</strong> Each page carries a coloured dot, so problem pages are visible before opening them.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Split layout.</strong> The document stays on the left while the reviewer works on the right.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Confidence legend.</strong> 100%, 30 to 99% and 0 to 30% bands tell reviewers which fields to trust and which to check.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Fields grouped by document.</strong> Extracted values sit under their source document with page counts.</span></button></li><li><button type="button" class="annot" data-i="4"><b>5</b><span><strong>One review, four views.</strong> Examine &amp; Update, Decision Support, Summary View and Recommendations share the same frame.</span></button></li></ol>
+    </div>
+  </div>
+</section>
+<section class="slide screen-slide" id="s-decision" data-chapter="Decision support">
+  <div class="wrap">
+    <figure class="stage-shot">
+      <div class="screen" data-notes="s-decision" tabindex="0" aria-label="Decision Support System screen. Scroll to see all of it.">
+        <div class="shot">
+          <img src="assets/screens/05-decision-support.webp" width="1440" height="1312" alt="Decision support system with question list, auto-answered and user-action states, and a final recommendation panel" loading="lazy" decoding="async">
+          <button class="pin" type="button" style="left:97.8%;top:14.4%" data-i="0" aria-label="Note 1: Progress at a glance">1</button><button class="pin" type="button" style="left:79.9%;top:23.9%" data-i="1" aria-label="Note 2: AI answers are labelled">2</button><button class="pin" type="button" style="left:68.3%;top:48.3%" data-i="2" aria-label="Note 3: Decisions required stand out">3</button><button class="pin" type="button" style="left:41.7%;top:86.7%" data-i="3" aria-label="Note 4: A human recommendation closes the review">4</button><button class="pin" type="button" style="left:57.9%;top:10.9%" data-i="4" aria-label="Note 5: Evidence one click away">5</button>
+        </div>
+      </div>
+    </figure>
+    <div class="notes">
+      <p class="label rv">Decision support system</p>
+      <h2 class="rv" style="--d:1">Decision Support System</h2>
+      <p class="q rv" style="--d:2">"Which questions can I trust the AI on, and which need me?"</p>
+      <p class="body rv" style="--d:3"><strong>AI suggests, people decide.</strong> Every answer shows whether the AI or a person answered it, and nothing is final until a reviewer confirms.</p>
+      <ol class="annots rv" style="--d:4"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Progress at a glance.</strong> Total questions, auto-answered, user action needed and % incomplete sit above the list.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>AI answers are labelled.</strong> A bot icon marks auto-answers, and each still needs an explicit Confirm.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Decisions required stand out.</strong> Questions the AI could not answer get an orange edge and a &quot;Decision Required&quot; state.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>A human recommendation closes the review.</strong> Approve, Deny or Partially approve, with Need More Information as a safe exit.</span></button></li><li><button type="button" class="annot" data-i="4"><b>5</b><span><strong>Evidence one click away.</strong> Document and summary views are available from the toolbar without leaving the review.</span></button></li></ol>
+    </div>
+  </div>
+</section>
+<section class="slide screen-slide" id="s-why" data-chapter="Explainable answers">
+  <div class="wrap">
+    <figure class="stage-shot">
+      <div class="screen" data-notes="s-why" tabindex="0" aria-label="Every answer shows its why screen. Scroll to see all of it.">
+        <div class="shot">
+          <img src="assets/screens/06-decision-why.webp" width="1440" height="1280" alt="Expanded decision support question with answer options, a Why explanation, extracted fields and the referenced source page" loading="lazy" decoding="async">
+          <button class="pin" type="button" style="left:18.5%;top:28.9%" data-i="0" aria-label="Note 1: Answer stays editable">1</button><button class="pin" type="button" style="left:54.6%;top:39.1%" data-i="1" aria-label="Note 2: The why, in plain words">2</button><button class="pin" type="button" style="left:27.1%;top:55.3%" data-i="2" aria-label="Note 3: Field-level confidence">3</button><button class="pin" type="button" style="left:81%;top:62.5%" data-i="3" aria-label="Note 4: Jump to the source page">4</button><button class="pin" type="button" style="left:71.2%;top:74.5%" data-i="4" aria-label="Note 5: Confirm or come back later">5</button>
+        </div>
+      </div>
+    </figure>
+    <div class="notes">
+      <p class="label rv">Explainable AI</p>
+      <h2 class="rv" style="--d:1">Every answer shows its why</h2>
+      <p class="q rv" style="--d:2">"Why did the AI say yes, and where does it say that?"</p>
+      <p class="body rv" style="--d:3"><strong>Evidence-backed decision support.</strong> Expanding a question shows the reasoning, the extracted fields and the exact source page.</p>
+      <ol class="annots rv" style="--d:4"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Answer stays editable.</strong> The AI preselects an answer, but the reviewer can change it before confirming.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>The why, in plain words.</strong> Each answer cites its reasoning and the regulation it relies on.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Field-level confidence.</strong> Extracted values carry coloured dots, so low-confidence fields are checked first.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Jump to the source page.</strong> Reference chips open the exact page the answer came from.</span></button></li><li><button type="button" class="annot" data-i="4"><b>5</b><span><strong>Confirm or come back later.</strong> Review Later and Confirm keep accountability with the reviewer.</span></button></li></ol>
+    </div>
+  </div>
+</section>
+<section class="slide screen-slide" id="s-summary" data-chapter="Summary view">
+  <div class="wrap">
+    <figure class="stage-shot">
+      <div class="screen" data-notes="s-summary" tabindex="0" aria-label="Summary View screen. Scroll to see all of it.">
+        <div class="shot">
+          <img src="assets/screens/07-summary.webp" width="1440" height="814" alt="Summary view with patient and claim details and extracted data grouped by document type" loading="lazy" decoding="async">
+          <button class="pin" type="button" style="left:97.9%;top:30.7%" data-i="0" aria-label="Note 1: The case in one card">1</button><button class="pin" type="button" style="left:82.9%;top:25.8%" data-i="1" aria-label="Note 2: Exportable summary">2</button><button class="pin" type="button" style="left:62%;top:70.6%" data-i="2" aria-label="Note 3: Filter by document type">3</button><button class="pin" type="button" style="left:56.3%;top:85%" data-i="3" aria-label="Note 4: Values link back to source">4</button>
+        </div>
+      </div>
+    </figure>
+    <div class="notes">
+      <p class="label rv">Quality assurance</p>
+      <h2 class="rv" style="--d:1">Summary View</h2>
+      <p class="q rv" style="--d:2">"What is this case about before I read 50 pages?"</p>
+      <p class="body rv" style="--d:3"><strong>Summary first, detail on demand.</strong> A high-level view of the case comes before deep inspection.</p>
+      <ol class="annots rv" style="--d:4"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>The case in one card.</strong> Unique ID, member, patient, provider, dates and amount in one block.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Exportable summary.</strong> Review Summary produces a shareable output for the next person in the chain.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Filter by document type.</strong> Extracted data can be narrowed to one document type at a time.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Values link back to source.</strong> Each extracted value opens the place it came from.</span></button></li></ol>
+    </div>
+  </div>
+</section>
+<section class="slide screen-slide" id="s-copilot" data-chapter="HIP Copilot">
+  <div class="wrap">
+    <figure class="stage-shot">
+      <div class="screen" data-notes="s-copilot" tabindex="0" aria-label="HIP Copilot screen. Scroll to see all of it.">
+        <div class="shot">
+          <img src="assets/screens/08-copilot.webp" width="1440" height="776" alt="HIP Copilot chat panel over the review screen with a prompt to ask about a case ID or patient" loading="lazy" decoding="async">
+          <button class="pin" type="button" style="left:34.7%;top:11.8%" data-i="0" aria-label="Note 1: Opens over the work">1</button><button class="pin" type="button" style="left:76.4%;top:37.6%" data-i="1" aria-label="Note 2: Scoped by case">2</button><button class="pin" type="button" style="left:81%;top:68.3%" data-i="2" aria-label="Note 3: Type or speak">3</button><button class="pin" type="button" style="left:93.8%;top:26.2%" data-i="3" aria-label="Note 4: Always one tap away">4</button>
+        </div>
+      </div>
+    </figure>
+    <div class="notes">
+      <p class="label rv">Conversational AI</p>
+      <h2 class="rv" style="--d:1">HIP Copilot</h2>
+      <p class="q rv" style="--d:2">"Can I just ask about this case?"</p>
+      <p class="body rv" style="--d:3"><strong>Ask instead of hunt.</strong> A copilot answers questions about a case or patient without leaving the review.</p>
+      <ol class="annots rv" style="--d:4"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Opens over the work.</strong> The copilot sits on top of the review, so context is never lost.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Scoped by case.</strong> The prompt asks for a case ID, unique ID or patient name, which keeps answers grounded.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Type or speak.</strong> A single field with voice input and send.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Always one tap away.</strong> The same copilot button sits in the review toolbar.</span></button></li></ol>
+    </div>
+  </div>
+</section>
+<section class="slide screen-slide" id="s-nurse" data-chapter="Operations view">
+  <div class="wrap">
+    <figure class="stage-shot">
+      <div class="screen" data-notes="s-nurse" tabindex="0" aria-label="My Activity screen. Scroll to see all of it.">
+        <div class="shot">
+          <img src="assets/screens/09-nurse-reports.webp" width="1440" height="1402" alt="My Activity dashboard with assigned and reviewed cases, average review time, weekly charts and a login timeline" loading="lazy" decoding="async">
+          <button class="pin" type="button" style="left:26.2%;top:13.1%" data-i="0" aria-label="Note 1: Counts with trends">1</button><button class="pin" type="button" style="left:80.6%;top:14.3%" data-i="1" aria-label="Note 2: Time per case">2</button><button class="pin" type="button" style="left:77.1%;top:31.5%" data-i="2" aria-label="Note 3: Flexible time range">3</button><button class="pin" type="button" style="left:19.2%;top:77%" data-i="3" aria-label="Note 4: My timeline">4</button>
+        </div>
+      </div>
+    </figure>
+    <div class="notes">
+      <p class="label rv">Operations visibility</p>
+      <h2 class="rv" style="--d:1">My Activity</h2>
+      <p class="q rv" style="--d:2">"How am I tracking this week?"</p>
+      <p class="body rv" style="--d:3"><strong>Visibility without reporting work.</strong> Reviewers and leads see cases, review time and activity without building reports.</p>
+      <ol class="annots rv" style="--d:4"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Counts with trends.</strong> Assigned and reviewed cases, each with a &quot;View trend&quot; link.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Time per case.</strong> Average time spent per case review is shown as a headline number.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Flexible time range.</strong> 1W, 1M, 3M or a custom range on the same chart.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>My timeline.</strong> Login sessions and durations per day make workload patterns visible.</span></button></li></ol>
+    </div>
+  </div>
+</section>
+<section class="slide screen-slide" id="s-batch" data-chapter="Batch processing">
+  <div class="wrap">
+    <figure class="stage-shot">
+      <div class="screen" data-notes="s-batch" tabindex="0" aria-label="Batch Processing screen. Scroll to see all of it.">
+        <div class="shot">
+          <img src="assets/screens/10-batch.webp" width="1440" height="1402" alt="Batch processing dashboard with batch ID, start and end times, status donut, throughput, failed batches and error rate" loading="lazy" decoding="async">
+          <button class="pin" type="button" style="left:81%;top:14.3%" data-i="0" aria-label="Note 1: Status at a glance">1</button><button class="pin" type="button" style="left:53.3%;top:35.7%" data-i="1" aria-label="Note 2: Failures counted">2</button><button class="pin" type="button" style="left:88%;top:35.7%" data-i="2" aria-label="Note 3: Error rate with a marker">3</button>
+        </div>
+      </div>
+    </figure>
+    <div class="notes">
+      <p class="label rv">Operations at scale</p>
+      <h2 class="rv" style="--d:1">Batch Processing</h2>
+      <p class="q rv" style="--d:2">"Did last night's batch go through, and what failed?"</p>
+      <p class="body rv" style="--d:3"><strong>Exceptions first.</strong> Failed batches and error rate are surfaced next to throughput, so operations act on problems quickly.</p>
+      <ol class="annots rv" style="--d:4"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Status at a glance.</strong> Pending, failed, in progress and completed in one donut.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Failures counted.</strong> Failed batches sit beside cases processed and average time.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Error rate with a marker.</strong> The latest error rate is pinned on the trend line.</span></button></li></ol>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE -->
+<section class="slide ink" id="s-compliance" data-chapter="Compliance and trust">
+  <div class="wrap">
+    <p class="label rv">Security and transparency</p>
+    <h2 class="rv" style="--d:1">Compliance is always present, but never in the way.</h2>
+    <div class="grid6 dark">
+      <div class="rv" style="--d:2"><h3>Role-based access control</h3><p>Users only reach the data and functions their role allows.</p></div>
+      <div class="rv" style="--d:2"><h3>Audit-ready review actions</h3><p>Every decision is logged with time, user and rationale.</p></div>
+      <div class="rv" style="--d:3"><h3>AI explainability</h3><p>Confidence indicators and source references on every answer.</p></div>
+      <div class="rv" style="--d:3"><h3>Secure PHI handling</h3><p>HIPAA-compliant encryption and access controls.</p></div>
+      <div class="rv" style="--d:4"><h3>Reviewer confirmation required</h3><p>A person approves every final decision. AI assists, never decides.</p></div>
+      <div class="rv" style="--d:4"><h3>Complete audit trail</h3><p>Full traceability for regulators and quality assurance.</p></div>
+    </div>
+    <div class="trio rv" style="--d:5"><div><b>100%</b><span>Audit-ready documentation</span></div><div><b>HIPAA</b><span>Compliant PHI handling</span></div><div><b>Zero</b><span>AI decisions without human approval</span></div></div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="slide ink" id="s-impact" data-chapter="Impact">
+  <div class="wrap">
+    <p class="label rv">Results</p>
+    <h2 class="rv" style="--d:1">Measurable impact.</h2>
+    <p class="body rv" style="--d:2">Early adopters of HIP One reported improvements across productivity, quality and satisfaction.</p>
+    <div class="impactgrid">
+      <div class="rv" style="--d:2"><b>30–50%</b><span>Productivity improvement across clinical review</span></div>
+      <div class="rv" style="--d:3"><b>40%</b><span>Faster medical review completion</span></div>
+      <div class="rv" style="--d:4"><b>65%</b><span>Fewer errors in manual data entry</span></div>
+      <div class="rv" style="--d:5"><b>100%</b><span>Audit readiness, with full traceability</span></div>
+      <div class="rv" style="--d:6"><b>85%</b><span>User satisfaction among medical reviewers</span></div>
+      <div class="rv" style="--d:7"><b>92%</b><span>Trust in AI-assisted workflows</span></div>
+    </div>
+    <div class="roi rv" style="--d:8"><b>4.2×</b><span>Overall return on investment in the first year</span></div>
+    <ul class="qual rv" style="--d:9">
+      <li>Reduced reviewer burnout through better workload management</li><li>Better clinical decisions with AI assistance</li>
+      <li>Operational visibility for leadership</li><li>No more tool fragmentation and data silos</li>
+      <li>Faster onboarding for new reviewers</li><li>More confidence in AI through transparency</li>
+    </ul>
+  </div>
+</section>
+
+<!-- LEARNINGS -->
+<section class="slide" id="s-learnings" data-chapter="Reflection">
+  <div class="wrap">
+    <p class="label rv">Key learnings</p>
+    <h2 class="rv" style="--d:1">In healthcare, trust beats speed.</h2>
+    <div class="learn four">
+      <div class="rv" style="--d:2"><h3>AI adoption depends on UX trust.</h3><p>Users won't trust predictions without transparency, confidence scores and human control. Explainable mattered more than fast.</p></div>
+      <div class="rv" style="--d:3"><h3>Transparency beats automation.</h3><p>Even when the AI was accurate, reviewers needed to see the why. Trust came from visibility, not just performance.</p></div>
+      <div class="rv" style="--d:4"><h3>Compliance UX must be invisible.</h3><p>The best compliance features are the ones users never have to think about.</p></div>
+      <div class="rv" style="--d:5"><h3>Confidence, not velocity.</h3><p>Unlike consumer apps, healthcare needs time and context for high-stakes choices.</p></div>
+    </div>
+    <blockquote class="reflect rv" style="--d:6">The best design in enterprise healthcare isn't the fastest or the most automated. It's the one that gives people the confidence to make decisions that affect patient care.</blockquote>
+  </div>
+</section>
+
+<!-- END -->
+<section class="slide ink end" id="s-end" data-chapter="Thank you">
+  <div class="wrap">
+    <h2 class="rv">Thank you.</h2>
+    <p class="body rv" style="--d:1">Questions are welcome.</p>
+    <div class="actions rv" style="--d:2">
+      <a class="btn light" href="#s-cover">Back to the start</a>
+      <a class="btn light" href="#s-dashboard">Jump to the screens</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">HIP One case study. Product screens from the Figma design, with sample data.</footer>
+
+<nav class="deck-nav" aria-label="Slide navigation">
+  <button type="button" id="prevBtn" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button type="button" id="nextBtn" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+</nav>
+
+<script>window.METHODS = [["Stakeholder interviews", "Understand business, compliance and regulatory constraints.", ["Understand regulatory requirements", "Identify non-negotiables: audit trails, approvals", "Align UX with business success metrics"], ["Automation is welcome, but final decisions must remain human", "Auditability is as important as speed", "Fragmented tools increase compliance risk"], "Goals", "Key insights"], ["User interviews", "Identify pain points in medical reviewers\u2019 daily work.", ["\"Walk me through a typical review from start to finish\"", "\"What slows you down the most?\"", "\"When do you trust a system, and when don\u2019t you?\""], ["Frequent tab switching between tools", "Manual note-taking outside systems", "Skipping summaries to verify original documents"], "Sample questions", "Observed behaviours"], ["Contextual inquiry", "Observe real review behaviour by shadowing reviewers.", ["Reviewers spend more time finding information than reviewing it", "PDFs and scanned documents dominate workflows", "Users double-check AI outputs instinctively"], ["Speed is meaningless without confidence"], "What we observed", "UX insight"], ["Artifact analysis", "Review the PDFs, faxes, EHR exports and spreadsheets teams use.", ["Legacy spreadsheets and forms hold hidden workflow logic"], ["Design must start from the documents people actually receive"], "Focus", "Takeaway"], ["Workflow mapping", "Identify delays, handoffs and error points.", ["Intake, review and analytics ran in different tools", "Repeated data entry between steps"], ["One shared information architecture across roles"], "Found", "Led to"], ["Early usability reviews", "Validate IA and interaction patterns with scenario-based reviews.", ["\"This feels safer than other tools\"", "\"I like that AI doesn\u2019t hide the source\"", "\"It saves time without rushing me\""], ["Transparency, not speed, built trust"], "What users said", "Confirmed"]];</script>
+<script src="app.js" defer></script>
+</body>
+</html>
