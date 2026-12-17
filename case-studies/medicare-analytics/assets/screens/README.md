@@ -21,3 +21,11 @@ To replace a screen, export the frame from Figma as PNG or WebP at 2x, keep the 
 file name, and update the `width`/`height` on its `<img>` in `../../index.html` if the
 frame size changed. Pins are placed in percent of the image (`style="left:..%;top:..%"`),
 so nudge them if the layout moved.
+
+## Copy fixes applied in these renders
+
+The renders correct copy that is still wrong in the Figma source: "Disenrollmeent",
+"Competetive" (breadcrumb now "Display Measures"), "prefered", "Medical BIll Review",
+"ofthe" / "ofWisconsin" / ".Inc", and "Hip Operations" (now "HIP One Operations").
+The chatbot button was added to Enrollment and Display Measures, and a trailing
+breadcrumb caret was removed. Apply the same edits in Figma to keep the file in sync.

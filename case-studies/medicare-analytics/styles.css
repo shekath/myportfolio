@@ -366,3 +366,57 @@ html.present .foot { display: none; }
 /* present mode: a slide may grow past one screen instead of clipping */
 html.present .slide { height: auto; min-height: 100vh; }
 @media (max-width: 900px) { #s-results .outcome-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- journey map ---------- */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.jmap-scroll { margin-top: 40px; overflow-x: auto; }
+.jmap { width: 100%; min-width: 900px; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.45; }
+.jmap th, .jmap td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-top: 1px solid var(--line-2); }
+.jmap thead th { border-top: 0; border-bottom: 1px solid var(--ink); font-weight: 600; font-size: 15px; padding-bottom: 12px; }
+.jmap thead th:first-child { width: 124px; }
+.jmap tbody th { font-weight: 500; font-size: 13px; color: var(--ink-3); }
+.jmap td { color: var(--ink-2); }
+.stg { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; margin-right: 8px; vertical-align: 1px; }
+.jmap .feel td { color: var(--ink); font-weight: 500; }
+.meter { display: block; width: 100%; max-width: 120px; height: 4px; border-radius: 2px; margin-bottom: 8px; background: linear-gradient(var(--accent), var(--accent)) 0 0 / calc(var(--v) * 25%) 100% no-repeat, var(--line); }
+.jmap .feel td.low { color: var(--risk); }
+.jmap .feel td.low .meter { background: linear-gradient(var(--risk), var(--risk)) 0 0 / 25% 100% no-repeat, var(--line); }
+.jmap .opp td { color: var(--ink); font-weight: 500; }
+.jmap a { display: block; color: var(--accent); font-weight: 500; text-decoration: none; }
+.jmap a:hover { text-decoration: underline; }
+
+/* ---------- IA sitemap ---------- */
+.sitemap { position: relative; margin-top: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px clamp(28px, 4vw, 64px); align-items: center; }
+.sitemap .links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.sitemap .links path { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
+.sitemap .links path.hot { stroke: var(--accent); }
+.sitemap .col { display: flex; flex-direction: column; gap: 14px; position: relative; }
+.sitemap h4 { margin: 0 0 2px; }
+.node { position: relative; display: block; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line-2); border-radius: 10px; padding: 14px 16px; transition: border-color .2s, box-shadow .2s; }
+a.node:hover, a.node:focus-visible { border-color: var(--accent); box-shadow: 0 6px 18px -12px rgba(90, 3, 238, .5); }
+.node strong { display: block; font-weight: 600; font-size: 16px; padding-right: 54px; }
+.node span { display: block; font-size: 14px; color: var(--ink-3); }
+.node.entry { background: var(--soft); }
+.node .from { display: none; font-style: normal; font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+.tags { display: inline-flex; gap: 4px; font-weight: 400; }
+.node .tags { position: absolute; top: 12px; right: 12px; }
+.tags i, .legend i { font-style: normal; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; }
+.ia-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line-2); }
+.ia-foot p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.ia-foot .tags { vertical-align: middle; }
+.roadmap { display: flex; flex-wrap: wrap; gap: 6px; }
+.roadmap span { font-size: 13px; padding: 4px 10px; border: 1px dashed var(--line-2); border-radius: 999px; color: var(--ink-3); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+@media (max-width: 900px) {
+  .sitemap { grid-template-columns: minmax(0, 1fr); }
+  .sitemap .links { display: none; }
+  .node .from { display: block; }
+  .ia-foot { grid-template-columns: minmax(0, 1fr); }
+}
+#s-ia .body { margin-top: 14px; }
+.sitemap { margin-top: 24px; }
+.node { padding: 11px 14px; }
+.ia-foot { grid-template-columns: minmax(0, .9fr) minmax(0, 1.7fr) minmax(0, 1fr); margin-top: 28px; }
+.roadmap span { font-size: 12.5px; padding: 3px 9px; }

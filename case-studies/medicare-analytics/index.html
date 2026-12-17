@@ -147,6 +147,64 @@
   </div>
 </section>
 
+<!-- JOURNEY MAP -->
+<section class="slide soft" id="s-journeymap" data-chapter="Journey map">
+  <div class="wrap">
+    <p class="label rv">Journey map</p>
+    <h2 class="rv" style="--d:1">From the first question to a plan teams act on.</h2>
+    <div class="jmap-scroll rv" style="--d:2" tabindex="0" aria-label="Journey map table, scroll sideways on small screens">
+      <table class="jmap">
+        <thead>
+          <tr><th scope="col"><span class="sr">Lens</span></th>
+            <th scope="col"><span class="stg">1</span>Initial assessment</th>
+            <th scope="col"><span class="stg">2</span>Data analysis</th>
+            <th scope="col"><span class="stg">3</span>Root cause</th>
+            <th scope="col"><span class="stg">4</span>Strategic planning</th>
+            <th scope="col"><span class="stg">5</span>Implementation</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Doing</th>
+            <td>Opens Medicare Analytics from HIP One and scans every contract</td>
+            <td>Narrows down by state, month and enrollment</td>
+            <td>Opens one contract, then one measure</td>
+            <td>Sets goals per measure, checks next year's measures</td>
+            <td>Briefs clinical, pharmacy and service teams</td></tr>
+          <tr><th scope="row">Thinking</th>
+            <td>"Are we above 4 stars, and which contracts are at risk?"</td>
+            <td>"Is this one state, or everywhere?"</td>
+            <td>"Which measure is dragging us down, and why?"</td>
+            <td>"What do we fix first, and what's coming next?"</td>
+            <td>"How do I explain this so teams act?"</td></tr>
+          <tr class="feel"><th scope="row">Feeling</th>
+            <td><span class="meter" style="--v:3"></span>Neutral</td>
+            <td><span class="meter" style="--v:2"></span>Overloaded</td>
+            <td class="low"><span class="meter" style="--v:1"></span>Stuck</td>
+            <td><span class="meter" style="--v:3"></span>Regaining control</td>
+            <td><span class="meter" style="--v:4"></span>Confident</td></tr>
+          <tr><th scope="row">Pain points</th>
+            <td>One overall number hides the contracts at risk</td>
+            <td>Data is split across states, months and files</td>
+            <td>Cut points and CAI are hard to read; needs an analyst</td>
+            <td>Cut points move every year; new measures arrive unseen</td>
+            <td>Numbers are hard to explain on the spot</td></tr>
+          <tr class="opp"><th scope="row">Opportunity</th>
+            <td>Verdict-first KPI cards with trend arrows</td>
+            <td>Enrollment map, monthly history and filters</td>
+            <td>Measure next to national average and cut-off bar</td>
+            <td>Cut point trend and HEDIS / HPMS preview</td>
+            <td>Chatbot with sourced answers</td></tr>
+          <tr><th scope="row">Screens</th>
+            <td><a href="#s-dashboard">Overall Star Rating</a></td>
+            <td><a href="#s-statewise">State-wise Contracts</a><a href="#s-enrollment">Enrollment</a></td>
+            <td><a href="#s-contract">Contract Details</a><a href="#s-measures">Measure Details</a></td>
+            <td><a href="#s-measures">Cut point trend</a><a href="#s-display">Display Measures</a></td>
+            <td><a href="#s-assistant">Chatbot</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 <!-- PRINCIPLES -->
 <section class="slide soft" id="s-principles" data-chapter="Principles">
   <div class="wrap">
@@ -156,7 +214,7 @@
       <article class="rv" style="--d:2"><p class="hmw">How might we tell a Quality Manager where they stand in five seconds?</p><h3>Lead with the verdict.</h3><p>Ratings, high and low performers and enrollment sit above the fold. Detail comes after the answer.</p></article>
       <article class="rv" style="--d:3"><p class="hmw">How might we make a score mean something?</p><h3>No number without a neighbor.</h3><p>Every metric sits next to a cut point, a national average or last year.</p></article>
       <article class="rv" style="--d:4"><p class="hmw">How might we get from what to why without an analyst?</p><h3>Every screen leads somewhere.</h3><p>Overview, then state, then contract, then measure. No dead ends.</p></article>
-      <article class="rv" style="--d:5"><p class="hmw">How might we answer the question no dashboard covers?</p><h3>Help is one tap away.</h3><p>A chatbot button sits top right on the main analytics screens, over the same CMS data.</p></article>
+      <article class="rv" style="--d:5"><p class="hmw">How might we answer the question no dashboard covers?</p><h3>Help is one tap away.</h3><p>A chatbot button sits top right on every analytics screen, over the same CMS data.</p></article>
     </div>
   </div>
 </section>
@@ -164,34 +222,32 @@
 <!-- IA -->
 <section class="slide" id="s-ia" data-chapter="Information architecture">
   <div class="wrap">
-    <div class="ia-head">
-      <div>
-        <p class="label rv">Information architecture</p>
-        <h2 class="rv" style="--d:1">One intent per screen.</h2>
+    <p class="label rv">Information architecture</p>
+    <h2 class="rv" style="--d:1">One intent per screen, mapped to the journey.</h2>
+    <p class="body rv" style="--d:2">Each screen answers one of the Quality Manager's questions. The numbers show which journey stage it serves; lines show how users move between screens in the design.</p>
+    <div class="sitemap rv" style="--d:3" id="sitemap">
+      <svg class="links" aria-hidden="true"></svg>
+      <div class="col"><h4>Entry</h4>
+        <div class="node entry" data-id="login"><strong>Login</strong><span>HIP One sign-in</span></div>
+        <div class="node entry" data-id="modules"><strong>HIP One Operations</strong><span>Pick a module</span><em class="from">From Login</em></div>
       </div>
-      <div class="seg rv" style="--d:2" role="group" aria-label="Filter by status">
-        <button type="button" data-show="all" aria-pressed="true">All</button>
-        <button type="button" data-show="p1" aria-pressed="false">Designed</button>
-        <button type="button" data-show="next" aria-pressed="false">Roadmap</button>
+      <div class="col"><h4>Overview</h4>
+        <a class="node" data-id="overall" href="#s-dashboard"><strong>Overall Star Rating</strong><span>Where do we stand?</span><b class="tags"><i>1</i></b><em class="from">From HIP One Operations</em></a>
+      </div>
+      <div class="col"><h4>Explore</h4>
+        <a class="node" data-id="state" href="#s-statewise"><strong>State-wise Contracts</strong><span>Is it one state or all?</span><b class="tags"><i>2</i></b><em class="from">From the map or state list</em></a>
+        <a class="node" data-id="contract" href="#s-contract"><strong>Contract Details</strong><span>Why this rating?</span><b class="tags"><i>3</i></b><em class="from">From View on any contract row</em></a>
+      </div>
+      <div class="col"><h4>Diagnose and plan</h4>
+        <a class="node" data-id="measure" href="#s-measures"><strong>Measure Details</strong><span>How far to the next star?</span><b class="tags"><i>3</i><i>4</i></b><em class="from">From Contract Details</em></a>
+        <a class="node" data-id="display" href="#s-display"><strong>Display Measures</strong><span>What will CMS rate next?</span><b class="tags"><i>4</i></b><em class="from">From Contract Details</em></a>
+        <a class="node" data-id="enroll" href="#s-enrollment"><strong>Enrollment</strong><span>Where are our members?</span><b class="tags"><i>2</i></b><em class="from">From Contract Details</em></a>
       </div>
     </div>
-    <p class="body rv" style="--d:2">The PRD lists the Quality Manager's intents. I mapped each to one screen, so navigation reads like the questions users already ask. Six are designed; the rest are on the roadmap.</p>
-    <div class="ia-tree rv" style="--d:3" id="iaTree" data-show="all">
-      <div class="ia-root">Medicare Analytics<small>CMS data ingested monthly or yearly</small></div>
-      <div class="ia-nodes">
-        <div class="ia-node p1"><strong>Overall Star Rating</strong><span>Where do we stand?</span></div>
-        <div class="ia-node p1"><strong>State-wise Contracts</strong><span>Is it one state or all?</span></div>
-        <div class="ia-node p1"><strong>Enrollment</strong><span>Where are our members?</span></div>
-        <div class="ia-node p1"><strong>Contract Details</strong><span>Why this rating?</span></div>
-        <div class="ia-node p1"><strong>Measure Details</strong><span>How far to the next star?</span></div>
-        <div class="ia-node p1"><strong>Display Measures</strong><span>What will CMS rate next?</span></div>
-        <div class="ia-node next"><strong>Competitor Comparison</strong><span>How do we compare?</span></div>
-        <div class="ia-node next"><strong>Member Satisfaction</strong><span>What are members telling us?</span></div>
-        <div class="ia-node next"><strong>Improvement Progress</strong><span>Are initiatives working?</span></div>
-        <div class="ia-node next"><strong>Financial Implications</strong><span>What is a star worth?</span></div>
-        <div class="ia-node next"><strong>Health Outcomes</strong><span>Is care getting better?</span></div>
-        <div class="ia-node next"><strong>Compliance Monitoring</strong><span>Are we on track with CMS?</span></div>
-      </div>
+    <div class="ia-foot rv" style="--d:4">
+      <div><h4>On every analytics screen</h4><p>Breadcrumb and back, year filter, contract search. Chatbot <b class="tags"><i>5</i></b> top right.</p></div>
+      <div><h4>Roadmap</h4><p class="roadmap"><span>Competitor Comparison</span><span>Member Satisfaction</span><span>Improvement Progress</span><span>Financial Implications</span><span>Health Outcomes</span><span>Compliance Monitoring</span></p></div>
+      <div><h4>Journey stages</h4><p class="legend"><span><i>1</i>Assess</span><span><i>2</i>Analyze</span><span><i>3</i>Root cause</span><span><i>4</i>Plan</span><span><i>5</i>Act</span></p></div>
     </div>
   </div>
 </section>
@@ -235,7 +291,7 @@
       <h2 class="rv" style="--d:1">Overall Star Rating</h2>
       <p class="q rv" style="--d:2">"Where do we stand, across every contract, right now?"</p>
       <p class="body rv" style="--d:3"><strong>Lead with the verdict.</strong> Six KPI cards answer &quot;how many contracts are at risk?&quot; before anything else.</p>
-      <ol class="annots rv" style="--d:4" data-notes-for="dash"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Verdict first.</strong> High and low performing contract counts carry a green up arrow or a red down arrow, so the risk reads in one glance.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Where, at a glance.</strong> A US map colors each state by enrollment level: high, moderate or low. Red states are where to look first.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Map and list together.</strong> The state list beside the map pairs each state with an enrollment bar, so the map has numbers behind it.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Stars, not decimals.</strong> Ratings show as stars plus the number, with a trend arrow when the rating moved, because that is how CMS and leadership talk about them.</span></button></li><li><button type="button" class="annot" data-i="4"><b>5</b><span><strong>Help is one tap away.</strong> The chatbot button sits top right, beside the year filter, here and on the State-wise, Contract and Measure screens.</span></button></li></ol>
+      <ol class="annots rv" style="--d:4" data-notes-for="dash"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Verdict first.</strong> High and low performing contract counts carry a green up arrow or a red down arrow, so the risk reads in one glance.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Where, at a glance.</strong> A US map colors each state by enrollment level: high, moderate or low. Red states are where to look first.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Map and list together.</strong> The state list beside the map pairs each state with an enrollment bar, so the map has numbers behind it.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Stars, not decimals.</strong> Ratings show as stars plus the number, with a trend arrow when the rating moved, because that is how CMS and leadership talk about them.</span></button></li><li><button type="button" class="annot" data-i="4"><b>5</b><span><strong>Help is one tap away.</strong> The chatbot button sits top right on every analytics screen, so help is always in the same place.</span></button></li></ol>
     </div>
   </div>
 </section>
@@ -366,7 +422,7 @@
       <p class="label rv">Stage 5 · Implementation</p>
       <h2 class="rv" style="--d:1">Chatbot</h2>
       <p class="q rv" style="--d:2">"Leadership just asked a question that isn't on any dashboard."</p>
-      <p class="body rv" style="--d:3">The main analytics screens carry a chatbot button at the top right. This scripted concept shows the conversation it opens, using the sample data from the screens.</p>
+      <p class="body rv" style="--d:3">Every analytics screen carries a chatbot button at the top right. This scripted concept shows the conversation it opens, using the sample data from the screens.</p>
       <ol class="annots static rv" style="--d:4">
         <li><b>1</b><span><strong>Suggested questions</strong> teach what the chatbot can answer.</span></li>
         <li><b>2</b><span><strong>Every answer cites a source</strong> so it holds up in a meeting.</span></li>

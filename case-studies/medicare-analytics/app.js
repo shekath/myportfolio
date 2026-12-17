@@ -121,7 +121,7 @@
       art: 'Artifacts: HMW board, sitemap, wireframes' },
     { lbl: 'Design', sub: 'UI and data viz', title: 'A chart system with a job each',
       body: 'Each chart type got one job: stars for ratings, a cut-off bar for distance to the next star, maps for geography, lines for history.',
-      items: ['High-fidelity screens inside the HIP One shell', 'Reusable contracts table, sunburst and filters', 'Chart rules: stars, cut-off bars, national average lines', 'Chatbot entry point on the main analytics screens'],
+      items: ['High-fidelity screens inside the HIP One shell', 'Reusable contracts table, sunburst and filters', 'Chart rules: stars, cut-off bars, national average lines', 'Chatbot entry point on every analytics screen'],
       art: 'Artifacts: Figma screens, component library, style guide' },
     { lbl: 'Validate', sub: 'Test and iterate', title: 'Test against the success criteria',
       body: 'The PRD release criteria (CMS validation, data accuracy, UAT, performance, security) became the checklist for every review.',
@@ -160,7 +160,7 @@
     { t: 'Data analysis', q: 'Where is it happening?', doing: 'Narrows down by state, month and enrollment to find patterns.', feel: 'Overloaded. Fifty states, dozens of contracts, years of data.', resp: 'State-wise Contracts and Enrollment, with filters and history.', go: 's-statewise' },
     { t: 'Root cause', q: 'Why did it drop?', doing: 'Opens one contract, then one measure, to find what pulls the rating down.', feel: 'Lowest point. Measures, cut points and CAI are hard to read in raw CMS files.', resp: 'Contract Details and Measure Details, against national averages and cut-offs.', go: 's-contract', low: true },
     { t: 'Strategic planning', q: 'What do we fix first?', doing: 'Sets goals per measure and checks what CMS will rate next.', feel: 'Regaining control once the gap to the next star is visible.', resp: 'Cut point trends and Display Measures (HEDIS and HPMS).', go: 's-display' },
-    { t: 'Implementation', q: 'How do I rally the team?', doing: 'Works with stakeholders on targeted interventions.', feel: 'Confident, if the numbers can be explained to anyone, on demand.', resp: 'The chatbot, one tap away on the main analytics screens.', go: 's-assistant' }
+    { t: 'Implementation', q: 'How do I rally the team?', doing: 'Works with stakeholders on targeted interventions.', feel: 'Confident, if the numbers can be explained to anyone, on demand.', resp: 'The chatbot, one tap away on every analytics screen.', go: 's-assistant' }
   ];
   var stagesEl = $('#stages'), detail = $('#journeyDetail');
   stages.forEach(function (s, i) {
@@ -188,6 +188,43 @@
       iaTree.setAttribute('data-show', b.getAttribute('data-show'));
     });
   });
+
+  /* ---------- IA sitemap connectors, drawn from the real box positions ---------- */
+  var sitemap = $('#sitemap');
+  if (sitemap) {
+    var svg = $('.links', sitemap);
+    var edges = [['login', 'modules'], ['modules', 'overall'], ['overall', 'state'], ['overall', 'contract'], ['state', 'contract'], ['contract', 'measure'], ['contract', 'display'], ['contract', 'enroll']];
+    var draw = function () {
+      var box = sitemap.getBoundingClientRect();
+      if (getComputedStyle(svg).display === 'none') return;
+      svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+      svg.innerHTML = edges.map(function (e) {
+        var a = $('[data-id="' + e[0] + '"]', sitemap).getBoundingClientRect();
+        var b = $('[data-id="' + e[1] + '"]', sitemap).getBoundingClientRect();
+        var vertical = Math.abs(a.left - b.left) < 4;
+        var x1, y1, x2, y2, d;
+        if (vertical) {
+          x1 = a.left - box.left + 24; y1 = a.bottom - box.top; x2 = x1; y2 = b.top - box.top;
+          d = 'M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2;
+        } else {
+          x1 = a.right - box.left; y1 = a.top + a.height / 2 - box.top; x2 = b.left - box.left; y2 = b.top + b.height / 2 - box.top;
+          var mx = (x1 + x2) / 2;
+          d = 'M' + x1 + ' ' + y1 + 'C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2;
+        }
+        return '<path data-a="' + e[0] + '" data-b="' + e[1] + '" d="' + d + '"/>';
+      }).join('');
+    };
+    var siteRO = new ResizeObserver(draw);
+    siteRO.observe(sitemap);
+    $$('.node', sitemap).forEach(function (n) {
+      var id = n.getAttribute('data-id');
+      var hot = function (on) { $$('path', svg).forEach(function (p) { if (p.getAttribute('data-a') === id || p.getAttribute('data-b') === id) p.classList.toggle('hot', on); }); };
+      n.addEventListener('mouseenter', function () { hot(true); });
+      n.addEventListener('mouseleave', function () { hot(false); });
+      n.addEventListener('focus', function () { hot(true); });
+      n.addEventListener('blur', function () { hot(false); });
+    });
+  }
 
   /* ---------- screen tabs (measure trends, HEDIS/HPMS) ---------- */
   $$('.screen-tabs').forEach(function (group) {
