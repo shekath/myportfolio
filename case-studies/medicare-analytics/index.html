@@ -4,496 +4,446 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Medicare Analytics: UX Case Study</title>
-<meta name="claude:search" content="An interactive UX case study presentation for a Medicare Star Ratings analytics product. Viewers scroll or present slide by slide through context, problem, persona, process, user journey, design principles, information architecture and annotated dashboard screens with clickable design notes and a scripted chat demo. Editorial paper-and-navy look with gold star motifs; a portfolio case study deck.">
-<meta name="description" content="UX case study: designing a Medicare Star Ratings analytics product that helps health plan Quality Managers find, understand and act on low-performing measures.">
+<meta name="claude:search" content="A UX case study presentation for Medicare Analytics, a Star Ratings analytics module of the HIP One platform. Viewers scroll or present slide by slide through context, problem, user, process, journey, principles, information architecture and annotated product screens with tabs and a scripted chatbot demo. Clean editorial layout on white and graphite with a single violet accent; a portfolio case study deck.">
+<meta name="description" content="UX case study: designing Medicare Analytics, a Star Ratings analytics module that helps health plan Quality Managers find what holds their rating back and what to fix first.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#s-cover">Skip to content</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></symbol>
-</svg>
-
 <header class="topbar">
-  <span class="title">Medicare Analytics</span>
-  <span class="chapter" id="chapter" aria-live="polite">Cover</span>
+  <a class="brand" href="#s-cover">Medicare Analytics</a>
+  <span class="chapter" id="chapter" aria-live="polite">Overview</span>
   <span class="spacer"></span>
-  <div class="star-meter" id="meter" role="img" aria-label="Story progress"></div>
-  <span class="star-meter-label" id="meterLabel">1/17</span>
+  <span class="count" id="count" aria-label="Slide position">01 / 19</span>
   <button class="btn btn-present" id="presentBtn" type="button" aria-pressed="false">Present</button>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
 </header>
 
 <main id="main">
 
-<!-- 01 COVER -->
-<section class="slide cover dark" id="s-cover" data-chapter="Cover">
+<!-- COVER -->
+<section class="slide cover" id="s-cover" data-chapter="Overview">
   <div class="wrap cover-grid">
-    <div>
-      <p class="kicker rv"><span class="num">UX case study</span> Healthcare analytics, B2B web app</p>
-      <h1>
-        <span class="mask-line"><span>From a 3.5 star</span></span>
-        <span class="mask-line"><span style="--d:1">guess to a</span></span>
-        <span class="mask-line"><span style="--d:2"><em class="gold">4 star plan.</em></span></span>
-      </h1>
-      <p class="lede rv" style="--d:3">Designing an analytics product that helps health plan Quality Managers see where their Medicare Star Rating is slipping, why, and what to fix first.</p>
-      <dl class="meta rv" style="--d:4">
-        <div><dt>My role</dt><dd><span class="placeholder">[Your role, e.g. Lead UX Designer]</span></dd></div>
-        <div><dt>Timeline</dt><dd><span class="placeholder">[REAL DATA: duration]</span></dd></div>
-        <div><dt>Team</dt><dd><span class="placeholder">[Team, e.g. PM, data, engineering]</span></dd></div>
-        <div><dt>Platform</dt><dd>Web app, HIP One module</dd></div>
+    <div class="cover-copy">
+      <p class="label rv">UX case study · Healthcare analytics · B2B web</p>
+      <h1 class="rv" style="--d:1">Medicare Analytics</h1>
+      <p class="lede rv" style="--d:2">Helping health plan Quality Managers see where their CMS Star Rating is slipping, understand why, and decide what to fix first.</p>
+      <dl class="meta rv" style="--d:3">
+        <div><dt>Role</dt><dd><span class="todo">Add your role</span></dd></div>
+        <div><dt>Timeline</dt><dd><span class="todo">Add duration</span></dd></div>
+        <div><dt>Team</dt><dd><span class="todo">Add team</span></dd></div>
+        <div><dt>Product</dt><dd>Module of the HIP One platform</dd></div>
       </dl>
     </div>
-    <div class="rv" style="--d:2">
-      <div class="big-stars" id="coverStars" aria-hidden="true"></div>
-      <div class="rating-readout">
-        <div class="val" id="coverVal">3.5</div>
-        <div class="cap">Illustrative plan rating. Press the button to see the goal.</div>
-      </div>
-      <div class="cover-hint">
-        <button class="btn" type="button" id="coverPlay">Raise the rating</button>
-      </div>
-    </div>
+    <figure class="cover-shot rv" style="--d:2">
+      <img src="assets/screens/01-overall-star-rating.webp" width="1440" height="1146" alt="Overall Star Rating dashboard from the Medicare Analytics design" fetchpriority="high">
+    </figure>
   </div>
 </section>
 
-<!-- 02 STAKES -->
-<section class="slide tint" id="s-stakes" data-chapter="01 · Why stars matter">
-  <div class="wrap">
-    <p class="kicker rv"><span class="num">01</span> Context</p>
-    <h2 class="rv" style="--d:1">Half a star is the difference between a bonus and no bonus.</h2>
-    <div class="stakes-grid">
-      <div class="rv" style="--d:2">
-        <p class="lede" style="margin-top:0">Every year CMS rates Medicare Advantage and Part D plans from 1 to 5 stars, in half-star steps, across dozens of quality measures. Plans rated 4 stars or higher qualify for Quality Bonus Payments. 5-star plans can also enroll members all year round.</p>
-        <p class="lede">So for a health plan, a star rating is not a badge. It is revenue, and it is set by measures most teams only see once a year in a spreadsheet.</p>
-        <p class="fineprint">Source: CMS Medicare Advantage and Part D Star Ratings program rules.</p>
-      </div>
-      <div class="slider-card rv" style="--d:3">
-        <label for="starSlider">Drag to set a plan's overall rating</label>
-        <div class="slider-row">
-          <input type="range" id="starSlider" min="1" max="5" step="0.5" value="3.5" aria-describedby="verdict">
-          <span class="slider-val" id="sliderVal">3.5</span>
-        </div>
-        <div class="tier" id="tier" aria-hidden="true"></div>
-        <div class="verdict" id="verdict" aria-live="polite"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 PROBLEM -->
-<section class="slide" id="s-problem" data-chapter="02 · The problem">
-  <div class="wrap problem-grid">
+<!-- CONTEXT -->
+<section class="slide" id="s-stakes" data-chapter="Context">
+  <div class="wrap split">
     <div>
-      <p class="kicker rv"><span class="num">02</span> The problem</p>
-      <blockquote class="quote-block rv" style="--d:1">A plan's lower star rating directly hits its earnings. Plans below 4 stars need help to <mark>find what to fix, and prove it worked.</mark></blockquote>
-      <p class="source rv" style="--d:2">Paraphrased from the product requirement document.</p>
+      <p class="label rv">Context</p>
+      <h2 class="rv" style="--d:1">Half a star decides the bonus.</h2>
+      <p class="body rv" style="--d:2">Every year CMS rates Medicare Advantage and Part D plans from 1 to 5 stars, in half-star steps, across dozens of quality measures. Plans at 4 stars or above qualify for Quality Bonus Payments, and 5-star plans can enroll members all year.</p>
+      <p class="body rv" style="--d:3">For a health plan, the rating is revenue. Yet the measures behind it arrive once a year, as spreadsheets.</p>
+      <p class="source rv" style="--d:4">Source: CMS Medicare Advantage and Part D Star Ratings program.</p>
     </div>
-    <ol class="friction">
-      <li class="rv" style="--d:2"><b>1</b><span><strong>Data lives in CMS spreadsheets.</strong> Yearly Excel downloads, dozens of measures, multiple contracts. Nobody reads them end to end.</span></li>
-      <li class="rv" style="--d:3"><b>2</b><span><strong>Ratings without reasons.</strong> A score says "3.5". It does not say which measures pulled it down or by how much.</span></li>
-      <li class="rv" style="--d:4"><b>3</b><span><strong>No sense of the field.</strong> Is 3.5 bad in this region? How do competitors score on the same measure?</span></li>
-      <li class="rv" style="--d:5"><b>4</b><span><strong>Analysis is slow.</strong> Turning raw measures into a plan of action takes analyst time that quality teams rarely have.</span></li>
-    </ol>
+    <div class="scale-card rv" style="--d:2">
+      <div class="scale-head">
+        <label for="starSlider">Overall plan rating</label>
+        <output id="sliderVal" for="starSlider">3.5</output>
+      </div>
+      <div class="scale" id="tier" aria-hidden="true"></div>
+      <input type="range" id="starSlider" min="1" max="5" step="0.5" value="3.5" aria-describedby="verdict">
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
   </div>
 </section>
 
-<!-- 04 PERSONA -->
-<section class="slide tint" id="s-user" data-chapter="03 · Who we designed for">
+<!-- PROBLEM -->
+<section class="slide" id="s-problem" data-chapter="Problem">
   <div class="wrap">
-    <p class="kicker rv"><span class="num">03</span> The user</p>
+    <p class="label rv">Problem</p>
+    <p class="statement rv" style="--d:1">A low rating hits a plan's earnings directly. Plans below 4 stars need to <u>find what to fix, and prove it worked.</u></p>
+    <p class="source rv" style="--d:2">Paraphrased from the product requirement document.</p>
+    <div class="cols4">
+      <div class="rv" style="--d:2"><h3>Data in spreadsheets</h3><p>Yearly CMS downloads, dozens of measures, many contracts. Nobody reads them end to end.</p></div>
+      <div class="rv" style="--d:3"><h3>Ratings without reasons</h3><p>A score says 3.5. It does not say which measures pulled it down, or by how much.</p></div>
+      <div class="rv" style="--d:4"><h3>No sense of the field</h3><p>Is 3.5 bad in this state? How does the national average score the same measure?</p></div>
+      <div class="rv" style="--d:5"><h3>Slow analysis</h3><p>Turning raw measures into an action plan takes analyst time quality teams rarely have.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- USER -->
+<section class="slide soft" id="s-user" data-chapter="User">
+  <div class="wrap">
+    <p class="label rv">User</p>
     <h2 class="rv" style="--d:1">One person owns the rating. Everyone else owns a piece of it.</h2>
     <div class="persona">
-      <div class="persona-card rv" style="--d:2">
-        <div class="avatar" aria-hidden="true">QM</div>
-        <h3>The Quality Manager</h3>
-        <p>Proto-persona built from the PRD user journey and stakeholder input. Accountable for the plan's Star Rating, works with clinical, pharmacy, member services and compliance teams.</p>
+      <div class="persona-id rv" style="--d:2">
+        <div class="mono" aria-hidden="true">QM</div>
+        <h3>Quality Manager</h3>
+        <p>Proto-persona built from the PRD user journey. Accountable for the plan's Star Rating; works with clinical, pharmacy, member services and compliance teams.</p>
       </div>
-      <div class="persona-cols">
-        <div class="rv" style="--d:3">
-          <h4>Goals</h4>
-          <ul>
-            <li>Know the current rating of every contract at a glance</li>
-            <li>Find the measures pulling the rating down</li>
-            <li>Benchmark against competitors and national cut points</li>
-            <li>Turn findings into a plan stakeholders will act on</li>
-          </ul>
-        </div>
-        <div class="rv" style="--d:4">
-          <h4>Frustrations</h4>
-          <ul>
-            <li>Raw CMS files, no visual story</li>
-            <li>Cut points shift every year, so "good" keeps moving</li>
-            <li>Root cause work depends on analysts</li>
-            <li>Hard to explain to leadership why a measure matters</li>
-          </ul>
-        </div>
-        <blockquote class="persona-quote rv" style="--d:5">Job to be done: "Show me which measures to fix before the next measurement year, and give me the evidence to get my teams moving."</blockquote>
+      <div class="rv" style="--d:3">
+        <h4>Goals</h4>
+        <ul>
+          <li>Know every contract's rating at a glance</li>
+          <li>Find the measures pulling the rating down</li>
+          <li>Compare against national averages and cut points</li>
+          <li>Turn findings into a plan teams act on</li>
+        </ul>
+      </div>
+      <div class="rv" style="--d:4">
+        <h4>Frustrations</h4>
+        <ul>
+          <li>Raw CMS files with no visual story</li>
+          <li>Cut points shift every year</li>
+          <li>Root cause work depends on analysts</li>
+          <li>Hard to explain a measure to leadership</li>
+        </ul>
       </div>
     </div>
+    <p class="jtbd rv" style="--d:5"><span>Job to be done</span>Show me which measures to fix before the next measurement year, and give me the evidence to get my teams moving.</p>
   </div>
 </section>
 
-<!-- 05 PROCESS -->
-<section class="slide dark" id="s-process" data-chapter="04 · How I worked">
+<!-- PROCESS -->
+<section class="slide ink" id="s-process" data-chapter="Process">
   <div class="wrap">
-    <p class="kicker rv"><span class="num">04</span> Process</p>
-    <h2 class="rv" style="--d:1">Five phases, and a lot of looping between them.</h2>
+    <p class="label rv">Process</p>
+    <h2 class="rv" style="--d:1">Five phases, with a lot of looping between them.</h2>
     <div class="track rv" style="--d:2">
-      <div class="track-line" aria-hidden="true"></div>
-      <div class="track-fill" id="trackFill" aria-hidden="true"></div>
+      <div class="track-line" aria-hidden="true"><i id="trackFill"></i></div>
       <div class="track-steps" role="tablist" aria-label="Design process phases" id="trackSteps"></div>
     </div>
     <div class="track-panel" id="trackPanel" role="tabpanel" aria-live="polite"></div>
   </div>
 </section>
 
-<!-- 06 JOURNEY -->
-<section class="slide tint" id="s-journey" data-chapter="05 · The journey">
+<!-- JOURNEY -->
+<section class="slide" id="s-journey" data-chapter="Journey">
   <div class="wrap">
-    <p class="kicker rv"><span class="num">05</span> User journey</p>
-    <h2 class="rv" style="--d:1">The rating drops where the questions get harder.</h2>
-    <p class="lede rv" style="--d:2">The PRD describes five stages. Mapping what the Quality Manager feels at each one showed where the product had to work hardest. Select a stage.</p>
+    <p class="label rv">User journey</p>
+    <h2 class="rv" style="--d:1">Confidence drops where the questions get harder.</h2>
+    <p class="body rv" style="--d:2">The PRD describes five stages. Mapping how the Quality Manager feels at each one showed where the product had to work hardest.</p>
     <div class="journey">
-      <svg class="curve" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">
-        <path class="area" d="M100 60 C 200 60, 220 95, 300 95 S 420 130, 500 130 S 620 70, 700 70 S 820 30, 900 30 L 900 150 L 100 150 Z"/>
-        <path class="emo" d="M100 60 C 200 60, 220 95, 300 95 S 420 130, 500 130 S 620 70, 700 70 S 820 30, 900 30"/>
-        <circle cx="100" cy="60" r="7"/><circle cx="300" cy="95" r="7"/><circle class="low" cx="500" cy="130" r="7"/><circle cx="700" cy="70" r="7"/><circle cx="900" cy="30" r="7"/>
-        <text x="0" y="22">Confident</text><text x="0" y="146">Stuck</text>
+      <svg class="curve" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="0" y1="20" x2="1000" y2="20" class="grid"/><line x1="0" y1="130" x2="1000" y2="130" class="grid"/>
+        <path class="emo" d="M100 55 C 200 55, 220 88, 300 88 S 420 122, 500 122 S 620 66, 700 66 S 820 28, 900 28"/>
       </svg>
+      <div class="curve-labels" aria-hidden="true"><span>Confident</span><span>Stuck</span></div>
       <div class="stages" id="stages"></div>
       <div class="journey-detail" id="journeyDetail" aria-live="polite"></div>
     </div>
   </div>
 </section>
 
-<!-- 07 PRINCIPLES -->
-<section class="slide" id="s-principles" data-chapter="06 · Design principles">
+<!-- PRINCIPLES -->
+<section class="slide soft" id="s-principles" data-chapter="Principles">
   <div class="wrap">
-    <p class="kicker rv"><span class="num">06</span> From insight to principle</p>
+    <p class="label rv">Design principles</p>
     <h2 class="rv" style="--d:1">Four rules every screen had to pass.</h2>
     <div class="principles">
-      <article class="principle rv" style="--d:2">
-        <p class="hmw">How might we tell a Quality Manager where they stand in five seconds?</p>
-        <h3>Lead with the verdict.</h3>
-        <p>Overall rating, high and low performers, and enrollment sit above the fold. Detail comes after the answer, not before it.</p>
-      </article>
-      <article class="principle rv" style="--d:3">
-        <p class="hmw">How might we make a score mean something?</p>
-        <h3>No number without a neighbor.</h3>
-        <p>Every metric is shown next to a cut point, last year, or a competitor.</p>
-      </article>
-      <article class="principle rv" style="--d:4">
-        <p class="hmw">How might we get from "what" to "why" without an analyst?</p>
-        <h3>Every chart is a door.</h3>
-        <p>Overview, then state, then contract, then measure. Every card and row leads somewhere; no screen is a dead end.</p>
-      </article>
-      <article class="principle rv" style="--d:5">
-        <p class="hmw">How might we answer the question that is not on any dashboard?</p>
-        <h3>Ask instead of hunt.</h3>
-        <p>A chatbot button on every screen answers questions over the same CMS data, for the moments no dashboard covers.</p>
-      </article>
+      <article class="rv" style="--d:2"><p class="hmw">How might we tell a Quality Manager where they stand in five seconds?</p><h3>Lead with the verdict.</h3><p>Ratings, high and low performers and enrollment sit above the fold. Detail comes after the answer.</p></article>
+      <article class="rv" style="--d:3"><p class="hmw">How might we make a score mean something?</p><h3>No number without a neighbor.</h3><p>Every metric sits next to a cut point, a national average or last year.</p></article>
+      <article class="rv" style="--d:4"><p class="hmw">How might we get from what to why without an analyst?</p><h3>Every screen leads somewhere.</h3><p>Overview, then state, then contract, then measure. No dead ends.</p></article>
+      <article class="rv" style="--d:5"><p class="hmw">How might we answer the question no dashboard covers?</p><h3>Help is one tap away.</h3><p>A chatbot entry sits on every screen, over the same CMS data.</p></article>
     </div>
   </div>
 </section>
 
-<!-- 08 IA -->
-<section class="slide tint" id="s-ia" data-chapter="07 · Information architecture">
+<!-- IA -->
+<section class="slide" id="s-ia" data-chapter="Information architecture">
   <div class="wrap">
     <div class="ia-head">
       <div>
-        <p class="kicker rv"><span class="num">07</span> Information architecture</p>
-        <h2 class="rv" style="--d:1">One intent per dashboard.</h2>
+        <p class="label rv">Information architecture</p>
+        <h2 class="rv" style="--d:1">One intent per screen.</h2>
       </div>
-      <div class="seg rv" style="--d:2" role="group" aria-label="Filter by release">
+      <div class="seg rv" style="--d:2" role="group" aria-label="Filter by status">
         <button type="button" data-show="all" aria-pressed="true">All</button>
         <button type="button" data-show="p1" aria-pressed="false">Designed</button>
-        <button type="button" data-show="next" aria-pressed="false">Later phases</button>
+        <button type="button" data-show="next" aria-pressed="false">Roadmap</button>
       </div>
     </div>
-    <p class="lede rv" style="--d:2">The PRD lists the Quality Manager's intents. I mapped each intent to one screen, so the navigation reads like the questions users already ask. Six are designed; the rest are on the roadmap.</p>
+    <p class="body rv" style="--d:2">The PRD lists the Quality Manager's intents. I mapped each to one screen, so navigation reads like the questions users already ask. Six are designed; the rest are on the roadmap.</p>
     <div class="ia-tree rv" style="--d:3" id="iaTree" data-show="all">
       <div class="ia-root">Medicare Analytics<small>CMS data ingested monthly or yearly</small></div>
       <div class="ia-nodes">
-        <div class="ia-node p1"><span class="tag">Designed</span><strong>Overall Star Rating</strong><span>Where do we stand?</span></div>
-        <div class="ia-node p1"><span class="tag">Designed</span><strong>State-wise Contracts</strong><span>Is it one state or all?</span></div>
-        <div class="ia-node p1"><span class="tag">Designed</span><strong>Enrollment</strong><span>Where are our members?</span></div>
-        <div class="ia-node p1"><span class="tag">Designed</span><strong>Contract Details</strong><span>Why this rating?</span></div>
-        <div class="ia-node p1"><span class="tag">Designed</span><strong>Measure Details</strong><span>Which measure, how far to the next star?</span></div>
-        <div class="ia-node p1"><span class="tag">Designed</span><strong>Display Measures (HEDIS, HPMS)</strong><span>What is CMS rating next?</span></div>
-        <div class="ia-node next"><span class="tag">Later</span><strong>Competitor Comparison</strong><span>How do we compare?</span></div>
-        <div class="ia-node next"><span class="tag">Later</span><strong>Member Satisfaction</strong><span>What are members telling us?</span></div>
-        <div class="ia-node next"><span class="tag">Later</span><strong>Improvement Progress</strong><span>Are our initiatives working?</span></div>
-        <div class="ia-node next"><span class="tag">Later</span><strong>Financial Implications</strong><span>What is a star worth?</span></div>
-        <div class="ia-node next"><span class="tag">Later</span><strong>Health Outcomes</strong><span>Is care getting better?</span></div>
-        <div class="ia-node next"><span class="tag">Later</span><strong>Compliance Monitoring</strong><span>Are we on track with CMS?</span></div>
+        <div class="ia-node p1"><strong>Overall Star Rating</strong><span>Where do we stand?</span></div>
+        <div class="ia-node p1"><strong>State-wise Contracts</strong><span>Is it one state or all?</span></div>
+        <div class="ia-node p1"><strong>Enrollment</strong><span>Where are our members?</span></div>
+        <div class="ia-node p1"><strong>Contract Details</strong><span>Why this rating?</span></div>
+        <div class="ia-node p1"><strong>Measure Details</strong><span>How far to the next star?</span></div>
+        <div class="ia-node p1"><strong>Display Measures</strong><span>What will CMS rate next?</span></div>
+        <div class="ia-node next"><strong>Competitor Comparison</strong><span>How do we compare?</span></div>
+        <div class="ia-node next"><strong>Member Satisfaction</strong><span>What are members telling us?</span></div>
+        <div class="ia-node next"><strong>Improvement Progress</strong><span>Are initiatives working?</span></div>
+        <div class="ia-node next"><strong>Financial Implications</strong><span>What is a star worth?</span></div>
+        <div class="ia-node next"><strong>Health Outcomes</strong><span>Is care getting better?</span></div>
+        <div class="ia-node next"><strong>Compliance Monitoring</strong><span>Are we on track with CMS?</span></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- SCREEN: ONE MODULE IN A BIGGER PLATFORM -->
-<section class="slide screen-slide tint" id="s-platform" data-chapter="08 · Where it lives">
+<section class="slide screen-slide" id="s-platform" data-chapter="Where it lives">
   <div class="wrap">
-    <div class="story">
-      <p class="kicker rv"><span class="num">08</span> Entry point</p>
-      <h2 class="rv" style="--d:1">One module in a bigger platform</h2>
-      <p class="q rv" style="--d:2">"I already live in HIP One. Don't make me learn another tool."</p>
-      <p class="rv" style="--d:3">Medicare Analytics ships as a module of the HIP One operations platform, next to Medical Bill Review and Medical Record Request.</p>
-      <p class="rv pin-hint" style="--d:3">Tap the numbered pins. Scroll inside the screen to see all of it.</p>
-      <div class="notes-out" aria-live="polite" data-notes-for="plat"><strong>Fit the platform.</strong>Same header, left rail, breadcrumb and chatbot entry as every other HIP One module, so there is nothing new to learn.</div>
-    </div>
-    <figure class="frame" style="margin:0">
-      <div class="frame-bar"><i></i><i></i><i></i><span class="url">HIP One / Operations</span><span class="sample">Figma design</span></div>
-      <div class="frame-body scroll" data-notes="plat" tabindex="0" aria-label="One module in a bigger platform screen, scrollable">
+    <figure class="stage-shot">
+      
+      <div class="screen" data-notes="plat" tabindex="0" aria-label="One module in a bigger platform screen. Scroll to see all of it.">
         <div class="shot">
           <img src="assets/screens/00-hip-one-modules.webp" width="1440" height="772" alt="HIP One Operations module picker with Medical Bill Review, Medicare Analytics and Medical Record Request" loading="lazy" decoding="async">
-          <button class="pin" type="button" style="left:57.6%;top:33.4%;--d:0" data-title="One click in" data-note="Users pick Medicare Analytics from the Operations module picker after signing in. No separate login or URL.">1</button><button class="pin" type="button" style="left:4.2%;top:23.3%;--d:1" data-title="Shared navigation" data-note="The left rail switches between HIP One products. Medicare Analytics keeps it, so the module feels native.">2</button>
+          <button class="pin" type="button" style="left:57.6%;top:33.4%" data-i="0" aria-label="Note 1: One click in">1</button><button class="pin" type="button" style="left:4.2%;top:23.3%" data-i="1" aria-label="Note 2: Shared navigation">2</button>
         </div>
       </div>
     </figure>
+    <div class="notes">
+      <p class="label rv">Entry point</p>
+      <h2 class="rv" style="--d:1">One module in a bigger platform</h2>
+      <p class="q rv" style="--d:2">"I already live in HIP One. Don't make me learn another tool."</p>
+      <p class="body rv" style="--d:3"><strong>Fit the platform.</strong> Medicare Analytics ships as a module of the HIP One operations platform, next to Medical Bill Review and Medical Record Request. Same header, left rail, breadcrumb and chatbot entry as every other HIP One module, so there is nothing new to learn.</p>
+      <ol class="annots rv" style="--d:4" data-notes-for="plat"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>One click in.</strong> Users pick Medicare Analytics from the Operations module picker after signing in. No separate login or URL.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Shared navigation.</strong> The left rail switches between HIP One products. Medicare Analytics keeps it, so the module feels native.</span></button></li></ol>
+    </div>
   </div>
 </section>
 
 <!-- SCREEN: OVERALL STAR RATING -->
-<section class="slide screen-slide flip" id="s-dashboard" data-chapter="09 · Stage 1: Initial assessment">
+<section class="slide screen-slide" id="s-dashboard" data-chapter="Stage 1: Initial assessment">
   <div class="wrap">
-    <div class="story">
-      <p class="kicker rv"><span class="num">09</span> Initial assessment</p>
-      <h2 class="rv" style="--d:1">Overall Star Rating</h2>
-      <p class="q rv" style="--d:2">"Where do we stand, across every contract, right now?"</p>
+    <figure class="stage-shot">
       
-      <p class="rv pin-hint" style="--d:3">Tap the numbered pins. Scroll inside the screen to see all of it.</p>
-      <div class="notes-out" aria-live="polite" data-notes-for="dash"><strong>Lead with the verdict.</strong>Six KPI cards answer "how many contracts are at risk?" before anything else.</div>
-    </div>
-    <figure class="frame" style="margin:0">
-      <div class="frame-bar"><i></i><i></i><i></i><span class="url">HIP One / Medicare Analytics / Star Rating Overview</span><span class="sample">Figma design</span></div>
-      <div class="frame-body scroll" data-notes="dash" tabindex="0" aria-label="Overall Star Rating screen, scrollable">
+      <div class="screen" data-notes="dash" tabindex="0" aria-label="Overall Star Rating screen. Scroll to see all of it.">
         <div class="shot">
           <img src="assets/screens/01-overall-star-rating.webp" width="1440" height="1146" alt="Overall Star Rating dashboard with KPI cards, a US enrollment map and a contracts table" loading="lazy" decoding="async">
-          <button class="pin" type="button" style="left:15.6%;top:38.4%;--d:0" data-title="Verdict first" data-note="High and low performing contract counts carry a green up arrow or a red down arrow, so the risk reads in one glance.">1</button><button class="pin" type="button" style="left:48.6%;top:21.8%;--d:1" data-title="Where, at a glance" data-note="A US map colors each state by enrollment level: high, moderate or low. Red states are where to look first.">2</button><button class="pin" type="button" style="left:87.8%;top:20.9%;--d:2" data-title="Map and list together" data-note="The state list beside the map pairs each state with an enrollment bar, so the map has numbers behind it.">3</button><button class="pin" type="button" style="left:53.1%;top:66.1%;--d:3" data-title="Stars, not decimals" data-note="Ratings show as stars plus the number, with a trend arrow when the rating moved, because that is how CMS and leadership talk about them.">4</button><button class="pin" type="button" style="left:97.1%;top:18.8%;--d:4" data-title="Help is one tap away" data-note="The chatbot button sits top right on every screen, beside the year filter.">5</button>
+          <button class="pin" type="button" style="left:15.6%;top:38.4%" data-i="0" aria-label="Note 1: Verdict first">1</button><button class="pin" type="button" style="left:48.6%;top:21.8%" data-i="1" aria-label="Note 2: Where, at a glance">2</button><button class="pin" type="button" style="left:87.8%;top:20.9%" data-i="2" aria-label="Note 3: Map and list together">3</button><button class="pin" type="button" style="left:53.1%;top:66.1%" data-i="3" aria-label="Note 4: Stars, not decimals">4</button><button class="pin" type="button" style="left:97.1%;top:18.8%" data-i="4" aria-label="Note 5: Help is one tap away">5</button>
         </div>
       </div>
     </figure>
+    <div class="notes">
+      <p class="label rv">Stage 1 · Initial assessment</p>
+      <h2 class="rv" style="--d:1">Overall Star Rating</h2>
+      <p class="q rv" style="--d:2">"Where do we stand, across every contract, right now?"</p>
+      <p class="body rv" style="--d:3"><strong>Lead with the verdict.</strong> Six KPI cards answer &quot;how many contracts are at risk?&quot; before anything else.</p>
+      <ol class="annots rv" style="--d:4" data-notes-for="dash"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Verdict first.</strong> High and low performing contract counts carry a green up arrow or a red down arrow, so the risk reads in one glance.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Where, at a glance.</strong> A US map colors each state by enrollment level: high, moderate or low. Red states are where to look first.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Map and list together.</strong> The state list beside the map pairs each state with an enrollment bar, so the map has numbers behind it.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Stars, not decimals.</strong> Ratings show as stars plus the number, with a trend arrow when the rating moved, because that is how CMS and leadership talk about them.</span></button></li><li><button type="button" class="annot" data-i="4"><b>5</b><span><strong>Help is one tap away.</strong> The chatbot button sits top right on every screen, beside the year filter.</span></button></li></ol>
+    </div>
   </div>
 </section>
 
 <!-- SCREEN: STATE-WISE CONTRACTS -->
-<section class="slide screen-slide tint" id="s-statewise" data-chapter="10 · Stage 2: Data analysis">
+<section class="slide screen-slide" id="s-statewise" data-chapter="Stage 2: Data analysis">
   <div class="wrap">
-    <div class="story">
-      <p class="kicker rv"><span class="num">10</span> Data analysis, by state</p>
-      <h2 class="rv" style="--d:1">State-wise Contracts</h2>
-      <p class="q rv" style="--d:2">"Is this a problem everywhere, or in one state?"</p>
+    <figure class="stage-shot">
       
-      <p class="rv pin-hint" style="--d:3">Tap the numbered pins. Scroll inside the screen to see all of it.</p>
-      <div class="notes-out" aria-live="polite" data-notes-for="state"><strong>Every chart is a door.</strong>Pick a state from the map or the dropdown and the whole page narrows to it.</div>
-    </div>
-    <figure class="frame" style="margin:0">
-      <div class="frame-bar"><i></i><i></i><i></i><span class="url">HIP One / Medicare Analytics / Statewise Contracts</span><span class="sample">Figma design</span></div>
-      <div class="frame-body scroll" data-notes="state" tabindex="0" aria-label="State-wise Contracts screen, scrollable">
+      <div class="screen" data-notes="state" tabindex="0" aria-label="State-wise Contracts screen. Scroll to see all of it.">
         <div class="shot">
           <img src="assets/screens/02-statewise-contracts.webp" width="1440" height="1152" alt="State-wise contracts with monthly bars for enrollment, contracts, high and low performance, and a contracts table" loading="lazy" decoding="async">
-          <button class="pin" type="button" style="left:12.9%;top:12.6%;--d:0" data-title="State in focus" data-note="State and contract search sit together at the top, so users can go from &quot;Alaska&quot; to one contract in two steps.">1</button><button class="pin" type="button" style="left:95.5%;top:20.8%;--d:1" data-title="Time range on demand" data-note="Historical Data switches between past 5 years, past 10 years or all data, without leaving the page.">2</button><button class="pin" type="button" style="left:61.1%;top:48.3%;--d:2" data-title="Four series, one axis" data-note="Enrollment, total contracts, high and low performers share one monthly chart, so a spike in low performers is visible against volume.">3</button><button class="pin" type="button" style="left:86.8%;top:66.4%;--d:3" data-title="Same table, everywhere" data-note="The contracts table matches the overview, so the user already knows how to read it.">4</button>
+          <button class="pin" type="button" style="left:12.9%;top:12.6%" data-i="0" aria-label="Note 1: State in focus">1</button><button class="pin" type="button" style="left:95.5%;top:20.8%" data-i="1" aria-label="Note 2: Time range on demand">2</button><button class="pin" type="button" style="left:61.1%;top:48.3%" data-i="2" aria-label="Note 3: Four series, one axis">3</button><button class="pin" type="button" style="left:86.8%;top:66.4%" data-i="3" aria-label="Note 4: Same table, everywhere">4</button>
         </div>
       </div>
     </figure>
+    <div class="notes">
+      <p class="label rv">Stage 2 · Data analysis</p>
+      <h2 class="rv" style="--d:1">State-wise Contracts</h2>
+      <p class="q rv" style="--d:2">"Is this a problem everywhere, or in one state?"</p>
+      <p class="body rv" style="--d:3"><strong>Every chart is a door.</strong> Pick a state from the map or the dropdown and the whole page narrows to it.</p>
+      <ol class="annots rv" style="--d:4" data-notes-for="state"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>State in focus.</strong> State and contract search sit together at the top, so users can go from &quot;Alaska&quot; to one contract in two steps.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Time range on demand.</strong> Historical Data switches between past 5 years, past 10 years or all data, without leaving the page.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Four series, one axis.</strong> Enrollment, total contracts, high and low performers share one monthly chart, so a spike in low performers is visible against volume.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Same table, everywhere.</strong> The contracts table matches the overview, so the user already knows how to read it.</span></button></li></ol>
+    </div>
   </div>
 </section>
 
 <!-- SCREEN: ENROLLMENT -->
-<section class="slide screen-slide flip" id="s-enrollment" data-chapter="11 · Stage 2: Data analysis">
+<section class="slide screen-slide" id="s-enrollment" data-chapter="Stage 2: Data analysis">
   <div class="wrap">
-    <div class="story">
-      <p class="kicker rv"><span class="num">11</span> Data analysis, by member</p>
-      <h2 class="rv" style="--d:1">Enrollment</h2>
-      <p class="q rv" style="--d:2">"Where are our members, and where are we losing them?"</p>
+    <figure class="stage-shot">
       
-      <p class="rv pin-hint" style="--d:3">Tap the numbered pins. Scroll inside the screen to see all of it.</p>
-      <div class="notes-out" aria-live="polite" data-notes-for="enr"><strong>No number without a neighbor.</strong>Total enrollment is shown next to the highest and lowest states, so the total has context.</div>
-    </div>
-    <figure class="frame" style="margin:0">
-      <div class="frame-bar"><i></i><i></i><i></i><span class="url">HIP One / Medicare Analytics / Enrollment</span><span class="sample">Figma design</span></div>
-      <div class="frame-body scroll" data-notes="enr" tabindex="0" aria-label="Enrollment screen, scrollable">
+      <div class="screen" data-notes="enr" tabindex="0" aria-label="Enrollment screen. Scroll to see all of it.">
         <div class="shot">
           <img src="assets/screens/03-enrollment.webp" width="1440" height="1307" alt="Enrollment screen with a US map, enrollment summary cards, monthly bars and a state-wise enrollment table" loading="lazy" decoding="async">
-          <button class="pin" type="button" style="left:48.6%;top:39.8%;--d:0" data-title="Hover for the number" data-note="Hovering a state shows its total enrollments in a tooltip, and the lowest state is flagged in red.">1</button><button class="pin" type="button" style="left:81.6%;top:19.9%;--d:1" data-title="Extremes up front" data-note="Highest and lowest enrollment states sit beside the total, which is where conversations with leadership start.">2</button><button class="pin" type="button" style="left:66.7%;top:36.0%;--d:2" data-title="Seasonality" data-note="Monthly bars show when enrollment moves during the year, for the selected contract and year.">3</button><button class="pin" type="button" style="left:86.9%;top:53.6%;--d:3" data-title="Filter without losing your place" data-note="State and county filters are searchable multi-select lists, so analysts can build their own cut of the table.">4</button>
+          <button class="pin" type="button" style="left:48.6%;top:39.8%" data-i="0" aria-label="Note 1: Hover for the number">1</button><button class="pin" type="button" style="left:81.6%;top:19.9%" data-i="1" aria-label="Note 2: Extremes up front">2</button><button class="pin" type="button" style="left:66.7%;top:36.0%" data-i="2" aria-label="Note 3: Seasonality">3</button><button class="pin" type="button" style="left:86.9%;top:53.6%" data-i="3" aria-label="Note 4: Filter without losing your place">4</button>
         </div>
       </div>
     </figure>
+    <div class="notes">
+      <p class="label rv">Stage 2 · Data analysis</p>
+      <h2 class="rv" style="--d:1">Enrollment</h2>
+      <p class="q rv" style="--d:2">"Where are our members, and where are we losing them?"</p>
+      <p class="body rv" style="--d:3"><strong>No number without a neighbor.</strong> Total enrollment is shown next to the highest and lowest states, so the total has context.</p>
+      <ol class="annots rv" style="--d:4" data-notes-for="enr"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Hover for the number.</strong> Hovering a state shows its total enrollments in a tooltip, and the lowest state is flagged in red.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Extremes up front.</strong> Highest and lowest enrollment states sit beside the total, which is where conversations with leadership start.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Seasonality.</strong> Monthly bars show when enrollment moves during the year, for the selected contract and year.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Filter without losing your place.</strong> State and county filters are searchable multi-select lists, so analysts can build their own cut of the table.</span></button></li></ol>
+    </div>
   </div>
 </section>
 
 <!-- SCREEN: CONTRACT DETAILS -->
-<section class="slide screen-slide tint" id="s-contract" data-chapter="12 · Stage 3: Root cause">
+<section class="slide screen-slide" id="s-contract" data-chapter="Stage 3: Root cause">
   <div class="wrap">
-    <div class="story">
-      <p class="kicker rv"><span class="num">12</span> Root cause, one contract</p>
-      <h2 class="rv" style="--d:1">Contract Details</h2>
-      <p class="q rv" style="--d:2">"Why is this contract at 3.5 stars?"</p>
+    <figure class="stage-shot">
       
-      <p class="rv pin-hint" style="--d:3">Tap the numbered pins. Scroll inside the screen to see all of it.</p>
-      <div class="notes-out" aria-live="polite" data-notes-for="con"><strong>Every chart is a door.</strong>From the contract, three cards lead to measures, display measures and enrollment.</div>
-    </div>
-    <figure class="frame" style="margin:0">
-      <div class="frame-bar"><i></i><i></i><i></i><span class="url">HIP One / Medicare Analytics / Contract Details</span><span class="sample">Figma design</span></div>
-      <div class="frame-body scroll" data-notes="con" tabindex="0" aria-label="Contract Details screen, scrollable">
+      <div class="screen" data-notes="con" tabindex="0" aria-label="Contract Details screen. Scroll to see all of it.">
         <div class="shot">
           <img src="assets/screens/04-contract-details.webp" width="1440" height="1608" alt="Contract details with rating cards, Part C and Part D stars, CAI values, disenrollment reasons and a historical rating chart" loading="lazy" decoding="async">
-          <button class="pin" type="button" style="left:16.1%;top:14.4%;--d:0" data-title="Contract in three numbers" data-note="Overall rating, total enrollments and states covered, each on a colored card so they read as a set.">1</button><button class="pin" type="button" style="left:29.2%;top:28.0%;--d:1" data-title="Next step is always visible" data-note="Measure Details, Display Measures and Enrollment are one click away. The user never hits a dead end.">2</button><button class="pin" type="button" style="left:70.1%;top:18.1%;--d:2" data-title="Part C, Part D, overall" data-note="The three star values sit side by side, which shows at once which part pulls the overall down.">3</button><button class="pin" type="button" style="left:90.3%;top:14.0%;--d:3" data-title="Status in plain words" data-note="A High Performance badge with a trend arrow labels the contract before the user reads a number.">4</button><button class="pin" type="button" style="left:20.8%;top:50.7%;--d:4" data-title="Why members leave" data-note="Disenrollment reasons from CMS are shown as percentages in red cards, so the biggest reason stands out.">5</button><button class="pin" type="button" style="left:88.2%;top:77.7%;--d:5" data-title="Against the national average" data-note="Historical contract rating is drawn against the national average star rating since 2012.">6</button>
+          <button class="pin" type="button" style="left:16.1%;top:14.4%" data-i="0" aria-label="Note 1: Contract in three numbers">1</button><button class="pin" type="button" style="left:29.2%;top:28.0%" data-i="1" aria-label="Note 2: Next step is always visible">2</button><button class="pin" type="button" style="left:70.1%;top:18.1%" data-i="2" aria-label="Note 3: Part C, Part D, overall">3</button><button class="pin" type="button" style="left:90.3%;top:14.0%" data-i="3" aria-label="Note 4: Status in plain words">4</button><button class="pin" type="button" style="left:20.8%;top:50.7%" data-i="4" aria-label="Note 5: Why members leave">5</button><button class="pin" type="button" style="left:88.2%;top:77.7%" data-i="5" aria-label="Note 6: Against the national average">6</button>
         </div>
       </div>
     </figure>
+    <div class="notes">
+      <p class="label rv">Stage 3 · Root cause</p>
+      <h2 class="rv" style="--d:1">Contract Details</h2>
+      <p class="q rv" style="--d:2">"Why is this contract at 3.5 stars?"</p>
+      <p class="body rv" style="--d:3"><strong>Every chart is a door.</strong> From the contract, three cards lead to measures, display measures and enrollment.</p>
+      <ol class="annots rv" style="--d:4" data-notes-for="con"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Contract in three numbers.</strong> Overall rating, total enrollments and states covered, each on a colored card so they read as a set.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Next step is always visible.</strong> Measure Details, Display Measures and Enrollment are one click away. The user never hits a dead end.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Part C, Part D, overall.</strong> The three star values sit side by side, which shows at once which part pulls the overall down.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Status in plain words.</strong> A High Performance badge with a trend arrow labels the contract before the user reads a number.</span></button></li><li><button type="button" class="annot" data-i="4"><b>5</b><span><strong>Why members leave.</strong> Disenrollment reasons from CMS are shown as percentages in red cards, so the biggest reason stands out.</span></button></li><li><button type="button" class="annot" data-i="5"><b>6</b><span><strong>Against the national average.</strong> Historical contract rating is drawn against the national average star rating since 2012.</span></button></li></ol>
+    </div>
   </div>
 </section>
 
 <!-- SCREEN: MEASURE DETAILS -->
-<section class="slide screen-slide flip dark" id="s-measures" data-chapter="13 · Stage 3: Root cause">
+<section class="slide screen-slide" id="s-measures" data-chapter="Stage 3: Root cause">
   <div class="wrap">
-    <div class="story">
-      <p class="kicker rv"><span class="num">13</span> Root cause, one measure</p>
-      <h2 class="rv" style="--d:1">Measure Details</h2>
-      <p class="q rv" style="--d:2">"Which measure is dragging us down, and how far are we from the next star?"</p>
-      <div class="seg screen-tabs rv" style="--d:3" role="group" aria-label="Switch screen state"><button type="button" class="screen-tab" data-src="assets/screens/05-measure-details-score.webp" data-caption="Contract measure score trend: yearly score as bars." aria-pressed="false">Score trend</button><button type="button" class="screen-tab" data-src="assets/screens/05-measure-details-stars.webp" data-caption="Contract measure star trend: stars per year as a line." aria-pressed="false">Star trend</button><button type="button" class="screen-tab" data-src="assets/screens/05-measure-details-cutpoints.webp" data-caption="Cut point trend: the 2 to 5 star thresholds over the years." aria-pressed="true">Cut point trend</button></div><p class="tab-caption" aria-live="polite">Cut point trend: the 2 to 5 star thresholds over the years.</p>
-      <p class="rv pin-hint" style="--d:3">Tap the numbered pins. Scroll inside the screen to see all of it.</p>
-      <div class="notes-out" aria-live="polite" data-notes-for="meas"><strong>No number without a neighbor.</strong>The measure star sits next to the national average, and the score sits on the CMS cut-off bar.</div>
-    </div>
-    <figure class="frame" style="margin:0">
-      <div class="frame-bar"><i></i><i></i><i></i><span class="url">HIP One / Medicare Analytics / Measure Details</span><span class="sample">Figma design</span></div>
-      <div class="frame-body scroll" data-notes="meas" tabindex="0" aria-label="Measure Details screen, scrollable">
+    <figure class="stage-shot">
+      <div class="tabs-row"><div class="seg screen-tabs" role="group" aria-label="Switch screen state"><button type="button" class="screen-tab" data-src="assets/screens/05-measure-details-score.webp" data-caption="Contract measure score trend: yearly score as bars." aria-pressed="false">Score trend</button><button type="button" class="screen-tab" data-src="assets/screens/05-measure-details-stars.webp" data-caption="Contract measure star trend: stars per year as a line." aria-pressed="false">Star trend</button><button type="button" class="screen-tab" data-src="assets/screens/05-measure-details-cutpoints.webp" data-caption="Cut point trend: the 2 to 5 star thresholds over the years." aria-pressed="true">Cut point trend</button></div><p class="tab-caption" aria-live="polite">Cut point trend: the 2 to 5 star thresholds over the years.</p></div>
+      <div class="screen" data-notes="meas" tabindex="0" aria-label="Measure Details screen. Scroll to see all of it.">
         <div class="shot">
           <img src="assets/screens/05-measure-details-cutpoints.webp" width="1440" height="1283" alt="Measure details with a Part C and Part D sunburst, star and score cards, a cut-off bar and a historical trend chart" loading="lazy" decoding="async">
-          <button class="pin" type="button" style="left:23.6%;top:34.7%;--d:0" data-title="All measures in one wheel" data-note="The sunburst groups every measure under Part C or Part D and its domain. Select a slice to load that measure.">1</button><button class="pin" type="button" style="left:69.4%;top:26.7%;--d:1" data-title="Measure vs nation" data-note="Measure star 3.0 against a national average of 3.5: the gap is the story.">2</button><button class="pin" type="button" style="left:80.6%;top:44.5%;--d:2" data-title="How far to the next star" data-note="The score sits on a bar marked with this year&#x27;s cut-offs, 68% and 85%, so the distance to the next star is visible.">3</button><button class="pin" type="button" style="left:47.2%;top:60.2%;--d:3" data-title="Three views of history" data-note="Score trend, star trend and cut point trend share one chart area. Use the tabs beside the screen to switch.">4</button>
+          <button class="pin" type="button" style="left:23.6%;top:34.7%" data-i="0" aria-label="Note 1: All measures in one wheel">1</button><button class="pin" type="button" style="left:69.4%;top:26.7%" data-i="1" aria-label="Note 2: Measure vs nation">2</button><button class="pin" type="button" style="left:80.6%;top:44.5%" data-i="2" aria-label="Note 3: How far to the next star">3</button><button class="pin" type="button" style="left:47.2%;top:60.2%" data-i="3" aria-label="Note 4: Three views of history">4</button>
         </div>
       </div>
     </figure>
+    <div class="notes">
+      <p class="label rv">Stage 3 · Root cause</p>
+      <h2 class="rv" style="--d:1">Measure Details</h2>
+      <p class="q rv" style="--d:2">"Which measure is dragging us down, and how far are we from the next star?"</p>
+      <p class="body rv" style="--d:3"><strong>No number without a neighbor.</strong> The measure star sits next to the national average, and the score sits on the CMS cut-off bar.</p>
+      <ol class="annots rv" style="--d:4" data-notes-for="meas"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>All measures in one wheel.</strong> The sunburst groups every measure under Part C or Part D and its domain. Select a slice to load that measure.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Measure vs nation.</strong> Measure star 3.0 against a national average of 3.5: the gap is the story.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>How far to the next star.</strong> The score sits on a bar marked with this year&#x27;s cut-offs, 68% and 85%, so the distance to the next star is visible.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Three views of history.</strong> Score trend, star trend and cut point trend share one chart area. Use the tabs beside the screen to switch.</span></button></li></ol>
+    </div>
   </div>
 </section>
 
 <!-- SCREEN: DISPLAY MEASURES -->
-<section class="slide screen-slide tint" id="s-display" data-chapter="14 · Stage 4: Strategic planning">
+<section class="slide screen-slide" id="s-display" data-chapter="Stage 4: Strategic planning">
   <div class="wrap">
-    <div class="story">
-      <p class="kicker rv"><span class="num">14</span> Strategic planning</p>
-      <h2 class="rv" style="--d:1">Display Measures</h2>
-      <p class="q rv" style="--d:2">"What will CMS start rating us on next?"</p>
-      <div class="seg screen-tabs rv" style="--d:3" role="group" aria-label="Switch screen state"><button type="button" class="screen-tab" data-src="assets/screens/06-display-measures-hedis.webp" data-caption="HEDIS display measure selected: C01 Breast Cancer Screening." aria-pressed="false">HEDIS</button><button type="button" class="screen-tab" data-src="assets/screens/06-display-measures-hpms.webp" data-caption="HPMS display measure selected: DME04 Disenrollment Reasons, Financial Reasons." aria-pressed="true">HPMS</button></div><p class="tab-caption" aria-live="polite">HPMS display measure selected: DME04 Disenrollment Reasons, Financial Reasons.</p>
-      <p class="rv pin-hint" style="--d:3">Tap the numbered pins. Scroll inside the screen to see all of it.</p>
-      <div class="notes-out" aria-live="polite" data-notes-for="disp"><strong>Plan for next year.</strong>Display measures are not in the Star Rating yet. Showing them early gives teams a head start.</div>
-    </div>
-    <figure class="frame" style="margin:0">
-      <div class="frame-bar"><i></i><i></i><i></i><span class="url">HIP One / Medicare Analytics / Display Measures</span><span class="sample">Figma design</span></div>
-      <div class="frame-body scroll" data-notes="disp" tabindex="0" aria-label="Display Measures screen, scrollable">
+    <figure class="stage-shot">
+      <div class="tabs-row"><div class="seg screen-tabs" role="group" aria-label="Switch screen state"><button type="button" class="screen-tab" data-src="assets/screens/06-display-measures-hedis.webp" data-caption="HEDIS display measure selected: C01 Breast Cancer Screening." aria-pressed="false">HEDIS</button><button type="button" class="screen-tab" data-src="assets/screens/06-display-measures-hpms.webp" data-caption="HPMS display measure selected: DME04 Disenrollment Reasons, Financial Reasons." aria-pressed="true">HPMS</button></div><p class="tab-caption" aria-live="polite">HPMS display measure selected: DME04 Disenrollment Reasons, Financial Reasons.</p></div>
+      <div class="screen" data-notes="disp" tabindex="0" aria-label="Display Measures screen. Scroll to see all of it.">
         <div class="shot">
           <img src="assets/screens/06-display-measures-hpms.webp" width="1440" height="797" alt="Display measures screen with a measure sunburst, a selected measure and a HEDIS or HPMS toggle" loading="lazy" decoding="async">
-          <button class="pin" type="button" style="left:57.6%;top:40.2%;--d:0" data-title="Two sources, one toggle" data-note="A single switch moves between HEDIS and HPMS display measures, instead of two separate pages.">1</button><button class="pin" type="button" style="left:93.0%;top:33.4%;--d:1" data-title="Measure in full" data-note="The selected measure shows its code and full CMS name, so nobody has to look it up.">2</button><button class="pin" type="button" style="left:23.6%;top:55.8%;--d:2" data-title="Same wheel as Measure Details" data-note="The familiar sunburst is reused, so users already know how to navigate it.">3</button>
+          <button class="pin" type="button" style="left:57.6%;top:40.2%" data-i="0" aria-label="Note 1: Two sources, one toggle">1</button><button class="pin" type="button" style="left:93.0%;top:33.4%" data-i="1" aria-label="Note 2: Measure in full">2</button><button class="pin" type="button" style="left:23.6%;top:55.8%" data-i="2" aria-label="Note 3: Same wheel as Measure Details">3</button>
         </div>
       </div>
     </figure>
-  </div>
-</section>
-
-<!-- 14 SCREEN: AI ASSISTANT -->
-<section class="slide screen-slide flip tint" id="s-assistant" data-chapter="15 · Stage 5: Implementation">
-  <div class="wrap">
-    <div class="story">
-      <p class="kicker rv"><span class="num">15</span> Implementation</p>
-      <h2 class="rv" style="--d:1">The chatbot</h2>
-      <p class="q rv" style="--d:2">"Our CFO just asked me a question that's not on any dashboard."</p>
-      <p class="rv" style="--d:3">Every screen in the design has a chatbot button at the top right. This is a scripted concept of the conversation it opens, using the sample data from the screens. Pick a question.</p>
-      <ul class="decisions rv" style="--d:4">
-        <li><b>1</b>Suggested questions teach what the assistant can answer.</li>
-        <li><b>2</b>Every answer cites its source, so it can be trusted in a meeting.</li>
-        <li><b>3</b>Answers link back to the dashboard that proves them.</li>
-      </ul>
+    <div class="notes">
+      <p class="label rv">Stage 4 · Strategic planning</p>
+      <h2 class="rv" style="--d:1">Display Measures</h2>
+      <p class="q rv" style="--d:2">"What will CMS start rating us on next?"</p>
+      <p class="body rv" style="--d:3"><strong>Plan for next year.</strong> Display measures are not in the Star Rating yet. Showing them early gives teams a head start.</p>
+      <ol class="annots rv" style="--d:4" data-notes-for="disp"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Two sources, one toggle.</strong> A single switch moves between HEDIS and HPMS display measures, instead of two separate pages.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Measure in full.</strong> The selected measure shows its code and full CMS name, so nobody has to look it up.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Same wheel as Measure Details.</strong> The familiar sunburst is reused, so users already know how to navigate it.</span></button></li></ol>
     </div>
-    <figure class="frame" style="margin:0">
-      <div class="frame-bar"><i></i><i></i><i></i><span class="url">HIP One / Medicare Analytics / Chatbot</span><span class="sample">Concept, not in Figma</span></div>
-      <div class="frame-body" data-screen="06-ai-assistant" data-img="">
-        <div class="chat mock-chat">
-          <div class="ch-hd">Medicare Analytics chatbot</div>
-          <div class="log" id="chatLog" aria-live="polite">
-            <p class="empty" id="chatEmpty">No questions yet. Choose one below to see how the assistant answers.</p>
-          </div>
-          <div class="sugg" id="chatSugg"></div>
-        </div>
-      </div>
-    </figure>
   </div>
 </section>
 
-<!-- 15 VALIDATION -->
-<section class="slide dark" id="s-results" data-chapter="16 · Did it work?">
+<!-- CHATBOT -->
+<section class="slide screen-slide" id="s-assistant" data-chapter="Stage 5: Implementation">
   <div class="wrap">
-    <p class="kicker rv"><span class="num">16</span> Validation and outcomes</p>
-    <h2 class="rv" style="--d:1">We defined success before we designed it.</h2>
+    <figure class="stage-shot">
+      <div class="chat">
+        <div class="ch-hd"><span>Medicare Analytics chatbot</span><span class="tag">Concept, not in Figma</span></div>
+        <div class="log" id="chatLog" aria-live="polite">
+          <p class="empty">No questions yet. Choose one below.</p>
+        </div>
+        <div class="sugg" id="chatSugg"></div>
+      </div>
+    </figure>
+    <div class="notes">
+      <p class="label rv">Stage 5 · Implementation</p>
+      <h2 class="rv" style="--d:1">Chatbot</h2>
+      <p class="q rv" style="--d:2">"Leadership just asked a question that isn't on any dashboard."</p>
+      <p class="body rv" style="--d:3">Every screen in the design has a chatbot button at the top right. This scripted concept shows the conversation it opens, using the sample data from the screens.</p>
+      <ol class="annots static rv" style="--d:4">
+        <li><b>1</b><span><strong>Suggested questions</strong> teach what the chatbot can answer.</span></li>
+        <li><b>2</b><span><strong>Every answer cites a source</strong> so it holds up in a meeting.</span></li>
+        <li><b>3</b><span><strong>Answers link back</strong> to the screen that proves them.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="slide ink" id="s-results" data-chapter="Outcomes">
+  <div class="wrap">
+    <p class="label rv">Validation and outcomes</p>
+    <h2 class="rv" style="--d:1">Success was defined before the first screen.</h2>
     <div class="outcome-grid">
       <ul class="criteria">
-        <li class="rv" style="--d:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="chk" d="M3 12l6 6L21 5"/></svg><div><strong>Accuracy and reliability</strong><span>Star calculations match CMS methodology, validated against published ratings.</span></div></li>
-        <li class="rv" style="--d:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="chk" style="--d:1" d="M3 12l6 6L21 5"/></svg><div><strong>Performance improvement</strong><span>The product names the measures to improve, and why.</span></div></li>
-        <li class="rv" style="--d:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="chk" style="--d:2" d="M3 12l6 6L21 5"/></svg><div><strong>User-friendly interface</strong><span>Quality Managers reach answers without technical help.</span></div></li>
-        <li class="rv" style="--d:4"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="chk" style="--d:3" d="M3 12l6 6L21 5"/></svg><div><strong>Visualization and reporting</strong><span>Clear charts plus exportable reports for stakeholders.</span></div></li>
+        <li class="rv" style="--d:1"><strong>Accuracy and reliability</strong><span>Star calculations follow CMS methodology and match published ratings.</span></li>
+        <li class="rv" style="--d:2"><strong>Performance improvement</strong><span>The product names the measures to improve, and why.</span></li>
+        <li class="rv" style="--d:3"><strong>Usable without help</strong><span>Quality Managers reach answers without technical support.</span></li>
+        <li class="rv" style="--d:4"><strong>Visualization and reporting</strong><span>Clear charts and exportable data for stakeholders.</span></li>
       </ul>
       <div>
-        <p class="rv" style="--d:2;color:#c9d1dc;margin-top:0">Success criteria from the PRD, measured through UAT. Replace the placeholders below with your real results.</p>
+        <p class="body rv" style="--d:2;margin-top:0">Success criteria from the PRD, measured through user acceptance testing.</p>
         <div class="metrics">
-          <div class="metric rv" style="--d:3"><div class="v"><span class="placeholder">[REAL DATA]</span></div><div class="l">Time to identify low-performing measures, before vs after</div></div>
-          <div class="metric rv" style="--d:4"><div class="v"><span class="placeholder">[REAL DATA]</span></div><div class="l">UAT task success rate</div></div>
-          <div class="metric rv" style="--d:5"><div class="v"><span class="placeholder">[REAL DATA]</span></div><div class="l">Usability or satisfaction score (e.g. SUS)</div></div>
-          <div class="metric rv" style="--d:6"><div class="v"><span class="placeholder">[REAL DATA]</span></div><div class="l">Contracts or users onboarded</div></div>
+          <div class="metric rv" style="--d:3"><span class="todo">Add result</span><p>Time to find low-performing measures, before and after</p></div>
+          <div class="metric rv" style="--d:4"><span class="todo">Add result</span><p>UAT task success rate</p></div>
+          <div class="metric rv" style="--d:5"><span class="todo">Add result</span><p>Usability or satisfaction score</p></div>
+          <div class="metric rv" style="--d:6"><span class="todo">Add result</span><p>Contracts or users onboarded</p></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 16 LEARNINGS -->
-<section class="slide" id="s-learnings" data-chapter="17 · What I learned">
+<!-- REFLECTION -->
+<section class="slide" id="s-learnings" data-chapter="Reflection">
   <div class="wrap">
-    <p class="kicker rv"><span class="num">17</span> Reflection</p>
-    <h2 class="rv" style="--d:1">What I'd tell myself on day one.</h2>
+    <p class="label rv">Reflection</p>
+    <h2 class="rv" style="--d:1">What I would tell myself on day one.</h2>
     <div class="learn">
       <div class="rv" style="--d:2"><h3>Learn the domain first.</h3><p>Cut points, domains, Part C and Part D. Until I could explain why a steady score loses a star, I could not design the screen that shows it.</p></div>
-      <div class="rv" style="--d:3"><h3>Comparison is the feature.</h3><p>Almost every insight came from putting two numbers side by side: contract and national average, score and cut-off, this year and last.</p></div>
-      <div class="rv" style="--d:4"><h3>Reuse is a feature too.</h3><p>The same contracts table, sunburst and filters appear across screens. Once users learn one screen, they can read the next.</p></div>
+      <div class="rv" style="--d:3"><h3>Comparison is the feature.</h3><p>Most insights came from two numbers side by side: contract and national average, score and cut-off, this year and last.</p></div>
+      <div class="rv" style="--d:4"><h3>Reuse is a feature too.</h3><p>The same contracts table, sunburst and filters appear across screens. Learn one screen and you can read the next.</p></div>
     </div>
     <details class="next rv" style="--d:5">
-      <summary>What's next: later phases from the roadmap</summary>
+      <summary>Next on the roadmap</summary>
       <ul>
-        <li>Competitor benchmarking and member satisfaction dashboards from the PRD</li>
-        <li>Improvement Progress: track initiatives from planning to evaluation</li>
-        <li>Financial Implications: forecast the revenue impact of a star</li>
+        <li>Competitor benchmarking and member satisfaction dashboards</li>
+        <li>Improvement Progress: track initiatives from plan to evaluation</li>
+        <li>Financial Implications: forecast what a star is worth</li>
         <li>Health Outcomes: link clinical results to ratings</li>
-        <li>Compliance Monitoring: alerts for CMS deadlines and audits</li>
-                <li>Collaboration tools for the teams who own each measure</li>
+        <li>Compliance Monitoring: CMS deadlines and audit alerts</li>
+        <li>Collaboration tools for the teams who own each measure</li>
       </ul>
     </details>
   </div>
 </section>
 
-<!-- 17 END -->
-<section class="slide dark end" id="s-end" data-chapter="Thank you">
+<!-- END -->
+<section class="slide ink end" id="s-end" data-chapter="Thank you">
   <div class="wrap">
-    <div class="big-stars rv" id="endStars" aria-hidden="true"></div>
-    <h2 class="rv" style="--d:1;margin-top:28px">Thank you. Questions?</h2>
-    <p class="lede rv" style="--d:2;margin-left:auto;margin-right:auto">Medicare Analytics, a UX case study.</p>
-    <div class="actions rv" style="--d:3">
-      <a class="btn" href="#s-cover">Back to the start</a>
-      <a class="btn" href="#s-dashboard">Jump to the screens</a>
+    <h2 class="rv">Thank you.</h2>
+    <p class="body rv" style="--d:1">Questions are welcome.</p>
+    <div class="actions rv" style="--d:2">
+      <a class="btn light" href="#s-cover">Back to the start</a>
+      <a class="btn light" href="#s-dashboard">Jump to the screens</a>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer class="foot">Product screens shown with sample data. Medicare Analytics case study.</footer>
+<footer class="foot">Medicare Analytics case study. Product screens from the Figma design, with sample data.</footer>
 
 <nav class="deck-nav" aria-label="Slide navigation">
-  <button type="button" id="prevBtn" aria-label="Previous slide">↑</button>
-  <button type="button" id="nextBtn" aria-label="Next slide">↓</button>
+  <button type="button" id="prevBtn" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button type="button" id="nextBtn" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 </nav>
 
 <script src="app.js" defer></script>
