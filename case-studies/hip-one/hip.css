@@ -220,14 +220,15 @@
   .char .c-in { opacity: 1; }
 }
 
-/* cover: product screen on a desktop monitor (drawn in CSS, no brand marks) */
-.cover-shot.device { margin: 0; padding: 0 0 72px; background: none; border-radius: 0; }
-.monitor { container-type: inline-size; width: 100%; max-width: 820px; margin-left: auto; position: relative; display: flex; flex-direction: column; align-items: center; }
-.monitor .bezel { width: 100%; background: #16161a; border-radius: 1.6cqw; padding: 1.3cqw 1.3cqw 3.4cqw; position: relative; box-shadow: 0 0 0 .16cqw #4a4b52, 0 3cqw 6cqw -3cqw rgba(17,17,20,.45); }
-.monitor .bezel::after { content: ""; position: absolute; left: 50%; bottom: 1.4cqw; width: .55cqw; height: .55cqw; margin-left: -.275cqw; border-radius: 50%; background: #34353b; }
-.monitor .display { aspect-ratio: 16 / 9; overflow: hidden; border-radius: .35cqw; background: #fff; }
-.monitor .display img { width: 100%; height: auto; border-radius: 0; box-shadow: none; }
-.monitor .neck { width: 13%; height: 8.5cqw; background: linear-gradient(90deg, #a7a9af, #dcdde1 45%, #c4c6cb 60%, #9c9ea4); clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
-.monitor .plate { width: 32%; height: 1.5cqw; background: linear-gradient(#e4e5e8, #b9bbc0); border-radius: .5cqw .5cqw 1.2cqw 1.2cqw; position: relative; box-shadow: inset 0 .12cqw 0 #f6f6f8; }
-.monitor .plate::after { content: ""; position: absolute; left: -12%; right: -12%; bottom: -2.2cqw; height: 2.4cqw; background: radial-gradient(closest-side, rgba(17,17,20,.25), transparent); z-index: -1; }
-@media (max-width: 760px) { .cover-shot.device { padding-bottom: 40px; } }
+/* cover: product screen on a 14-inch laptop (16:10 panel), drawn in CSS with no brand marks */
+.cover-shot.device { margin: 0; padding: 0 0 clamp(48px, 7vw, 96px); background: none; border-radius: 0; }
+.laptop14 { container-type: inline-size; width: 100%; max-width: 860px; margin-left: auto; position: relative; display: flex; flex-direction: column; align-items: center; }
+.laptop14::after { content: ""; position: absolute; left: 2%; right: 2%; bottom: -2.4cqw; height: 3.2cqw; background: radial-gradient(closest-side, rgba(17,17,20,.3), transparent); z-index: -1; }
+.laptop14 .lid { position: relative; width: 86%; background: #0e0e11; border-radius: 2.2cqw 2.2cqw 0 0; padding: 1.7cqw 1.5cqw 1.9cqw; box-shadow: 0 0 0 .2cqw #b9bbc1, inset 0 0 0 .14cqw #2a2b30, 0 2cqw 4cqw -2.4cqw rgba(17,17,20,.35); }
+.laptop14 .cam { position: absolute; top: .62cqw; left: 50%; width: .56cqw; height: .56cqw; margin-left: -.28cqw; border-radius: 50%; background: #1f2026; box-shadow: inset 0 0 0 .12cqw #33343b; }
+.laptop14 .display { aspect-ratio: 16 / 10; overflow: hidden; border-radius: .3cqw; background: #fff; }
+.laptop14 .display img { width: 100%; height: auto; border-radius: 0; box-shadow: none; }
+.laptop14 .hinge { width: 86%; height: .9cqw; background: linear-gradient(#3b3c42, #1c1d21); border-radius: 0 0 .4cqw .4cqw; }
+.laptop14 .deck { position: relative; width: 100%; height: 2.3cqw; margin-top: -.15cqw; background: linear-gradient(#eceef1 0%, #d3d5da 45%, #aeb0b6 100%); border-radius: .4cqw .4cqw 2cqw 2cqw / .4cqw .4cqw 2.3cqw 2.3cqw; box-shadow: inset 0 .14cqw 0 #fafbfc, inset 0 -.2cqw .3cqw rgba(17,17,20,.18); }
+.laptop14 .scoop { position: absolute; top: 0; left: 50%; width: 14%; height: .85cqw; transform: translateX(-50%); background: linear-gradient(#a3a5ab, #cdd0d4); border-radius: 0 0 1.2cqw 1.2cqw; }
+@media (max-width: 760px) { .cover-shot.device { padding-bottom: 44px; } }
