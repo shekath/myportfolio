@@ -247,7 +247,7 @@
       </div>
       <div class="col"><h4>Overview</h4>
         <a class="node" data-id="dash" href="#s-dashboard"><strong>Dashboard</strong><span>What is on my plate?</span><em class="from">From HIP Clinical</em></a>
-        <a class="node" data-id="ops" href="#s-nurse"><strong>Activity and batches</strong><span>How are we tracking?</span><em class="from">From the dashboard</em></a>
+        <a class="node" data-id="ops" href="#s-nurse"><strong>Executive dashboard</strong><span>How is the team performing?</span><em class="from">From the dashboard</em></a>
       </div>
       <div class="col"><h4>Work</h4>
         <a class="node" data-id="upload" href="#s-upload"><strong>Document management</strong><span>Upload, classify, digitize</span><em class="from">From New Task</em></a>
@@ -420,22 +420,22 @@
     </div>
   </div>
 </section>
-<section class="slide screen-slide" id="s-nurse" data-chapter="Operations view">
+<section class="slide screen-slide" id="s-nurse" data-chapter="Executive dashboard">
   <div class="wrap">
     <figure class="stage-shot">
-      <div class="screen" data-notes="s-nurse" tabindex="0" aria-label="My Activity screen. Scroll to see all of it.">
+      <div class="screen" data-notes="s-nurse" tabindex="0" aria-label="Executive Dashboard screen. Scroll to see all of it.">
         <div class="shot">
-          <img src="assets/screens/09-nurse-reports.webp" width="1440" height="1402" alt="My Activity dashboard with assigned and reviewed cases, average review time, weekly charts and a login timeline" loading="lazy" decoding="async">
-          <button class="pin" type="button" style="left:26.2%;top:13.1%" data-i="0" aria-label="Note 1: Counts with trends">1</button><button class="pin" type="button" style="left:80.6%;top:14.3%" data-i="1" aria-label="Note 2: Time per case">2</button><button class="pin" type="button" style="left:77.1%;top:31.5%" data-i="2" aria-label="Note 3: Flexible time range">3</button><button class="pin" type="button" style="left:19.2%;top:77%" data-i="3" aria-label="Note 4: My timeline">4</button>
+          <img src="assets/screens/09-executive-dashboard.webp" width="1440" height="1500" alt="Executive dashboard with assigned, completed and unassigned review counts, review time gauges, completed reviews by outcome, aging reviews, output totals and a comparison of tasks completed against the past period" loading="lazy" decoding="async">
+          <button class="pin" type="button" style="left:80.9%;top:7.2%" data-i="0" aria-label="Note 1: Filters stay visible">1</button><button class="pin" type="button" style="left:27.9%;top:11.1%" data-i="1" aria-label="Note 2: Workload broken down">2</button><button class="pin" type="button" style="left:74.9%;top:11.1%" data-i="2" aria-label="Note 3: Unassigned queue in view">3</button><button class="pin" type="button" style="left:98.3%;top:12.4%" data-i="3" aria-label="Note 4: Time on review">4</button><button class="pin" type="button" style="left:51.4%;top:27.7%" data-i="4" aria-label="Note 5: Completed by outcome">5</button><button class="pin" type="button" style="left:98.3%;top:27.7%" data-i="5" aria-label="Note 6: Aging reviews">6</button><button class="pin" type="button" style="left:35.7%;top:46.6%" data-i="6" aria-label="Note 7: Output counted">7</button><button class="pin" type="button" style="left:85.4%;top:68.9%" data-i="7" aria-label="Note 8: This period against the last">8</button>
         </div>
       </div>
     </figure>
     <div class="notes">
       <p class="label rv">Operations visibility</p>
-      <h2 class="rv" style="--d:1">My Activity</h2>
-      <p class="q rv" style="--d:2">"How am I tracking this week?"</p>
-      <p class="body rv" style="--d:3"><strong>Visibility without reporting work.</strong> Reviewers and leads see cases, review time and activity without building reports.</p>
-      <ol class="annots rv" style="--d:4"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Counts with trends.</strong> Assigned and reviewed cases, each with a &quot;View trend&quot; link.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Time per case.</strong> Average time spent per case review is shown as a headline number.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Flexible time range.</strong> 1W, 1M, 3M or a custom range on the same chart.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>My timeline.</strong> Login sessions and durations per day make workload patterns visible.</span></button></li></ol>
+      <h2 class="rv" style="--d:1">Executive Dashboard</h2>
+      <p class="q rv" style="--d:2">"How is the review team performing, and where is work stuck?"</p>
+      <p class="body rv" style="--d:3"><strong>Visibility without reporting work.</strong> Leads see workload, outcomes, aging and output in one place, compared with the last period, without building reports.</p>
+      <ol class="annots rv" style="--d:4"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Filters stay visible.</strong> Applied filters such as Review Type and Last 7 Days show as chips with a Reset, so nobody misreads the numbers.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Workload broken down.</strong> Assigned reviews split into Extraction, Pending and In progress, so leads see where work is stuck.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Unassigned queue in view.</strong> 82 unassigned reviews sit beside the team&#x27;s own work, so cases get routed before they age.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Time on review.</strong> Total time spent and average time per review show how long the work really takes.</span></button></li><li><button type="button" class="annot" data-i="4"><b>5</b><span><strong>Completed by outcome.</strong> Daily bars split completed reviews into Approved, Partially Approved and Rejected.</span></button></li><li><button type="button" class="annot" data-i="5"><b>6</b><span><strong>Aging reviews.</strong> Cases not completed since assignment, by days open, with pending and in-progress stacked.</span></button></li><li><button type="button" class="annot" data-i="6"><b>7</b><span><strong>Output counted.</strong> Fields extracted, pages reviewed and summaries downloaded show the work the platform absorbs.</span></button></li><li><button type="button" class="annot" data-i="7"><b>8</b><span><strong>This period against the last.</strong> Updates, fields, categories and notes are compared with the past period, which the note at the bottom dates.</span></button></li></ol>
     </div>
   </div>
 </section>
