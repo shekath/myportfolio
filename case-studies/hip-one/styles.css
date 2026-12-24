@@ -3,8 +3,8 @@
    ENERGY 2 / RHYTHM 2 / MOTION 2.
    Reasons (R-31):
    - White + graphite ground: the product screens are the colour; the frame stays quiet.
-   - One accent, violet #5a03ee: taken from the HIP One primary button, so the deck and the
-     product share one voice. Used for interaction and emphasis only, always flat.
+   - One accent, orange #c75000 (brighter on graphite slides): it frames the product
+     screens without competing with them, and stays clear of the risk red. Used for interaction and emphasis only, always flat.
    - Red #c81e1e only where the story says "risk" (low point of the journey).
    - Schibsted Grotesk: an editorial grotesk from newspaper publishing; case study as a
      feature story, with tabular figures for data.
@@ -20,8 +20,8 @@
   --ink-3: #64646d;
   --line: #e2e2de;
   --line-2: #cfcfca;
-  --accent: #5a03ee;
-  --accent-soft: #efe8fe;
+  --accent: #c75000;
+  --accent-soft: #fff0e6;
   --risk: #c81e1e;
   --graphite: #141416;
   --graphite-2: #1f1f23;
@@ -76,6 +76,7 @@ button:disabled { cursor: not-allowed; opacity: .4; }
 .slide { position: relative; min-height: 100vh; padding: 112px var(--pad) 88px; display: flex; flex-direction: column; justify-content: center; }
 .slide.soft { background: var(--soft); }
 .slide.ink { background: var(--graphite); color: var(--on-dark); }
+.slide.ink { --accent: #fb8a3c; } /* brighter orange so lines, dots and focus rings hold up on graphite */
 .wrap { width: 100%; max-width: 1280px; margin: 0 auto; }
 
 .label { font-size: 14px; font-weight: 500; color: var(--ink-3); margin: 0 0 20px; }
@@ -90,7 +91,7 @@ h4 { font-size: 14px; font-weight: 500; color: var(--ink-3); letter-spacing: 0; 
 .ink .body { color: var(--on-dark-2); }
 .source { font-size: 13px; color: var(--ink-3); margin: 18px 0 0; }
 .todo { display: inline-block; font-size: 13px; font-weight: 500; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 4px; }
-.ink .todo { color: #d9c8ff; background: #2a1f47; }
+.ink .todo { color: #ffd0ad; background: #3a2414; }
 
 /* reveal: one restrained movement, used to pace each beat of the story */
 .rv { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--d, 0) * 70ms); }
@@ -351,7 +352,7 @@ html.present .foot { display: none; }
 .m-head { font-size: 15px; font-weight: 600; color: var(--on-dark); margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .m-head + .metrics { margin-top: 12px; }
 .metrics + .m-head { margin-top: 36px; }
-.hyp { font-size: 13px; font-weight: 500; color: #d9c8ff; background: #2a1f47; padding: 2px 8px; border-radius: 4px; }
+.hyp { font-size: 13px; font-weight: 500; color: #ffd0ad; background: #3a2414; padding: 2px 8px; border-radius: 4px; }
 .metric .v { display: block; font-size: clamp(26px, 2.6vw, 36px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; color: var(--on-dark); }
 .metric p { font-size: 14px; }
 #s-results .outcome-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); margin-top: 40px; }
@@ -393,7 +394,7 @@ html.present .slide { height: auto; min-height: 100vh; }
 .sitemap .col { display: flex; flex-direction: column; gap: 14px; position: relative; }
 .sitemap h4 { margin: 0 0 2px; }
 .node { position: relative; display: block; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line-2); border-radius: 10px; padding: 14px 16px; transition: border-color .2s, box-shadow .2s; }
-a.node:hover, a.node:focus-visible { border-color: var(--accent); box-shadow: 0 6px 18px -12px rgba(90, 3, 238, .5); }
+a.node:hover, a.node:focus-visible { border-color: var(--accent); box-shadow: 0 6px 18px -12px rgba(199, 80, 0, .5); }
 .node strong { display: block; font-weight: 600; font-size: 16px; padding-right: 54px; }
 .node span { display: block; font-size: 14px; color: var(--ink-3); }
 .node.entry { background: var(--soft); }
