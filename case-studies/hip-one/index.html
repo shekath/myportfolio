@@ -231,7 +231,7 @@
       <svg class="links" aria-hidden="true"></svg>
       <div class="col"><h4>Entry</h4>
         <div class="node entry" data-id="login"><strong>Login</strong><span>HIP One sign-in</span></div>
-        <a class="node entry" data-id="modules" href="#s-entry"><strong>Module picker</strong><span>Operations, Clinical, Connect</span><em class="from">From Login</em></a>
+        <div class="node entry" data-id="modules"><strong>Module picker</strong><span>Operations, Clinical, Connect</span><em class="from">From Login</em></div>
       </div>
       <div class="col"><h4>Overview</h4>
         <a class="node" data-id="dash" href="#s-dashboard"><strong>Dashboard</strong><span>What is on my plate?</span><em class="from">From HIP Clinical</em></a>
@@ -256,32 +256,13 @@
 </section>
 
 
-<section class="slide screen-slide" id="s-entry" data-chapter="Entry point">
-  <div class="wrap">
-    <figure class="stage-shot">
-      <div class="screen" data-notes="s-entry" tabindex="0" aria-label="One platform, three modules screen. Scroll to see all of it.">
-        <div class="shot">
-          <img src="assets/screens/00-modules.webp" width="1440" height="703" alt="HIP One module picker with HIP Operations, HIP Clinical and HIP Connect" loading="lazy" decoding="async">
-          <button class="pin" type="button" style="left:55.6%;top:51%" data-i="0" aria-label="Note 1: One launch per module">1</button><button class="pin" type="button" style="left:66.7%;top:24.9%" data-i="1" aria-label="Note 2: Platform promise up front">2</button>
-        </div>
-      </div>
-    </figure>
-    <div class="notes">
-      <p class="label rv">Entry point</p>
-      <h2 class="rv" style="--d:1">One platform, three modules</h2>
-      <p class="q rv" style="--d:2">"Which part of HIP One do I need today?"</p>
-      <p class="body rv" style="--d:3"><strong>Start with the job.</strong> HIP One brings Operations, Clinical and Connect under one sign-in. Medical review lives in HIP Clinical.</p>
-      <ol class="annots rv" style="--d:4"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>One launch per module.</strong> Each module has one plain sentence and one Launch button, so users pick by job, not by product name.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Platform promise up front.</strong> A short paragraph explains what the platform does before asking the user to choose.</span></button></li></ol>
-    </div>
-  </div>
-</section>
 <section class="slide screen-slide" id="s-dashboard" data-chapter="Reviewer dashboard">
   <div class="wrap">
     <figure class="stage-shot">
       <div class="screen" data-notes="s-dashboard" tabindex="0" aria-label="Reviewer Dashboard screen. Scroll to see all of it.">
         <div class="shot">
-          <img src="assets/screens/01-dashboard.webp" width="1440" height="947" alt="Reviewer dashboard with assigned, in-progress and completed review cards, priority counts, progress gauge and recent files" loading="lazy" decoding="async">
-          <button class="pin" type="button" style="left:70%;top:20.8%" data-i="0" aria-label="Note 1: High-contrast status cards">1</button><button class="pin" type="button" style="left:27.8%;top:52.1%" data-i="1" aria-label="Note 2: Priority first">2</button><button class="pin" type="button" style="left:56.7%;top:70.4%" data-i="2" aria-label="Note 3: Progress as motivation">3</button><button class="pin" type="button" style="left:89.1%;top:12.7%" data-i="3" aria-label="Note 4: Resume where you left off">4</button><button class="pin" type="button" style="left:70.6%;top:15%" data-i="4" aria-label="Note 5: One primary action">5</button>
+          <img src="assets/screens/00-dashboard-updated.webp" width="1440" height="947" alt="Updated reviewer dashboard with unassigned, assigned, in-progress and completed review cards, priority counts, a progress gauge, recently viewed files and assigned claims" loading="lazy" decoding="async">
+          <button class="pin" type="button" style="left:20.9%;top:18.5%" data-i="0" aria-label="Note 1: Unassigned queue in view">1</button><button class="pin" type="button" style="left:40.6%;top:44.2%" data-i="1" aria-label="Note 2: Priority first">2</button><button class="pin" type="button" style="left:69.6%;top:44.2%" data-i="2" aria-label="Note 3: Progress as motivation">3</button><button class="pin" type="button" style="left:88%;top:12.7%" data-i="3" aria-label="Note 4: Resume where you left off">4</button><button class="pin" type="button" style="left:57.2%;top:14.7%" data-i="4" aria-label="Note 5: One primary action">5</button>
         </div>
       </div>
     </figure>
@@ -289,8 +270,8 @@
       <p class="label rv">Landing experience</p>
       <h2 class="rv" style="--d:1">Reviewer Dashboard</h2>
       <p class="q rv" style="--d:2">"What is on my plate today, and what comes first?"</p>
-      <p class="body rv" style="--d:3"><strong>Instant clarity.</strong> Workload, priorities and progress are readable in one glance at the start of the day.</p>
-      <ol class="annots rv" style="--d:4"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>High-contrast status cards.</strong> Assigned, In Progress and Completed sit side by side with large counts and distinct colours.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Priority first.</strong> High-priority reviews are flagged in red with a direct &quot;View all&quot; route.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Progress as motivation.</strong> A 72% completion gauge with &quot;4 claims to go&quot; encourages finishing without a manager stepping in.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Resume where you left off.</strong> Recently viewed files make it fast to pick a task back up.</span></button></li><li><button type="button" class="annot" data-i="4"><b>5</b><span><strong>One primary action.</strong> &quot;New Task&quot; is the only filled button, so intake is always one click away.</span></button></li></ol>
+      <p class="body rv" style="--d:3"><strong>Instant clarity.</strong> The updated dashboard puts the unassigned queue next to the reviewer&#x27;s own work, so the whole day reads in one glance.</p>
+      <ol class="annots rv" style="--d:4"><li><button type="button" class="annot" data-i="0"><b>1</b><span><strong>Unassigned queue in view.</strong> A new Unassigned Reviews card shows the shared queue beside personal work, so cases get picked up before they age.</span></button></li><li><button type="button" class="annot" data-i="1"><b>2</b><span><strong>Priority first.</strong> High-priority reviews are flagged in red with a direct &quot;View all&quot; route.</span></button></li><li><button type="button" class="annot" data-i="2"><b>3</b><span><strong>Progress as motivation.</strong> A 72% completion gauge with &quot;4 claims to go&quot; encourages finishing without a manager stepping in.</span></button></li><li><button type="button" class="annot" data-i="3"><b>4</b><span><strong>Resume where you left off.</strong> Recently viewed files make it fast to pick a task back up.</span></button></li><li><button type="button" class="annot" data-i="4"><b>5</b><span><strong>One primary action.</strong> &quot;New Document&quot; is the only filled button. &quot;View Case List&quot; opens the full list.</span></button></li></ol>
     </div>
   </div>
 </section>
