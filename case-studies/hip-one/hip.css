@@ -232,3 +232,16 @@
 .laptop14 .deck { position: relative; width: 100%; height: 2.3cqw; margin-top: -.15cqw; background: linear-gradient(#eceef1 0%, #d3d5da 45%, #aeb0b6 100%); border-radius: .4cqw .4cqw 2cqw 2cqw / .4cqw .4cqw 2.3cqw 2.3cqw; box-shadow: inset 0 .14cqw 0 #fafbfc, inset 0 -.2cqw .3cqw rgba(17,17,20,.18); }
 .laptop14 .scoop { position: absolute; top: 0; left: 50%; width: 14%; height: .85cqw; transform: translateX(-50%); background: linear-gradient(#a3a5ab, #cdd0d4); border-radius: 0 0 1.2cqw 1.2cqw; }
 @media (max-width: 760px) { .cover-shot.device { padding-bottom: 44px; } }
+
+/* present mode: exactly one slide per screen; app.js scales a tall slide's content to fit */
+html.present .slide { height: 100vh; min-height: 0; overflow: hidden; padding-top: 76px; padding-bottom: 76px; }
+html.present .slide.cover { padding-bottom: 0; }
+html.present .wrap { transform-origin: 50% 50%; }
+html.present .cover .wrap { transform-origin: 50% 100%; }
+/* present mode: a denser notes column so screen slides need little or no scaling */
+html.present .screen-slide h2 { font-size: clamp(30px, 3vw, 44px); }
+html.present .notes .q { font-size: 17px; margin-top: 12px; }
+html.present .notes .body { font-size: 15px; margin-top: 12px; }
+html.present .annots { margin-top: 14px; }
+html.present .annot { padding: 7px 0; font-size: 13.5px; line-height: 1.42; }
+html.present .screen { max-height: calc(100vh - 140px); }
