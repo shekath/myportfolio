@@ -245,3 +245,10 @@ html.present .notes .body { font-size: 15px; margin-top: 12px; }
 html.present .annots { margin-top: 14px; }
 html.present .annot { padding: 7px 0; font-size: 13.5px; line-height: 1.42; }
 html.present .screen { max-height: calc(100vh - 140px); }
+
+/* executive summary: the platform home beside the summary */
+.es-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.es-shot { margin: 0; background: var(--canvas); padding: clamp(12px, 1.6vw, 22px); border-radius: 14px; }
+.es-shot img { border-radius: 8px; box-shadow: 0 1px 0 var(--line-2), 0 18px 36px -28px rgba(17, 17, 20, .35); }
+.es-shot figcaption { margin-top: 10px; font-size: 13px; color: var(--ink-3); }
+@media (max-width: 900px) { .es-grid { grid-template-columns: minmax(0, 1fr); } }
